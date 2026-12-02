@@ -2054,7 +2054,13 @@ html.kbd .tabbar{display:none}
   .tabbar svg{width:25px;height:25px}
   .tabbar button[aria-current="page"]{color:var(--accent)}
   .tabbar button[aria-current="page"] svg{color:var(--accent)}
-}</style>
+}
+/* SubbieBill Premium wordmark (Premium members only) */
+.brandpro{align-self:center;margin-left:2px;font:800 1.05rem/1 var(--head);letter-spacing:.03em;white-space:nowrap;background:linear-gradient(180deg,#FFE47A,#F0A21A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brandpro[hidden]{display:none}
+.brand.pro img{box-shadow:0 0 0 1px rgba(245,163,15,.45)}
+@media (max-width:600px){html.loggedtabs .brandpro{font-size:21px}}
+</style>
 </head>
 <body>
 
@@ -2401,7 +2407,7 @@ html.kbd .tabbar{display:none}
 </div>
 
 <header class="top" style="padding-top:12px">
-  <a class="brand" href="#" data-i18n-aria="nav.home" aria-label="SubbieBill, home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxQTFGMUMiLz4KICA8cGF0aCBkPSJNMTggMjdINDZWNTNMNDIgNTBMMzggNTNMMzQgNTBMMzAgNTNMMjYgNTBMMjIgNTNMMTggNTBaIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHJlY3QgeD0iMjMiIHk9IjM1IiB3aWR0aD0iMTgiIGhlaWdodD0iMy4yIiByeD0iMS42IiBmaWxsPSIjMUExRjFDIi8+CiAgPHJlY3QgeD0iMjMiIHk9IjQxLjUiIHdpZHRoPSIxMSIgaGVpZ2h0PSIzLjIiIHJ4PSIxLjYiIGZpbGw9IiMxQTFGMUMiLz4KICA8cGF0aCBkPSJNMTcuNSAyNy41QzE3LjUgMTguNiAyNCAxMi41IDMyIDEyLjVDNDAgMTIuNSA0Ni41IDE4LjYgNDYuNSAyNy41WiIgZmlsbD0iI0U4NTkwQyIvPgogIDxyZWN0IHg9IjI5LjYiIHk9IjEyLjUiIHdpZHRoPSI0LjgiIGhlaWdodD0iMTIiIHJ4PSIyLjQiIGZpbGw9IiNDMjQ3MEEiLz4KICA8cmVjdCB4PSIxMiIgeT0iMjUuNSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNFODU5MEMiLz4KPC9zdmc+" alt="" width="30" height="30"><span>SubbieBill</span></a>
+  <a class="brand" href="#" data-i18n-aria="nav.home" aria-label="SubbieBill, home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxQTFGMUMiLz4KICA8cGF0aCBkPSJNMTggMjdINDZWNTNMNDIgNTBMMzggNTNMMzQgNTBMMzAgNTNMMjYgNTBMMjIgNTNMMTggNTBaIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHJlY3QgeD0iMjMiIHk9IjM1IiB3aWR0aD0iMTgiIGhlaWdodD0iMy4yIiByeD0iMS42IiBmaWxsPSIjMUExRjFDIi8+CiAgPHJlY3QgeD0iMjMiIHk9IjQxLjUiIHdpZHRoPSIxMSIgaGVpZ2h0PSIzLjIiIHJ4PSIxLjYiIGZpbGw9IiMxQTFGMUMiLz4KICA8cGF0aCBkPSJNMTcuNSAyNy41QzE3LjUgMTguNiAyNCAxMi41IDMyIDEyLjVDNDAgMTIuNSA0Ni41IDE4LjYgNDYuNSAyNy41WiIgZmlsbD0iI0U4NTkwQyIvPgogIDxyZWN0IHg9IjI5LjYiIHk9IjEyLjUiIHdpZHRoPSI0LjgiIGhlaWdodD0iMTIiIHJ4PSIyLjQiIGZpbGw9IiNDMjQ3MEEiLz4KICA8cmVjdCB4PSIxMiIgeT0iMjUuNSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNFODU5MEMiLz4KPC9zdmc+" alt="" width="30" height="30"><span>SubbieBill</span><b class="brandpro" id="brandpro" hidden>Premium</b></a>
   <div class="topr" id="topr" hidden>
     <span id="planbadge" class="badge"></span>
     <button id="btn_gopro" class="gopro" type="button" hidden data-i18n="top.gopro">Go Premium</button>
@@ -5949,7 +5955,7 @@ const PAY_YEARLY="https://buy.stripe.com/00w6oGbcP9qv1VPaWN53O01";    // Stripe 
 const PORTAL="https://billing.stripe.com/p/login/8x200igx97in9oh8OF53O00";        // Stripe customer portal link  (https://billing.stripe.com/p/login/...)
 const SUPPORT_EMAIL="support@subbiebill.com";
 /* auto-update: the page checks whether a newer version is online and reloads itself (no more stale copy on the phone) */
-const BUILD="2026-12-02T20:00";
+const BUILD="2026-12-03T03:05";
 async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
   const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
@@ -6376,7 +6382,8 @@ function wzGo(n){if(n===3&&wz<3&&!hasHours(I())&&!locked()){wzSet(2);pdfMsg(t("w
 $("wznext").onclick=()=>wzGo(wz+1);
 ["prevw","nextw","thisweek"].forEach(id=>$(id).addEventListener("click",()=>{wzNav=true},true));
 let view="app";   /* once logged in: "app" (the invoice) or "home" (the home page, opened with the logo) */
-let scr="dash";   /* logged in (not guest): "dash" home, "inv" invoices, "set" settings, or "app" the invoice being made */
+let scr="dash";
+const PRO_ICON="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkU0N0EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNUEzMEYiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjBCNDNBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQzQ2ODBBIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwQjBEMEMiLz4KICA8cGF0aCBkPSJNMTggMjdINDZWNTNMNDIgNTBMMzggNTNMMzQgNTBMMzAgNTNMMjYgNTBMMjIgNTNMMTggNTBaIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHJlY3QgeD0iMjMiIHk9IjM1IiB3aWR0aD0iMTgiIGhlaWdodD0iMy4yIiByeD0iMS42IiBmaWxsPSIjMEIwRDBDIi8+CiAgPHJlY3QgeD0iMjMiIHk9IjQxLjUiIHdpZHRoPSIxMSIgaGVpZ2h0PSIzLjIiIHJ4PSIxLjYiIGZpbGw9IiMwQjBEMEMiLz4KICA8cGF0aCBkPSJNMTcuNSAyNy41QzE3LjUgMTguNiAyNCAxMi41IDMyIDEyLjVDNDAgMTIuNSA0Ni41IDE4LjYgNDYuNSAyNy41WiIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHg9IjI5LjYiIHk9IjEyLjUiIHdpZHRoPSI0LjgiIGhlaWdodD0iMTIiIHJ4PSIyLjQiIGZpbGw9InVybCgjcykiLz4KICA8cmVjdCB4PSIxMiIgeT0iMjUuNSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNGNUEzMEYiLz4KPC9zdmc+Cg==";   /* gold helmet: Premium members only */   /* logged in (not guest): "dash" home, "inv" invoices, "set" settings, or "app" the invoice being made */
 function renderTop(){document.documentElement.classList.toggle("guestmode",isGuest());$("btn_gsign").hidden=!isGuest();const on=!!session&&!(isGuest()&&view==="home"),home=!on||view==="home";
   const tabs=on&&!home&&!isGuest(),sc=tabs?scr:"app";
   $("topr").hidden=!on;$("topl").hidden=on;$("landing").hidden=!home;$("app").hidden=home||sc!=="app";$("bottombar").hidden=home||sc!=="app";
@@ -6385,6 +6392,8 @@ function renderTop(){document.documentElement.classList.toggle("guestmode",isGue
   document.querySelectorAll("#tabbar [data-tab]").forEach(b=>{if(b.dataset.tab===sc)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   document.querySelector(".menuwrap").hidden=true;$("btn_prof").hidden=!tabs;
   if(tabs){const me=P()||{},ini=((me.first||"").trim()[0]||"")+((me.last||"").trim()[0]||"");$("prof_init").textContent=(ini||(session.email||"?").slice(0,2)).toUpperCase();$("btn_prof").classList.toggle("pro",!!plan.premium)}
+  {const pro=on&&!isGuest()&&!!plan.premium,bi=document.querySelector(".brand img");$("brandpro").hidden=!pro;document.querySelector(".brand").classList.toggle("pro",pro);
+   if(!bi.dataset.std)bi.dataset.std=bi.src;const want=pro?PRO_ICON:bi.dataset.std;if(bi.src!==want)bi.src=want}   /* "SubbieBill Premium" logo: Premium members only */
   $("auth").hidden=on;$("btn_app").hidden=!(on&&home);$("btn_hist").hidden=(on&&home)||tabs;$("planbadge").hidden=tabs;
   document.querySelectorAll("[data-auth]").forEach(el=>{el.textContent=on?t("nav.app"):t(el.dataset.i18n)});
   if(on)$("lstick").hidden=true;renderInstall();
