@@ -1859,7 +1859,7 @@ button.dsp{cursor:pointer}
 #histhost .hact .hpaid.on{background:color-mix(in srgb,var(--green-strong) 22%,transparent);color:var(--green)}
 #histhost .hact .ren{color:var(--muted)}
 @media (max-width:370px){main.tabpage{padding-left:16px;padding-right:16px}.hfilt{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}.dbig{font-size:clamp(2.6rem,14vw,3.4rem)}}
-.dresume .drm{display:none}
+.dresume .drm,.dresume .drm2{display:none}
 
 .dresume .drc.noc,.dresume .drpill{display:none}
 
@@ -2060,7 +2060,35 @@ html.kbd .tabbar{display:none}
 .brandpro[hidden]{display:none}
 .brand.pro img{box-shadow:0 0 0 1px rgba(245,163,15,.45)}
 @media (max-width:600px){html.loggedtabs .brandpro{font-size:21px}}
-</style>
+
+/* ---------- phones: home finishing (proportions only) ---------- */
+@media (max-width:600px){
+  #dash.tabpage{padding-top:8px;gap:24px}
+  .dhello{gap:2px}
+  .dhero{gap:0}
+  .dhero .dl{margin:0}
+  .dbig{font-size:42px;line-height:1;margin:4px 0 2px}
+  .dsplit{grid-template-columns:1fr 1fr;margin-top:16px;padding-top:14px}
+  .dsp:first-child{padding-right:16px}
+  .dsp+.dsp{padding-left:16px}
+  .dsp b{font-size:20px}
+  .dcreate{min-height:49px;height:49px}
+  .dresume{margin-top:-10px;padding:11px 14px;gap:10px;background:color-mix(in srgb,var(--field) 45%,transparent)}
+  .dresume .drt{row-gap:3px}
+  .dresume .drh b,.dresume .drm{display:none}
+  .dresume .drc,.dresume .drc.noc{grid-column:1;grid-row:1;display:block;min-width:0;font-size:17px;line-height:1.25}
+  .dresume .drcn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;white-space:normal;overflow-wrap:anywhere;min-width:0}
+  .dresume .dra{grid-column:2;grid-row:1;font-size:17px}
+  .dresume .drm2{display:block;grid-column:1/-1;grid-row:2;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dresume .drm2 b{font-weight:600;color:var(--accent)}
+  .dresume .dchev{font-size:22px}
+  #dash .dhead{padding-bottom:10px;margin-bottom:0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+  #dash .dlist button{min-height:68px;padding:12px 0}
+  #dash .dlist .dn{font-size:17px}
+  #dash .dlist .da{font-size:17px}
+  #dash .dlist .ds{font-size:14px}
+  #dash .dpill{font-size:14px}
+}</style>
 </head>
 <body>
 
@@ -5955,7 +5983,7 @@ const PAY_YEARLY="https://buy.stripe.com/00w6oGbcP9qv1VPaWN53O01";    // Stripe 
 const PORTAL="https://billing.stripe.com/p/login/8x200igx97in9oh8OF53O00";        // Stripe customer portal link  (https://billing.stripe.com/p/login/...)
 const SUPPORT_EMAIL="support@subbiebill.com";
 /* auto-update: the page checks whether a newer version is online and reloads itself (no more stale copy on the phone) */
-const BUILD="2026-12-03T03:05";
+const BUILD="2026-12-03T03:20";
 async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
   const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
@@ -6254,7 +6282,7 @@ function modeName(inv){const b=billOf(inv);return t(b==="period"?"bm.period_"+in
 function renderDash(fetch){if(!session||isGuest()||!P())return;const p=P(),nm=String(p.first||"").trim(),mName=clean(new Date().toLocaleDateString(loc(),{month:"long"}));
   $("d_hi").textContent=nm?t("d.hi",{name:nm}):t("d.hi0");$("d_date").textContent=clean(new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"}));
   const dr=draftsList()[0],rb=$("d_resume");rb.hidden=!dr;
-  if(dr){rb.innerHTML=`<span class="dri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="drt"><span class="drh"><b>${esc(t("d.resume"))}</b><span class="dra">${esc(money(invTotal(dr.inv)))}</span></span><span class="drc${dr.inv.billto?"":" noc"}"><span class="drpill">${esc(t("d.st_draft"))}</span><span class="drcn">${esc(dr.inv.billto||t("wz.r_none"))}</span></span><small class="drp">${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(workText(dr.inv))}</small><small class="drm">${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(modeName(dr.inv))} · ${esc(workText(dr.inv))}</small></span><span class="dchev" aria-hidden="true">›</span>`;rb.onclick=()=>openDraft(dr)}
+  if(dr){rb.innerHTML=`<span class="dri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="drt"><span class="drh"><b>${esc(t("d.resume"))}</b><span class="dra">${esc(money(invTotal(dr.inv)))}</span></span><span class="drc${dr.inv.billto?"":" noc"}"><span class="drpill">${esc(t("d.st_draft"))}</span><span class="drcn">${esc(dr.inv.billto||t("wz.r_none"))}</span></span><small class="drp">${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(workText(dr.inv))}</small><small class="drm">${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(modeName(dr.inv))} · ${esc(workText(dr.inv))}</small><small class="drm2"><b>${esc(t("d.st_draft"))}</b> · ${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(workText(dr.inv))}</small></span><span class="dchev" aria-hidden="true">›</span>`;rb.onclick=()=>openDraft(dr);rb.setAttribute("aria-label",t("d.resume")+" — "+(dr.inv.billto||"")+" — "+money(invTotal(dr.inv)))}
   $("d_month_l").textContent=t("d.month",{m:mName});$("d_paid_l").textContent=t("d.paid_m",{m:mName});$("d_pend_l").textContent=t("d.due");
   $("d_split").hidden=!plan.premium;$("d_pro").hidden=!!plan.premium;$("d_pro").textContent=t("d.pro_link")+" ›";$("d_pro").onclick=()=>showPremium("p.why_paid");$("d_pend").onclick=()=>{histFilt="wait";goTab("inv")};
   const L=sumData,sk='<span class="dskel"></span>';$("d_err").hidden=!(sumErr&&!L);$("d_err").textContent=t("d.err");
