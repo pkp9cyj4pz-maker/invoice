@@ -1939,6 +1939,91 @@ button.dsp{cursor:pointer}
   .tabbar{padding:2px 8px max(6px,env(safe-area-inset-bottom))}
   .tabbar button{min-height:50px;gap:2px;font-size:.68rem}
   .tabbar svg{width:22px;height:22px}
+}
+.dresume .drc.noc,.dresume .drpill{display:none}
+/* ---------- phones v2: calm fintech layout (one hero number, thin rules, 4 text levels, 8px grid) ---------- */
+@media (max-width:600px){
+  html.loggedtabs .top{padding-top:8px!important;padding-bottom:8px;border-bottom:0;min-height:48px}
+  html.loggedtabs .top .brand span{font-family:var(--body);font-weight:700;font-size:17px;letter-spacing:0}
+  html.loggedtabs .top .brand img{width:24px;height:24px}
+  .profbtn{width:32px;height:32px;min-height:32px;font:600 12px/1 var(--body);letter-spacing:.02em}
+  .profbtn.pro{box-shadow:0 0 0 1.5px var(--gold)}
+  main.tabpage{gap:24px;padding:8px 16px calc(80px + env(safe-area-inset-bottom))}
+  .tabh{font:600 20px/1.2 var(--body);letter-spacing:0;margin:0}
+  /* greeting: name, then date */
+  .dhello{display:flex;flex-direction:column-reverse;gap:2px;margin:0}
+  .dhello h1{font:600 20px/1.2 var(--body);letter-spacing:0;margin:0}
+  .dkick{font-size:13px;font-weight:400}
+  /* hero number + paid / to receive */
+  .dhero{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px;row-gap:0}
+  .dhero .dl{grid-column:1/-1;font-size:13px;font-weight:400;margin-bottom:2px}
+  .dbig{grid-column:1;font-size:40px;line-height:1.05;margin:0;letter-spacing:0}
+  .dsub{grid-column:2;font-size:13px}
+  .dsplit,.dpro{grid-column:1/-1}
+  .dsplit{margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);gap:0}
+  .dsp,.dsp+.dsp{background:none;border-radius:0;padding:0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:6px;row-gap:2px}
+  .dsp+.dsp{padding-left:16px;border-left:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+  .dsl{grid-column:1/-1;font-size:13px;font-weight:400}
+  .dsp{align-content:start;align-self:start}
+  .dsp b{font-family:var(--mono);font-size:15px;font-weight:600}
+  .dsp small{grid-column:1/-1;font-size:12px;white-space:nowrap}
+  .dsp.late small{font-weight:500}
+  .dpro{margin-top:12px;min-height:32px;font-size:13px;font-weight:500}
+  /* create: the one solid orange element, but calm */
+  .dcreate{min-height:48px;height:48px;padding:0 16px;border-radius:12px;justify-content:center;gap:8px;box-shadow:none}
+  .dcreate .dplus{width:auto;height:auto;background:none;font:500 20px/1 var(--body)}
+  .dcreate .dctxt{flex:0 0 auto}
+  .dcreate .dctxt b{font:600 16px/1 var(--body);letter-spacing:0}
+  .dcreate .dctxt small{display:none}
+  /* draft: one elegant row */
+  .dresume{margin-top:-8px;padding:8px 12px;min-height:56px;border-radius:12px;background:color-mix(in srgb,var(--field) 55%,transparent);gap:10px}
+  .dresume .drt{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:2px}
+  .dresume .drh{display:contents}
+  .dresume .drh b{display:none}
+  .dresume .dra{grid-column:2;grid-row:2;font-family:var(--mono);font-size:15px;font-weight:600}
+  .dresume .drc,.dresume .drc.noc{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:8px;min-width:0;font-size:15px;font-weight:500}
+  .dresume .drpill{display:inline-block;flex:none;font-size:11px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent);border-radius:999px;padding:2px 7px;text-transform:none;letter-spacing:0}
+  .dresume .drcn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dresume .drm{grid-column:1;grid-row:2;font-size:13px;color:var(--muted);white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .dresume .dchev{font-size:18px}
+  /* lists */
+  .dhead{align-items:center;margin-bottom:4px}
+  .dhead h2,.dsl2,.sgl{font:400 13px/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+  .dall{min-height:32px;font-size:13px;font-weight:600}
+  .dlist button{min-height:52px;padding:8px 0;gap:2px 12px}
+  .dlist .dn{font-size:15px;font-weight:500}
+  .dlist .ds{font-size:13px}
+  .dlist .da{font-size:15px;font-weight:600}
+  .dpill{font-size:12px;font-weight:500}
+  /* invoices tab */
+  .hsearch input{height:40px;min-height:40px;border-radius:10px}
+  .hfilt button{min-height:32px;font-size:13px;font-weight:500;padding:0 12px}
+  .hstats>summary{min-height:40px}
+  .hstats>summary>span{font:400 13px var(--body);letter-spacing:0;text-transform:none}
+  .hstats>summary>b{font-size:15px}
+  .hsg span{font-size:13px;font-weight:400}
+  .hsg b{font-size:15px}
+  .hrow{min-height:52px}
+  .hrow .hc{font-size:15px;font-weight:500}
+  .hrow .hm{font-size:13px}
+  .hrow .ha{font-size:15px}
+  #histhost .hcli label{font-size:13px;font-weight:400}
+  #histhost .hcli select{min-height:36px}
+  /* settings tab */
+  #tset .m2head .acct2{gap:12px}
+  #tset .mavatar{width:40px;height:40px;font:600 14px/1 var(--body)}
+  #tset .acctinfo strong{font-size:15px;font-weight:500}
+  #tset #acctplan,#tset #acctplan *{font-size:13px!important}
+  .sgbox{border-radius:12px}
+  .sgbox>.mitem.m2{min-height:52px;padding:8px 14px}
+  .sgbox .m2txt b{font:500 15px/1.25 var(--body)!important}
+  .sgbox .m2txt small{font-size:13px!important}
+  /* quieter tab bar: label only under the active tab */
+  .tabbar{padding:0 8px env(safe-area-inset-bottom);background:color-mix(in srgb,var(--bg) 82%,transparent);border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+  .tabbar button{min-height:52px;gap:2px;font:500 11px var(--body)}
+  .tabbar button span{display:none}
+  .tabbar button[aria-current="page"] span{display:block}
+  .tabbar svg{width:22px;height:22px}
 }</style>
 </head>
 <body>
@@ -6117,7 +6202,7 @@ function modeName(inv){const b=billOf(inv);return t(b==="period"?"bm.period_"+in
 function renderDash(fetch){if(!session||isGuest()||!P())return;const p=P(),nm=String(p.first||"").trim(),mName=clean(new Date().toLocaleDateString(loc(),{month:"long"}));
   $("d_hi").textContent=nm?t("d.hi",{name:nm}):t("d.hi0");$("d_date").textContent=clean(new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"}));
   const dr=draftsList()[0],rb=$("d_resume");rb.hidden=!dr;
-  if(dr){rb.innerHTML=`<span class="dri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="drt"><span class="drh"><b>${esc(t("d.resume"))}</b><span class="dra">${esc(money(invTotal(dr.inv)))}</span></span>${dr.inv.billto?`<span class="drc">${esc(dr.inv.billto)}</span>`:""}<small class="drp">${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(workText(dr.inv))}</small><small class="drm">${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(modeName(dr.inv))} · ${esc(workText(dr.inv))}</small></span><span class="dchev" aria-hidden="true">›</span>`;rb.onclick=()=>openDraft(dr)}
+  if(dr){rb.innerHTML=`<span class="dri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="drt"><span class="drh"><b>${esc(t("d.resume"))}</b><span class="dra">${esc(money(invTotal(dr.inv)))}</span></span><span class="drc${dr.inv.billto?"":" noc"}"><span class="drpill">${esc(t("d.st_draft"))}</span><span class="drcn">${esc(dr.inv.billto||t("wz.r_none"))}</span></span><small class="drp">${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(workText(dr.inv))}</small><small class="drm">${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(modeName(dr.inv))} · ${esc(workText(dr.inv))}</small></span><span class="dchev" aria-hidden="true">›</span>`;rb.onclick=()=>openDraft(dr)}
   $("d_month_l").textContent=t("d.month",{m:mName});$("d_paid_l").textContent=t("d.paid_m",{m:mName});$("d_pend_l").textContent=t("d.due");
   $("d_split").hidden=!plan.premium;$("d_pro").hidden=!!plan.premium;$("d_pro").textContent=t("d.pro_link")+" ›";$("d_pro").onclick=()=>showPremium("p.why_paid");$("d_pend").onclick=()=>{histFilt="wait";goTab("inv")};
   const L=sumData,sk='<span class="dskel"></span>';$("d_err").hidden=!(sumErr&&!L);$("d_err").textContent=t("d.err");
