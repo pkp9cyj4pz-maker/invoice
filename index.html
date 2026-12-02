@@ -214,6 +214,14 @@ button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field label{font-size:.82rem;font-weight:700;color:var(--muted)}
+.fields .cfield,.fields .sfield{grid-column:1/-1}
+.cchips{display:flex;flex-wrap:wrap;gap:6px}.cchips:empty{display:none}
+.cchip{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.86rem;font-weight:600;min-height:34px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.cchip.on{border-color:var(--accent);color:var(--accent);background:transparent}
+.cchip.on::before{content:"\2713\00a0"}
+.cchip:disabled{opacity:.5;cursor:default}
+.nohint{margin:6px 0 0;font-size:.8rem;color:var(--muted)}.nohint:empty{display:none}
+.nohint button{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:0}
 .invmeta{font-size:.88rem}
 .invmeta summary{cursor:pointer;color:var(--muted)}
 .invmeta .fields{grid-template-columns:repeat(3,1fr);margin-top:10px}
@@ -2250,8 +2258,8 @@ html[data-bill]:not([data-bill="hourly"]) .hronly{display:none!important}
         <p id="mailsent" class="mailsent" hidden></p>
       </div>
       <div class="fields">
-        <div class="field"><label for="billto" data-i18n="ctx.client">Client</label><select id="billto"></select><input id="billto_new" data-i18n-ph="ctx.client_ph" hidden></div>
-        <div class="field"><label for="site" data-i18n="ctx.site">Site (optional)</label><select id="site"></select><input id="site_new" data-i18n-ph="ctx.site_ph" hidden></div>
+        <div class="field cfield"><label for="billto" data-i18n="ctx.client">Client</label><input id="billto" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" data-i18n-ph="ctx.client_ph2"><div id="cchips" class="cchips"></div></div>
+        <div class="field sfield"><label for="site" data-i18n="ctx.site">Site (optional)</label><select id="site"></select><input id="site_new" data-i18n-ph="ctx.site_ph" hidden></div>
       </div>
       <div class="invmeta">
         <div class="metagrid">
@@ -2261,7 +2269,7 @@ html[data-bill]:not([data-bill="hourly"]) .hronly{display:none!important}
           <div class="field"><label for="issue" data-i18n="meta.issue">Issued</label><input id="issue" type="date"></div>
           <div class="field"><label for="due" data-i18n="meta.due">Due</label><input id="due" type="date"></div>
         </div>
-        <p class="note" id="cabn_msg" style="margin:4px 0 0"></p>
+        <p class="note" id="cabn_msg" style="margin:4px 0 0"></p><p class="nohint" id="no_hint"></p>
       </div>
       <div class="field memail" id="emailfield" hidden><label for="billto_email" data-i18n="meta.cemail">Client email (optional)</label><input id="billto_email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="accounts@client.com.au" aria-describedby="email_need"><p id="email_need" class="err fneed" role="status" hidden data-i18n="mail.need_field">Enter your client's email to send the invoice.</p></div>
       <div class="saverow"><button class="primary" id="savebtn" type="button"></button></div>
@@ -2852,7 +2860,7 @@ en:{
   "pn.week":"Weekly","pn.fortnight":"Fortnightly","pn.month":"Monthly",
   "nav.prev":"Previous period","nav.next":"Next period","nav.today":"Back to today",
   "ctx.client":"Client","ctx.site":"Site (optional)","ctx.choose":"Choose…","ctx.add_client":"+ Add a client","ctx.add_site":"+ Add a site",
-  "ctx.client_ph":"Business you bill","ctx.site_ph":"Address or suburb",
+  "ctx.client_ph":"Business you bill","ctx.client_ph2":"Type your client's name","meta.no_first":"First invoice for {c}","meta.no_next":"Follows invoice {n} for {c}","meta.no_reset":"Use the next number ({n})","ctx.site_ph":"Address or suburb",
   "meta.no":"Invoice no.","meta.issue":"Issued","meta.due":"Due","meta.sum":"Invoice {no} · issued {issue} · due {due}",
   "save.btn":"Save invoice","save.done":"Saved ✓",
   "st.saving":"Saving…","st.in_hist":"In your history. Changes save automatically.","st.not_saved":"Not in your history yet.",
@@ -3398,7 +3406,7 @@ fr:{
   "pn.week":"1 semaine","pn.fortnight":"2 semaines","pn.month":"1 mois",
   "nav.prev":"Période précédente","nav.next":"Période suivante","nav.today":"Revenir à aujourd'hui",
   "ctx.client":"Client","ctx.site":"Lieu de travail (facultatif)","ctx.choose":"Choisir…","ctx.add_client":"+ Ajouter un client","ctx.add_site":"+ Ajouter un lieu",
-  "ctx.client_ph":"Entreprise facturée","ctx.site_ph":"Adresse ou quartier",
+  "ctx.client_ph":"Entreprise facturée","ctx.client_ph2":"Tape le nom du client","meta.no_first":"1re facture pour {c}","meta.no_next":"Suite de la facture n° {n} pour {c}","meta.no_reset":"Remettre le numéro suivant ({n})","ctx.site_ph":"Adresse ou quartier",
   "meta.no":"N° facture","meta.issue":"Émise le","meta.due":"Échéance","meta.sum":"Facture n° {no} · émise le {issue} · échéance {due}",
   "save.btn":"Enregistrer la facture","save.done":"Enregistrée ✓",
   "st.saving":"Enregistrement…","st.in_hist":"Dans ton historique. Tes changements s'enregistrent tout seuls.","st.not_saved":"Pas encore dans ton historique.",
@@ -3851,7 +3859,7 @@ es:{
   "ctx.choose":"Elegir…",
   "ctx.add_client":"+ Agregar un cliente",
   "ctx.add_site":"+ Agregar un lugar",
-  "ctx.client_ph":"Empresa a la que facturas",
+  "ctx.client_ph":"Empresa a la que facturas","ctx.client_ph2":"Escribe el nombre del cliente","meta.no_first":"Primera factura para {c}","meta.no_next":"Sigue a la factura {n} de {c}","meta.no_reset":"Usar el número siguiente ({n})",
   "ctx.site_ph":"Dirección o barrio",
   "meta.no":"Factura n.º",
   "meta.issue":"Emitida",
@@ -4548,7 +4556,7 @@ it:{
   "ctx.choose":"Scegli…",
   "ctx.add_client":"+ Aggiungi un cliente",
   "ctx.add_site":"+ Aggiungi un cantiere",
-  "ctx.client_ph":"Azienda che fatturi",
+  "ctx.client_ph":"Azienda che fatturi","ctx.client_ph2":"Scrivi il nome del cliente","meta.no_first":"Prima fattura per {c}","meta.no_next":"Segue la fattura n. {n} per {c}","meta.no_reset":"Usa il numero successivo ({n})",
   "ctx.site_ph":"Indirizzo o quartiere",
   "meta.no":"N. fattura",
   "meta.issue":"Emessa il",
@@ -5249,7 +5257,7 @@ pt:{
   "ctx.choose":"Escolher…",
   "ctx.add_client":"+ Adicionar cliente",
   "ctx.add_site":"+ Adicionar obra",
-  "ctx.client_ph":"Empresa que você fatura",
+  "ctx.client_ph":"Empresa que você fatura","ctx.client_ph2":"Digite o nome do cliente","meta.no_first":"Primeira fatura para {c}","meta.no_next":"Continua da fatura nº {n} de {c}","meta.no_reset":"Usar o próximo número ({n})",
   "ctx.site_ph":"Endereço ou bairro",
   "meta.no":"Fatura nº",
   "meta.issue":"Emitida em",
@@ -5553,7 +5561,7 @@ function workText(inv){const b=billOf(inv);if(b==="hourly")return dur(invHours(i
 const PT={week:{file:"Weekly"},fortnight:{file:"Fortnightly"},month:{file:"Monthly"}};
 function periodRange(type,ref){const d=parse(ref);if(type==="month")return[isoLocal(new Date(d.getFullYear(),d.getMonth(),1,12)),isoLocal(new Date(d.getFullYear(),d.getMonth()+1,0,12))];
   const s=mondayOf(ref);return[s,addDays(s,type==="fortnight"?13:6)]}
-function periodShift(type,start,dir){if(type==="month"){const d=parse(start);return isoLocal(new Date(d.getFullYear(),d.getMonth()+dir,1,12))}return addDays(start,dir*(type==="fortnight"?14:7))}
+function periodShift(type,start,dir){if(type==="month"){const d=parse(start);return isoLocal(new Date(d.getFullYear(),d.getMonth()+dir,1,12))}return addDays(start,dir*7)}   /* fortnight too: one week per tap, so 23 Nov - 6 Dec is reachable, not only fixed pairs */
 function datesBetween(a,b){const out=[];for(let d=a,n=0;d<=b&&n<62;d=addDays(d,1),n++)out.push(d);return out}
 const invType=inv=>PT[inv&&inv.type]?inv.type:"week";
 const todayIso=()=>isoLocal(new Date());
@@ -5562,11 +5570,13 @@ function defaultName(inv){return `${PT[invType(inv)].file} ${dm(inv.start)}–${
 /* invoice numbers run per client: a new client starts at 1, an old client carries on from its last number.
    lastInvBy comes from the server (finished invoices); older servers only send one global number. */
 const cKey=v=>String(v||"").trim().toLowerCase();
-function nextInvNo(billto){const p=P();if(billto===undefined)billto=p.inv&&p.inv.billto;const k=cKey(billto),by=p.lastInvBy;
-  let m=by&&typeof by==="object"?(+by[k]||0):(+p.lastInvNo||0);
-  const seen=inv=>{if(inv&&(!by||cKey(inv.billto)===k))m=Math.max(m,parseInt(inv.invno)||0)};
-  (p.saved||[]).forEach(e=>seen(e.inv));Object.values(p.drafts||{}).forEach(d=>{if(d&&d.finished)seen(d)});
-  const cur=p.inv;if(cur&&cur.finished)seen(cur);return m+1}
+function lastInvNo(billto){const p=P(),k=cKey(billto),by=p.lastInvBy;
+  let m=by&&typeof by==="object"?(+by[k]||0):0;
+  const seen=inv=>{if(inv&&inv.finished&&cKey(inv.billto)===k)m=Math.max(m,parseInt(inv.invno)||0)};   /* only finished invoices count: an unfinished draft never uses up a number */
+  (p.saved||[]).forEach(e=>seen(e.inv));Object.values(p.drafts||{}).forEach(seen);seen(p.inv);return m}
+function nextInvNo(billto){const p=P();if(billto===undefined)billto=p.inv&&p.inv.billto;return lastInvNo(billto)+1}
+/* an unfinished invoice always shows the next number for its client, unless you typed one yourself */
+function fixInvNo(inv){if(inv&&!inv.finished&&!inv.invnoSet){const n=nextInvNo(inv.billto);if(String(inv.invno)!==String(n))inv.invno=n}}
 function blankRow(date,site){const p=P();return{date,loc:site,desc:p.desc||"Services",start:"",end:"",pause:0,hours:0,rate:isWkd(date)?0:(p.rate||0)}}
 function buildRows(a,b,site,prev){const by={};(prev||[]).forEach(r=>{if(r.date)by[r.date]=r});return datesBetween(a,b).map(d=>by[d]||blankRow(d,site))}
 function newInv(type,ref){const p=P(),old=p.inv||{},[a,b]=periodRange(type,ref),site=old.site||state.sites[0]||"";
@@ -5619,7 +5629,8 @@ function listOpts(list,cur,addKey){const l=[...list];if(cur&&!l.includes(cur))l.
   return `<option value="">${esc(t("ctx.choose"))}</option>`+l.map(c=>`<option${c===cur?" selected":""}>${esc(c)}</option>`).join("")+`<option value="__new">${esc(t(addKey))}</option>`}
 /* "This week" / "Last week" / "Next week" above the dates */
 function relLabel(inv,ty){const cur=periodRange(ty,todayIso())[0];
-  if(inv.start===cur)return t("rel.this_"+ty);if(inv.start===periodShift(ty,cur,-1))return t("rel.last_"+ty);if(inv.start===periodShift(ty,cur,1))return t("rel.next_"+ty);return t("per."+ty)}
+  const step=ty==="fortnight"?2:1,sh=d=>ty==="month"?periodShift(ty,cur,d):addDays(cur,d*7*step);
+  if(inv.start===cur)return t("rel.this_"+ty);if(inv.start===sh(-1))return t("rel.last_"+ty);if(inv.start===sh(1))return t("rel.next_"+ty);return t("per."+ty)}
 /* client / site: a plain text box while the list is empty (no hidden "+ Add" option to find), a list once there is one */
 function pickUI(sel,inp,list,cur,addKey){const direct=!list.length&&!cur,n=$(inp);
   $(sel).innerHTML=listOpts(list,cur,addKey);$(sel).hidden=direct;
@@ -5630,10 +5641,23 @@ function renderWeek(){const inv=I(),ty=invType(inv);
   $("plabel").textContent=ty==="month"?clean(parse(inv.start).toLocaleDateString(loc(),{month:"long",year:"numeric"})):relLabel(inv,ty);
   $("wtitle").textContent=rangeText(inv.start,inv.end);
   $("thisweek").hidden=inv.start===periodRange(ty,todayIso())[0];
-  pickUI("billto","billto_new",state.clients,inv.billto,"ctx.add_client");pickUI("site","site_new",state.sites,inv.site,"ctx.add_site");
-  $("invno").value=inv.invno||"";$("issue").value=inv.issue||"";$("due").value=inv.due||"";
+  fixInvNo(inv);renderClient();pickUI("site","site_new",state.sites,inv.site,"ctx.add_site");
+  $("invno").value=inv.invno||"";renderNoHint();$("issue").value=inv.issue||"";$("due").value=inv.due||"";
   if(document.activeElement!==$("billto_abn"))$("billto_abn").value=inv.billto_abn?fmtAbn(inv.billto_abn):"";if(document.activeElement!==$("billto_email"))$("billto_email").value=inv.billto_email||"";renderCabnMsg();
-  const lk=locked();["billto","site","billto_new","site_new","invno","issue","due","billto_abn"].forEach(id=>{$(id).disabled=lk});}
+  const lk=locked();["billto","site","site_new","invno","issue","due","billto_abn"].forEach(id=>{$(id).disabled=lk});$("cchips").querySelectorAll("button").forEach(b=>b.disabled=lk)}
+function clientName(v){v=String(v||"").replace(/\s+/g," ").trim();const k=cKey(v);return state.clients.find(c=>cKey(c)===k)||v}   /* "abc pty" picks your saved "ABC Pty" */
+function renderClient(){const inv=I(),f=$("billto");if(document.activeElement!==f)f.value=inv.billto||"";renderChips()}
+function renderChips(){const inv=I(),box=$("cchips"),f=$("billto"),typing=document.activeElement===f?cKey(f.value):"";
+  let l=state.clients.filter(c=>!typing||cKey(c).includes(typing));if(inv.billto&&!state.clients.some(c=>cKey(c)===cKey(inv.billto)))l=[inv.billto,...l];
+  box.innerHTML="";l.slice(0,12).forEach(c=>{const b=document.createElement("button");b.type="button";b.className="cchip"+(cKey(c)===cKey(inv.billto)?" on":"");b.textContent=c;b.disabled=locked();
+    b.onmousedown=e=>e.preventDefault();b.onclick=()=>{f.value=c;setClient(c);f.blur()};box.appendChild(b)})}
+function setClient(v){if(locked()){renderWeek();return}v=clientName(v);if(v&&!state.clients.some(c=>cKey(c)===cKey(v)))state.clients.push(v);
+  if(v===(I().billto||"")){renderWeek();return}setPick("billto",v)}
+function renderNoHint(){const inv=I(),h=$("no_hint"),set=html=>{if(h.dataset.k!==html){h.dataset.k=html;h.innerHTML=html}};   /* unchanged: keep the same button, so a tap that blurs the number box still lands */
+  if(!inv.billto||inv.finished){set("");return}
+  const n=nextInvNo(inv.billto),last=lastInvNo(inv.billto);
+  if(inv.invnoSet&&String(inv.invno)!==String(n)){set(`<button type="button" id="no_reset">${esc(t("meta.no_reset",{n}))}</button>`);return}
+  set(esc(last?t("meta.no_next",{n:last,c:inv.billto}):t("meta.no_first",{c:inv.billto})))}
 function renderCabnMsg(){const v=String(I().billto_abn||"").replace(/\D/g,""),c=invCalc(I(),meNow());
   $("cabn_msg").textContent=v&&!abnOk(v)?t("meta.cabn_bad"):(c.taxable&&c.total>=100000?t("meta.cabn_1000"):"")}
 function renderStatus(){if(!session||!P())return;const e=curEntry(),b=$("savebtn");
@@ -5743,10 +5767,15 @@ function wirePick(selId,inpId,list,key){
   $(inpId).addEventListener("blur",commit)}
 function setPick(key,v){if(locked()){renderWeek();return}const inv=I(),old=inv[key];inv[key]=v;
   if(key==="site")inv.rows.forEach(r=>{if(!r.loc||r.loc===old)r.loc=v});
-  if(key==="billto"){inv.billto_abn=(P().clientAbn||{})[v]||"";inv.billto_email=(P().clientEmail||{})[v]||"";if(!inv.finished)inv.invno=nextInvNo(v)}
+  if(key==="billto"){inv.billto_abn=(P().clientAbn||{})[v]||"";inv.billto_email=(P().clientEmail||{})[v]||"";if(!inv.finished){inv.invnoSet=false;inv.invno=nextInvNo(v)}}
   renderWeek();renderDays();renderOnboard();save()}
-wirePick("billto","billto_new","clients","billto");wirePick("site","site_new","sites","site");
-["invno","issue","due"].forEach(k=>$(k).addEventListener("change",e=>{if(locked()){renderWeek();return}I()[k]=e.target.value;if(k!=="invno")I()[k+"Set"]=true;renderWeek();save()}));
+wirePick("site","site_new","sites","site");
+$("billto").addEventListener("input",renderChips);
+$("no_hint").addEventListener("click",e=>{if(!e.target.closest("#no_reset")||locked())return;const i=I();i.invnoSet=false;fixInvNo(i);renderWeek();save()});$("billto").addEventListener("focus",renderChips);
+$("billto").addEventListener("change",e=>setClient(e.target.value));
+$("billto").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur()}});
+$("billto").addEventListener("blur",()=>setTimeout(renderChips,0));
+["invno","issue","due"].forEach(k=>$(k).addEventListener("change",e=>{if(locked()){renderWeek();return}I()[k]=e.target.value;I()[k+"Set"]=!(k==="invno"&&String(e.target.value)===String(nextInvNo()));renderWeek();save()}));
 
 const draftKey=inv=>invType(inv)+":"+inv.start;
 function stashDraft(){const p=P(),inv=p&&p.inv;if(!inv||plan.premium||inv.finished||!hasHours(inv))return;p.drafts=p.drafts||{};
@@ -5929,7 +5958,7 @@ function renderHist(){const p=P(),all0=(p.saved||[]).slice().sort((a,b)=>(b.inv.
           const {data:pr}=await sb.rpc("get_my_profile");if(pr&&"last_invno" in pr)p.lastInvNo=+pr.last_invno||0;if(pr&&pr.last_invno_by&&typeof pr.last_invno_by==="object")p.lastInvBy=pr.last_invno_by}catch(err){}}
         p.saved=p.saved.filter(x=>x.id!==e.id);
         if(p.curSaved===e.id){p.curSaved=null;const o=p.inv||{};p.inv={billto:o.billto,site:o.site};p.inv=newInv(invType(inv),inv.start);renderAll()}
-        else if(p.inv&&!p.inv.finished&&!(p.saved||[]).some(x=>x.inv&&String(x.inv.invno)===String(p.inv.invno))&&(parseInt(p.inv.invno)||0)>nextInvNo()){p.inv.invno=nextInvNo();renderAll()}
+        else if(p.inv&&!p.inv.finished){fixInvNo(p.inv);renderAll()}
         save();flushSave();renderHist();renderStatus()})()};
     ul.appendChild(li)})}
 
@@ -7501,7 +7530,7 @@ $("lock_dl").onclick=()=>{if(!finishing)doFinish()};   /* finished invoice: the 
 function finishReady(){const p=P(),inv=I();
     if(!p.abnLocked||!abnOk(p.abn)){pdfMsg(t("fin.abn_missing"));openSheet("p_infos");return false}
     if(!infosDone()||!bsbOk(p.bsb)){pdfMsg(t("fin.details"));openSheet("p_infos");if(p.bsb&&!bsbOk(p.bsb))checkField("bsb");return false}
-    if(!inv.billto){pdfMsg(t("pdfm.need_client"));const f=$("billto").hidden?$("billto_new"):$("billto");f.focus();f.scrollIntoView({block:"center"});return false}
+    if(!inv.billto){pdfMsg(t("pdfm.need_client"));const f=$("billto");f.focus();f.scrollIntoView({block:"center"});return false}
     {const b=billOf(inv);
       if(b==="daily"&&!dRate(inv)){pdfMsg(t("bm.need_drate"));$("d_rate").focus();$("d_rate").scrollIntoView({block:"center"});return false}
       if(b==="daily"&&!workDays(inv)){pdfMsg(t("bm.need_days"));$("d_days").scrollIntoView({block:"center"});return false}
@@ -7536,7 +7565,7 @@ function openReview(){const inv=I(),p=P(),c=invCalc(inv,meNow()),d=inv.rows.filt
   openSheet("p_review")}
 $("rv_body").addEventListener("click",e=>{const b=e.target.closest("[data-rvchg]");if(!b)return;const k=b.dataset.rvchg;
   if(k==="infos"){openSheet("p_infos");return}closeSheet();
-  if(k==="billto"){const f=$("billto").hidden?$("billto_new"):$("billto");f.scrollIntoView({block:"center"});f.focus();return}
+  if(k==="billto"){const f=$("billto");f.scrollIntoView({block:"center"});f.focus();return}
   const d=document.querySelector(".invmeta");d.open=true;d.scrollIntoView({block:"center"});$("issue").focus()});
 document.addEventListener("click",e=>{if(!e.target.closest(".qrprem"))return;if(isGuest()){openSheet("p_gsign");return}showPremium("p.why_qr")});
 $("rv_go").onclick=()=>{closeSheet();if(finishReady())doFinish()};
@@ -7548,7 +7577,7 @@ async function doFinish(o){o=o||{};if(finishing)return;const p=P(),inv=I(),lk=lo
   confirmUntil=0;finishing=true;const b=$("pdfbtn");b.disabled=true;b.textContent=t("bar.working");
   try{await flushSave();   /* the server reads your latest details */
     let JsPDF;try{JsPDF=await loadJsPDF()}catch(e){pdfMsg(t("pdfm.no_lib"));return}   /* library first: a failed load never uses up a free invoice */
-    const {data:out,error}=await sb.rpc("finish_invoice",{p_draft_id:inv.id,p_inv:clone(inv)});
+    fixInvNo(inv);const {data:out,error}=await sb.rpc("finish_invoice",{p_draft_id:inv.id,p_inv:clone(inv)});
     if(error){pdfMsg(/JWT|auth|401/i.test(error.message||"")?t("fin.auth"):t("fin.server"));return}
     if(out&&out.ok){
       const me={...(out.me||{})};if(!("gst_v" in me))me.gst=!!p.gstReg;   /* older server script: use the current setting */["email","phone","addr","bsb","acc"].forEach(k=>{if(p[k])me[k]=p[k]});if(fullName(p))me.name=fullName(p);if(myLogo())me.logo=myLogo();if(myTcol())me.tcol=myTcol();
@@ -7565,7 +7594,7 @@ async function doFinish(o){o=o||{};if(finishing)return;const p=P(),inv=I(),lk=lo
       save();flushSave();renderAll();pdfMsg(t(again?"fin.again":"fin.done"));askReview(again);return}
     const st=out&&out.status;
     if(st==="limit"){plan.free_used=Math.max(plan.free_used||0,plan.free_limit??3);showPremium("p.why_limit")}
-    else if(st==="dup_no"){if(out.per_client&&p.lastInvBy){const k=cKey(inv.billto);p.lastInvBy[k]=Math.max(+p.lastInvBy[k]||0,+out.last_invno||0)}else{p.lastInvBy=null;p.lastInvNo=Math.max(+p.lastInvNo||0,+out.last_invno||0)}inv.invno=nextInvNo(inv.billto);renderWeek();save();pdfMsg(t("fin.dup_no",{no:inv.invno}))}
+    else if(st==="dup_no"){if(out.per_client&&p.lastInvBy){const k=cKey(inv.billto);p.lastInvBy[k]=Math.max(+p.lastInvBy[k]||0,+out.last_invno||0)}else{p.lastInvBy=null;p.lastInvNo=Math.max(+p.lastInvNo||0,+out.last_invno||0)}inv.invnoSet=false;inv.invno=nextInvNo(inv.billto);renderWeek();save();pdfMsg(t("fin.dup_no",{no:inv.invno}))}
     else if(st==="blocked"){plan.blocked=true;pdfMsg(t("fin.blocked",{email:SUPPORT_EMAIL}))}
     else if(st==="abn_taken")pdfMsg(t("fin.abn_taken"));
     else if(st==="abn_invalid"){pdfMsg(t("fin.abn_invalid"));openSheet("p_infos")}
