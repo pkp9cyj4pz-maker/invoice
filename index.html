@@ -6091,7 +6091,7 @@ const BUILD="2026-12-03T06:00";
 async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
   const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
-  const m=(await r.text()).match(/const BUILD="2026-12-03T06:00"]+)"/);if(!m||!(m[1]>BUILD))return;
+  const m=(await r.text()).match(/const BUILD="([^"]+)"/);if(!m||!(m[1]>BUILD))return;
   let done="";try{done=sessionStorage.getItem("sb_upd")||""}catch(e){}if(done===m[1])return;try{sessionStorage.setItem("sb_upd",m[1])}catch(e){}
   try{await flushSave()}catch(e){}location.reload()}catch(e){}}
 setTimeout(checkUpdate,4000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(checkUpdate,800)});
