@@ -2024,7 +2024,72 @@ button.dsp{cursor:pointer}
   .tabbar button span{display:none}
   .tabbar button[aria-current="page"] span{display:block}
   .tabbar svg{width:22px;height:22px}
-}</style>
+}
+/* ---------- Invoices tab v2 ---------- */
+#tinv{gap:16px}
+.isum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.isum:empty{display:none}
+.ism{display:flex;flex-direction:column;gap:2px;min-width:0;padding:0 12px;background:none;border:0;border-radius:0;text-align:left;color:var(--ink);font:inherit;min-height:0}
+.ism:first-child{padding-left:0}
+.ism+.ism{border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.ism span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ism b{font-family:var(--mono);font-weight:600;font-size:clamp(14px,3.9vw,17px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ism small{font-size:12px;color:var(--muted)}
+.ism.due b{color:var(--hivis)}
+.ism.late.on b,.ism.late.on small{color:var(--red)}
+.ism.ok b{color:var(--green)}
+.ism.hi b{color:var(--hivis)}
+.isum:has(.ipro){grid-template-columns:auto 1fr}
+.ism.ipro{justify-content:center;cursor:pointer;color:var(--gold)}
+.ism.ipro span{color:var(--gold);font-weight:500;white-space:normal}
+.hfilt{margin-top:-4px}
+.hfilt button{display:inline-flex;align-items:center;gap:6px}
+.hfilt .fc{font:600 11px var(--mono);opacity:.7}
+.hfilt button[aria-pressed="true"] .fc{opacity:.8}
+.icli select{width:100%;min-height:40px;border:0;border-radius:10px;background:var(--field);color:var(--ink);font:500 15px var(--body);padding:0 12px}
+#isecs{display:flex;flex-direction:column;gap:20px}
+.isech{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.isech h2{margin:0;font:600 13px/1.3 var(--body);color:var(--muted)}
+.isech h2 span{font-family:var(--mono);font-weight:500;margin-left:4px;opacity:.8}
+.isech b{font:600 13px var(--mono);color:var(--muted)}
+.isec.due .isech h2{color:var(--accent)}
+.isec.paid .isech h2{color:var(--green)}
+.ilist{list-style:none;margin:0;padding:0}
+.irow{display:grid;grid-template-columns:1fr 44px;align-items:center;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+.irow:last-child{border-bottom:0}
+.isec.draft .irow,.irow:not(:has(.imore)){grid-template-columns:1fr}
+.iopen{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:3px 12px;width:100%;min-height:60px;padding:10px 0;background:none;border:0;border-radius:0;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.ic{min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic em{font-style:normal;font-weight:400;color:var(--muted);font-size:13px}
+.ia{font-family:var(--mono);font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.im{min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.is{text-align:right;white-space:nowrap}
+.irow.late .ia{color:var(--red)}
+.imore{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);display:grid;place-items:center;justify-self:end}
+.imore svg{width:20px;height:20px;fill:currentColor}
+.irow.open .imore{background:var(--field);color:var(--ink)}
+.imenu{grid-column:1/-1;display:flex;flex-direction:column;margin:0 0 10px;border-radius:12px;background:var(--field);overflow:hidden}
+.imenu button{display:flex;align-items:center;min-height:46px;padding:0 14px;border:0;border-radius:0;background:none;color:var(--ink);font:500 15px var(--body);text-align:left}
+.imenu button+button{border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.imenu button.on{color:var(--green)}
+.imenu button.del{color:var(--red)}
+.imenu button.del.warn{background:color-mix(in srgb,var(--red-strong) 18%,transparent);font-weight:700}
+.iren{display:flex;gap:8px;padding:8px}
+.iren input{flex:1;min-width:0;min-height:42px;font-size:16px}
+.iempty{margin:8px 0;color:var(--muted);font-size:15px}
+.ifoot{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ifoot .aside{margin:0;border:0;background:var(--field);border-radius:12px}
+.ifoot .hexport{margin:0;padding:6px 2px;border:0;background:none}
+.ifoot .hexport .exico{display:none}
+.ifoot #histfree{margin:0}
+
+.ic{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:anywhere;line-height:1.25}
+.iopen{align-items:start}
+.is{align-self:center}
+.ism{padding:0 8px}
+.ism b{font-size:clamp(13px,3.55vw,17px)}
+.ifoot .aside .asl{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+@media (max-width:600px){#tinv{gap:14px}.isum{padding:10px 0}.ism{padding:0 10px}}</style>
 </head>
 <body>
 
@@ -2814,10 +2879,12 @@ button.dsp{cursor:pointer}
   <main id="tinv" class="wrap tabpage" hidden>
     <h1 class="tabh" data-i18n="tab.inv">Invoices</h1>
     <div class="hsearch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="hq" type="search" enterkeyhint="search" autocomplete="off" data-i18n-ph="s.search_ph" data-i18n-aria="s.search_ph" aria-label="Search"><button type="button" id="hq_x" hidden data-i18n-aria="s.clear" aria-label="Clear search">×</button></div>
+    <div class="isum" id="isum"></div>
     <div class="hfilt" id="hfilt" role="group" data-i18n-aria="f.aria" aria-label="Filter invoices"></div>
-    <details class="hstats" id="hstats"><summary><span data-i18n="st.title">Financial summary</span><b id="hst_key"></b></summary><div id="hst_body"></div></details>
-    <section class="dsec" id="tdrafts" hidden aria-labelledby="dr_t"><h2 class="dsl2" id="dr_t" data-i18n="i.drafts">Drafts</h2><ul id="draftlist" class="dlist"></ul></section>
-    <section class="dsec" id="histhost" aria-labelledby="hh_t"><h2 class="dsl2" id="hh_t" data-i18n="i.finished">Finished invoices</h2></section>
+    <div class="icli" id="icli" hidden><select id="icli_sel" data-i18n-aria="h.cli_lbl" aria-label="Client"></select></div>
+    <div id="isecs"></div>
+    <div id="ifoot" class="ifoot"></div>
+    <div id="histhost" hidden></div>
   </main>
   <main id="tset" class="wrap tabpage" hidden>
     <h1 class="tabh" data-i18n="tab.set">Settings</h1>
@@ -3025,8 +3092,9 @@ en:{
   "a.zero_free":"None left",
   "wz.title":"Create an invoice","wz.step":"Step {n} of 3","wz.l1":"How","wz.l2":"Your work","wz.l3":"Check","wz.q1":"How did you *work*?","wz.q1s":"Choose how you're paid. You can change it later.","wz.per":"How often do you invoice?","wz.q2":"What did you *do*?","wz.q2_hourly":"Each day: start and finish, or just the hours. The maths is done for you.","wz.q2_daily":"Your day rate, then tap the days you worked.","wz.q2_period":"The amount agreed for this period.","wz.q2_fixed":"The price agreed for the job.","wz.maj":"+ Add a higher rate","wz.maj_n":"{n} on","wz.maj_s":"Overtime, night hours or public holidays. Each one has its own rate.","wz.q3":"Check and *send*","wz.q3s":"Who you bill, the invoice details and the total.","wz.back":"‹ Back","wz.next":"Continue →","wz.need":"Add your work first.","wz.rec":"Summary","wz.r_client":"Client","wz.r_none":"Not chosen yet","wz.r_period":"Period","wz.r_days":"Days worked","wz.r_hours":"Total hours","wz.r_rate":"Rate","wz.r_ot":"Overtime","wz.r_nt":"Night hours","wz.r_ph":"Public holidays","wz.r_fixed":"Agreed amount","wz.r_exp":"Expenses","wz.r_sub":"Subtotal","wz.r_gst":"GST (10%)","wz.r_nogst":"No GST (not registered)","wz.r_total":"Total AUD",
   "tab.home":"Home","tab.inv":"Invoices","tab.set":"Settings","tab.aria":"Main sections","d.hi":"Hi {name}","d.hi0":"Welcome","d.create":"Create an invoice","d.create_s":"Hours in, PDF invoice out in 30 seconds.","d.resume":"Continue your draft","d.month":"Invoiced in {m}","d.inv0":"No invoice yet","d.inv1":"1 invoice","d.invn":"{n} invoices","d.pending":"Awaiting payment","d.late":"{n} overdue","d.allpaid":"All paid","d.nopend":"Nothing to chase","d.pay_pro":"Track who has paid you","d.recent":"Latest invoices","d.all":"See all","d.empty":"Your finished invoices will show here.","d.err":"Couldn't load your totals. Check your connection.","d.st_paid":"Paid","d.st_late":"Overdue","d.st_wait":"Unpaid","d.st_sent":"Sent","d.st_done":"Finished","d.loading":"Loading…","i.drafts":"Drafts","i.finished":"Finished invoices","app.home":"‹ Home","top.prof":"Settings and profile",
-  "d.paid_m":"Paid in {m}","d.due":"To receive","d.pro_link":"Track your payments · Premium","f.all":"All","f.wait":"Unpaid","f.paid":"Paid","f.late":"Overdue","f.done":"Finished","h.more":"More actions","d.st_draft":"Draft","sg.pro":"Business details","sg.bill":"Invoicing","sg.look":"Personalisation","sg.acct":"Account","sg.help":"Help","f.aria":"Filter invoices","h.none_f":"No invoice here.",
+  "d.paid_m":"Paid in {m}","d.due":"To receive","d.pro_link":"Track your payments · Premium","f.all":"All","f.wait":"To receive","f.paid":"Paid","f.late":"Overdue","f.done":"Finished","h.more":"More actions","d.st_draft":"Draft","sg.pro":"Business details","sg.bill":"Invoicing","sg.look":"Personalisation","sg.acct":"Account","sg.help":"Help","f.aria":"Filter invoices","h.none_f":"No invoice here.",
   "s.search_ph":"Client, number or amount","s.clear":"Clear search","st.title":"Financial summary","st.total":"Total invoiced","st.year":"In {y}","st.paid":"Paid","st.count":"Invoices","s.none":"No invoice matches “{q}”.",
+  "sec.due":"To collect","ia.pdf":"Download PDF","ia.paid":"Mark as paid","ia.unpaid":"Cancel payment","i.cli_all":"All clients","i.late_amt":"Overdue",
   "bm.title":"How are you paid?","bm.hourly":"By the hour","bm.hourly_s":"hours × rate","bm.daily":"By the day","bm.daily_s":"days × day rate","bm.period":"Fixed amount","bm.period_s":"same amount each period","bm.period_week":"Fixed weekly","bm.period_fortnight":"Fixed fortnightly","bm.period_month":"Fixed monthly","bm.fixed":"Fixed price","bm.fixed_s":"per job or project","bm.d_rate":"Day rate ($/day)","bm.d_rate_ph":"e.g. 350","bm.desc_ph":"e.g. Services","bm.d_days":"Days worked (tap to add or remove)","bm.f_per":"Period billed","bm.f_from":"Start","bm.f_to":"End","bm.f_amt":"Agreed price ($)","bm.f_amt_week":"Amount for the week ($)","bm.f_amt_fortnight":"Amount for the fortnight ($)","bm.f_amt_month":"Amount for the month ($)","bm.f_desc_job":"What the job is","bm.f_desc_job_ph":"e.g. Website redesign, end-of-lease clean…","bm.f_desc_per_ph":"e.g. Weekly services","bm.f_note_per":"The amount doesn't depend on your hours: you bill the amount agreed for the period.","bm.f_note_job":"The price agreed with your client for this job. No hours needed.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Enter your day rate.","bm.need_days":"Tap at least one day you worked.","bm.need_amt":"Enter the amount to bill.","bm.bad_dates":"The end date is before the start date.",
   "gi.note":"No account yet: your details stay on this phone. Your ABN is linked to your account when you create it.","gi.abn_kept":"ABN noted. It will be linked to your account when you create it.",
   "g.title":"Create your free account","g.text":"Your invoice is almost ready. Create your free account to add your ABN and download the PDF. Your hours are kept.","g.l1":"3 free invoices, no card","g.l2":"Your ABN, BSB and GST on every invoice","g.l3":"Takes 1 minute","g.go":"Create my free account","g.login":"I already have an account","g.later":"Keep filling in my hours","g.top":"Create account","g.note":"Your hours are kept: create your account and they move into it.","g.saved":"Saved on this phone. Create your account to keep it for good.",
@@ -3575,8 +3643,9 @@ fr:{
   "a.zero_free":"Aucune gratuite",
   "wz.title":"Créer une facture","wz.step":"Étape {n} sur 3","wz.l1":"Mode","wz.l2":"Travail","wz.l3":"Vérifier","wz.q1":"Comment as-tu *travaillé* ?","wz.q1s":"Choisis comment tu es payé. Tu pourras changer plus tard.","wz.per":"Tu factures tous les…","wz.q2":"Qu'as-tu *fait* ?","wz.q2_hourly":"Pour chaque jour : début et fin, ou juste les heures. Le calcul se fait tout seul.","wz.q2_daily":"Ton tarif à la journée, puis touche les jours travaillés.","wz.q2_period":"Le montant convenu pour cette période.","wz.q2_fixed":"Le prix convenu pour le travail.","wz.maj":"+ Ajouter une majoration","wz.maj_n":"{n} active(s)","wz.maj_s":"Heures sup, heures de nuit ou jours fériés. Chacun a son propre taux.","wz.q3":"Vérifie et *envoie*","wz.q3s":"À qui tu factures, les infos de la facture et le total.","wz.back":"‹ Retour","wz.next":"Continuer →","wz.need":"Ajoute d'abord ton travail.","wz.rec":"Récapitulatif","wz.r_client":"Client","wz.r_none":"Pas encore choisi","wz.r_period":"Période","wz.r_days":"Jours travaillés","wz.r_hours":"Total d'heures","wz.r_rate":"Tarif","wz.r_ot":"Heures sup","wz.r_nt":"Heures de nuit","wz.r_ph":"Jours fériés","wz.r_fixed":"Montant convenu","wz.r_exp":"Frais","wz.r_sub":"Sous-total","wz.r_gst":"GST (10 %)","wz.r_nogst":"Pas de GST (non inscrit)","wz.r_total":"Total AUD",
   "tab.home":"Accueil","tab.inv":"Factures","tab.set":"Paramètres","tab.aria":"Sections principales","d.hi":"Bonjour {name}","d.hi0":"Bienvenue","d.create":"Créer une facture","d.create_s":"Tes heures, ta facture PDF en 30 secondes.","d.resume":"Reprendre ton brouillon","d.month":"Facturé en {m}","d.inv0":"Aucune facture","d.inv1":"1 facture","d.invn":"{n} factures","d.pending":"En attente de paiement","d.late":"{n} en retard","d.allpaid":"Tout est payé","d.nopend":"Rien à relancer","d.pay_pro":"Suis qui t'a payé","d.recent":"Dernières factures","d.all":"Tout voir","d.empty":"Tes factures terminées s'afficheront ici.","d.err":"Impossible de charger tes totaux. Vérifie ta connexion.","d.st_paid":"Payée","d.st_late":"En retard","d.st_wait":"En attente","d.st_sent":"Envoyée","d.st_done":"Terminée","d.loading":"Chargement…","i.drafts":"Brouillons","i.finished":"Factures terminées","app.home":"‹ Accueil","top.prof":"Paramètres et profil",
-  "d.paid_m":"Payé en {m}","d.due":"À recevoir","d.pro_link":"Suis tes paiements · Premium","f.all":"Toutes","f.wait":"En attente","f.paid":"Payées","f.late":"En retard","f.done":"Terminées","h.more":"Plus d'actions","d.st_draft":"Brouillon","sg.pro":"Informations professionnelles","sg.bill":"Facturation","sg.look":"Personnalisation","sg.acct":"Compte","sg.help":"Aide","f.aria":"Filtrer les factures","h.none_f":"Aucune facture ici.",
+  "d.paid_m":"Payé en {m}","d.due":"À recevoir","d.pro_link":"Suis tes paiements · Premium","f.all":"Toutes","f.wait":"À recevoir","f.paid":"Payées","f.late":"En retard","f.done":"Terminées","h.more":"Plus d'actions","d.st_draft":"Brouillon","sg.pro":"Informations professionnelles","sg.bill":"Facturation","sg.look":"Personnalisation","sg.acct":"Compte","sg.help":"Aide","f.aria":"Filtrer les factures","h.none_f":"Aucune facture ici.",
   "s.search_ph":"Client, numéro ou montant","s.clear":"Effacer la recherche","st.title":"Résumé financier","st.total":"Total facturé","st.year":"En {y}","st.paid":"Payé","st.count":"Factures","s.none":"Aucune facture ne correspond à « {q} ».",
+  "sec.due":"À encaisser","ia.pdf":"Télécharger le PDF","ia.paid":"Marquer comme payée","ia.unpaid":"Annuler le paiement","i.cli_all":"Tous les clients","i.late_amt":"En retard",
   "bm.title":"Comment tu es payé ?","bm.hourly":"À l'heure","bm.hourly_s":"heures × taux","bm.daily":"À la journée","bm.daily_s":"jours × tarif","bm.period":"Forfait","bm.period_s":"même montant à chaque période","bm.period_week":"Forfait semaine","bm.period_fortnight":"Forfait 2 semaines","bm.period_month":"Forfait mois","bm.fixed":"Prix fixe","bm.fixed_s":"par mission","bm.d_rate":"Tarif par jour ($/jour)","bm.d_rate_ph":"ex. 350","bm.desc_ph":"ex. Services","bm.d_days":"Jours travaillés (touche pour ajouter / retirer)","bm.f_per":"Période facturée","bm.f_from":"Début","bm.f_to":"Fin","bm.f_amt":"Prix convenu ($)","bm.f_amt_week":"Montant de la semaine ($)","bm.f_amt_fortnight":"Montant des 2 semaines ($)","bm.f_amt_month":"Montant du mois ($)","bm.f_desc_job":"Description de la mission","bm.f_desc_job_ph":"ex. Refonte du site web, ménage de fin de bail…","bm.f_desc_per_ph":"ex. Weekly services","bm.f_note_per":"Le montant ne dépend pas des heures : tu factures le forfait convenu pour la période.","bm.f_note_job":"Prix convenu avec le client pour cette mission. Les heures ne sont pas demandées.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Indique ton tarif par jour.","bm.need_days":"Touche au moins un jour travaillé.","bm.need_amt":"Indique le montant à facturer.","bm.bad_dates":"La date de fin est avant la date de début.",
   "gi.note":"Pas encore de compte : tes infos restent sur ce téléphone. Ton ABN sera lié à ton compte quand tu le créeras.","gi.abn_kept":"ABN noté. Il sera lié à ton compte quand tu le créeras.",
   "g.title":"Crée ton compte gratuit","g.text":"Ta facture est presque prête. Crée ton compte gratuit pour ajouter ton ABN et télécharger le PDF. Tes heures sont gardées.","g.l1":"3 factures gratuites, sans carte","g.l2":"Ton ABN, ton BSB et la GST sur chaque facture","g.l3":"Ça prend 1 minute","g.go":"Créer mon compte gratuit","g.login":"J'ai déjà un compte","g.later":"Continuer à remplir mes heures","g.top":"Créer un compte","g.note":"Tes heures sont gardées : crée ton compte et elles y sont transférées.","g.saved":"Gardé sur ce téléphone. Crée ton compte pour le garder pour de bon.",
@@ -4033,8 +4102,9 @@ es:{
   "i.first_ph":"ej. Juan Carlos",
   "wz.title":"Crear una factura","wz.step":"Paso {n} de 3","wz.l1":"Modo","wz.l2":"Trabajo","wz.l3":"Revisar","wz.q1":"¿Cómo *trabajaste*?","wz.q1s":"Elige cómo te pagan. Puedes cambiarlo después.","wz.per":"¿Cada cuánto facturas?","wz.q2":"¿Qué *hiciste*?","wz.q2_hourly":"Cada día: inicio y fin, o solo las horas. El cálculo se hace solo.","wz.q2_daily":"Tu tarifa por día y luego toca los días trabajados.","wz.q2_period":"El monto acordado para este período.","wz.q2_fixed":"El precio acordado por el trabajo.","wz.maj":"+ Agregar un recargo","wz.maj_n":"{n} activo(s)","wz.maj_s":"Horas extra, horas nocturnas o festivos. Cada uno tiene su propia tarifa.","wz.q3":"Revisa y *envía*","wz.q3s":"A quién facturas, los datos de la factura y el total.","wz.back":"‹ Atrás","wz.next":"Continuar →","wz.need":"Primero agrega tu trabajo.","wz.rec":"Resumen","wz.r_client":"Cliente","wz.r_none":"Aún no elegido","wz.r_period":"Período","wz.r_days":"Días trabajados","wz.r_hours":"Horas totales","wz.r_rate":"Tarifa","wz.r_ot":"Horas extra","wz.r_nt":"Horas nocturnas","wz.r_ph":"Festivos","wz.r_fixed":"Monto acordado","wz.r_exp":"Gastos","wz.r_sub":"Subtotal","wz.r_gst":"GST (10 %)","wz.r_nogst":"Sin GST (no registrado)","wz.r_total":"Total AUD",
   "tab.home":"Inicio","tab.inv":"Facturas","tab.set":"Ajustes","tab.aria":"Secciones principales","d.hi":"Hola {name}","d.hi0":"Bienvenido","d.create":"Crear una factura","d.create_s":"Tus horas, tu factura PDF en 30 segundos.","d.resume":"Continuar tu borrador","d.month":"Facturado en {m}","d.inv0":"Ninguna factura","d.inv1":"1 factura","d.invn":"{n} facturas","d.pending":"Pendiente de pago","d.late":"{n} vencida(s)","d.allpaid":"Todo pagado","d.nopend":"Nada pendiente","d.pay_pro":"Sigue quién te pagó","d.recent":"Últimas facturas","d.all":"Ver todo","d.empty":"Tus facturas terminadas aparecerán aquí.","d.err":"No se pudieron cargar tus totales. Revisa tu conexión.","d.st_paid":"Pagada","d.st_late":"Vencida","d.st_wait":"Pendiente","d.st_sent":"Enviada","d.st_done":"Terminada","d.loading":"Cargando…","i.drafts":"Borradores","i.finished":"Facturas terminadas","app.home":"‹ Inicio","top.prof":"Ajustes y perfil",
-  "d.paid_m":"Pagado en {m}","d.due":"Por cobrar","d.pro_link":"Sigue tus pagos · Premium","f.all":"Todas","f.wait":"Pendientes","f.paid":"Pagadas","f.late":"Vencidas","f.done":"Terminadas","h.more":"Más acciones","d.st_draft":"Borrador","sg.pro":"Datos profesionales","sg.bill":"Facturación","sg.look":"Personalización","sg.acct":"Cuenta","sg.help":"Ayuda","f.aria":"Filtrar facturas","h.none_f":"Ninguna factura aquí.",
+  "d.paid_m":"Pagado en {m}","d.due":"Por cobrar","d.pro_link":"Sigue tus pagos · Premium","f.all":"Todas","f.wait":"Por cobrar","f.paid":"Pagadas","f.late":"Vencidas","f.done":"Terminadas","h.more":"Más acciones","d.st_draft":"Borrador","sg.pro":"Datos profesionales","sg.bill":"Facturación","sg.look":"Personalización","sg.acct":"Cuenta","sg.help":"Ayuda","f.aria":"Filtrar facturas","h.none_f":"Ninguna factura aquí.",
   "s.search_ph":"Cliente, número o importe","s.clear":"Borrar la búsqueda","st.title":"Resumen financiero","st.total":"Total facturado","st.year":"En {y}","st.paid":"Pagado","st.count":"Facturas","s.none":"Ninguna factura coincide con «{q}».",
+  "sec.due":"Por cobrar","ia.pdf":"Descargar el PDF","ia.paid":"Marcar como pagada","ia.unpaid":"Anular el pago","i.cli_all":"Todos los clientes","i.late_amt":"Vencido",
   "bm.title":"¿Cómo te pagan?","bm.hourly":"Por hora","bm.hourly_s":"horas × tarifa","bm.daily":"Por día","bm.daily_s":"días × tarifa","bm.period":"Monto fijo","bm.period_s":"mismo monto cada periodo","bm.period_week":"Fijo semanal","bm.period_fortnight":"Fijo quincenal","bm.period_month":"Fijo mensual","bm.fixed":"Precio fijo","bm.fixed_s":"por trabajo","bm.d_rate":"Tarifa por día ($/día)","bm.d_rate_ph":"p. ej. 350","bm.desc_ph":"p. ej. Services","bm.d_days":"Días trabajados (toca para añadir o quitar)","bm.f_per":"Periodo facturado","bm.f_from":"Inicio","bm.f_to":"Fin","bm.f_amt":"Precio acordado ($)","bm.f_amt_week":"Monto de la semana ($)","bm.f_amt_fortnight":"Monto de la quincena ($)","bm.f_amt_month":"Monto del mes ($)","bm.f_desc_job":"Descripción del trabajo","bm.f_desc_job_ph":"p. ej. Rediseño web, limpieza de fin de contrato…","bm.f_desc_per_ph":"p. ej. Weekly services","bm.f_note_per":"El monto no depende de tus horas: facturas lo acordado para el periodo.","bm.f_note_job":"Precio acordado con tu cliente para este trabajo. No hacen falta horas.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Indica tu tarifa por día.","bm.need_days":"Toca al menos un día trabajado.","bm.need_amt":"Indica el monto a facturar.","bm.bad_dates":"La fecha de fin es anterior a la de inicio.",
   "gi.note":"Aún sin cuenta: tus datos se quedan en este móvil. Tu ABN se vinculará a tu cuenta cuando la crees.","gi.abn_kept":"ABN anotado. Se vinculará a tu cuenta cuando la crees.",
   "g.title":"Crea tu cuenta gratis","g.text":"Tu factura está casi lista. Crea tu cuenta gratis para añadir tu ABN y descargar el PDF. Tus horas se guardan.","g.l1":"3 facturas gratis, sin tarjeta","g.l2":"Tu ABN, BSB y GST en cada factura","g.l3":"Lleva 1 minuto","g.go":"Crear mi cuenta gratis","g.login":"Ya tengo una cuenta","g.later":"Seguir llenando mis horas","g.top":"Crear cuenta","g.note":"Tus horas se guardan: crea tu cuenta y pasan a ella.","g.saved":"Guardado en este móvil. Crea tu cuenta para conservarlo.",
@@ -4589,8 +4659,9 @@ it:{
   "i.first_ph":"es. Marco Antonio",
   "wz.title":"Crea una fattura","wz.step":"Passo {n} di 3","wz.l1":"Modalità","wz.l2":"Lavoro","wz.l3":"Verifica","wz.q1":"Come hai *lavorato*?","wz.q1s":"Scegli come vieni pagato. Puoi cambiarlo dopo.","wz.per":"Ogni quanto fatturi?","wz.q2":"Cosa hai *fatto*?","wz.q2_hourly":"Ogni giorno: inizio e fine, o solo le ore. Il calcolo è automatico.","wz.q2_daily":"La tua tariffa giornaliera, poi tocca i giorni lavorati.","wz.q2_period":"L'importo concordato per questo periodo.","wz.q2_fixed":"Il prezzo concordato per il lavoro.","wz.maj":"+ Aggiungi una maggiorazione","wz.maj_n":"{n} attiva(e)","wz.maj_s":"Straordinari, ore notturne o festivi. Ognuno ha la sua tariffa.","wz.q3":"Controlla e *invia*","wz.q3s":"A chi fatturi, i dati della fattura e il totale.","wz.back":"‹ Indietro","wz.next":"Continua →","wz.need":"Aggiungi prima il tuo lavoro.","wz.rec":"Riepilogo","wz.r_client":"Cliente","wz.r_none":"Non ancora scelto","wz.r_period":"Periodo","wz.r_days":"Giorni lavorati","wz.r_hours":"Ore totali","wz.r_rate":"Tariffa","wz.r_ot":"Straordinari","wz.r_nt":"Ore notturne","wz.r_ph":"Festivi","wz.r_fixed":"Importo concordato","wz.r_exp":"Spese","wz.r_sub":"Subtotale","wz.r_gst":"GST (10%)","wz.r_nogst":"Nessuna GST (non registrato)","wz.r_total":"Totale AUD",
   "tab.home":"Home","tab.inv":"Fatture","tab.set":"Impostazioni","tab.aria":"Sezioni principali","d.hi":"Ciao {name}","d.hi0":"Benvenuto","d.create":"Crea una fattura","d.create_s":"Le tue ore, la tua fattura PDF in 30 secondi.","d.resume":"Riprendi la bozza","d.month":"Fatturato a {m}","d.inv0":"Nessuna fattura","d.inv1":"1 fattura","d.invn":"{n} fatture","d.pending":"In attesa di pagamento","d.late":"{n} scaduta(e)","d.allpaid":"Tutto pagato","d.nopend":"Niente da sollecitare","d.pay_pro":"Segui chi ti ha pagato","d.recent":"Ultime fatture","d.all":"Vedi tutte","d.empty":"Le tue fatture completate appariranno qui.","d.err":"Impossibile caricare i totali. Controlla la connessione.","d.st_paid":"Pagata","d.st_late":"Scaduta","d.st_wait":"In attesa","d.st_sent":"Inviata","d.st_done":"Completata","d.loading":"Caricamento…","i.drafts":"Bozze","i.finished":"Fatture completate","app.home":"‹ Home","top.prof":"Impostazioni e profilo",
-  "d.paid_m":"Pagato a {m}","d.due":"Da incassare","d.pro_link":"Segui i tuoi pagamenti · Premium","f.all":"Tutte","f.wait":"In attesa","f.paid":"Pagate","f.late":"Scadute","f.done":"Completate","h.more":"Altre azioni","d.st_draft":"Bozza","sg.pro":"Dati professionali","sg.bill":"Fatturazione","sg.look":"Personalizzazione","sg.acct":"Account","sg.help":"Aiuto","f.aria":"Filtra le fatture","h.none_f":"Nessuna fattura qui.",
+  "d.paid_m":"Pagato a {m}","d.due":"Da incassare","d.pro_link":"Segui i tuoi pagamenti · Premium","f.all":"Tutte","f.wait":"Da incassare","f.paid":"Pagate","f.late":"Scadute","f.done":"Completate","h.more":"Altre azioni","d.st_draft":"Bozza","sg.pro":"Dati professionali","sg.bill":"Fatturazione","sg.look":"Personalizzazione","sg.acct":"Account","sg.help":"Aiuto","f.aria":"Filtra le fatture","h.none_f":"Nessuna fattura qui.",
   "s.search_ph":"Cliente, numero o importo","s.clear":"Cancella la ricerca","st.title":"Riepilogo finanziario","st.total":"Totale fatturato","st.year":"Nel {y}","st.paid":"Pagato","st.count":"Fatture","s.none":"Nessuna fattura corrisponde a «{q}».",
+  "sec.due":"Da incassare","ia.pdf":"Scarica il PDF","ia.paid":"Segna come pagata","ia.unpaid":"Annulla il pagamento","i.cli_all":"Tutti i clienti","i.late_amt":"Scaduto",
   "bm.title":"Come vieni pagato?","bm.hourly":"A ore","bm.hourly_s":"ore × tariffa","bm.daily":"A giornata","bm.daily_s":"giorni × tariffa","bm.period":"Importo fisso","bm.period_s":"stesso importo ogni periodo","bm.period_week":"Fisso settimanale","bm.period_fortnight":"Fisso quindicinale","bm.period_month":"Fisso mensile","bm.fixed":"Prezzo fisso","bm.fixed_s":"per lavoro","bm.d_rate":"Tariffa giornaliera ($/giorno)","bm.d_rate_ph":"es. 350","bm.desc_ph":"es. Services","bm.d_days":"Giorni lavorati (tocca per aggiungere / togliere)","bm.f_per":"Periodo fatturato","bm.f_from":"Inizio","bm.f_to":"Fine","bm.f_amt":"Prezzo concordato ($)","bm.f_amt_week":"Importo della settimana ($)","bm.f_amt_fortnight":"Importo delle 2 settimane ($)","bm.f_amt_month":"Importo del mese ($)","bm.f_desc_job":"Descrizione del lavoro","bm.f_desc_job_ph":"es. Rifacimento sito web, pulizia di fine contratto…","bm.f_desc_per_ph":"es. Weekly services","bm.f_note_per":"L'importo non dipende dalle ore: fatturi quanto concordato per il periodo.","bm.f_note_job":"Prezzo concordato con il cliente per questo lavoro. Le ore non servono.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Inserisci la tariffa giornaliera.","bm.need_days":"Tocca almeno un giorno lavorato.","bm.need_amt":"Inserisci l'importo da fatturare.","bm.bad_dates":"La data di fine è prima di quella di inizio.",
   "gi.note":"Ancora senza account: i tuoi dati restano su questo telefono. Il tuo ABN sarà collegato all'account quando lo crei.","gi.abn_kept":"ABN salvato. Sarà collegato al tuo account quando lo crei.",
   "g.title":"Crea il tuo account gratuito","g.text":"La tua fattura è quasi pronta. Crea l'account gratuito per aggiungere il tuo ABN e scaricare il PDF. Le tue ore restano salvate.","g.l1":"3 fatture gratis, senza carta","g.l2":"ABN, BSB e GST su ogni fattura","g.l3":"Ci vuole 1 minuto","g.go":"Crea il mio account gratuito","g.login":"Ho già un account","g.later":"Continua a inserire le ore","g.top":"Crea account","g.note":"Le tue ore restano salvate: crea l'account e passano lì.","g.saved":"Salvato su questo telefono. Crea l'account per conservarlo.",
@@ -5294,8 +5365,9 @@ pt:{
   "i.first_ph":"ex. João Pedro",
   "wz.title":"Criar uma fatura","wz.step":"Etapa {n} de 3","wz.l1":"Modo","wz.l2":"Trabalho","wz.l3":"Revisar","wz.q1":"Como você *trabalhou*?","wz.q1s":"Escolha como você é pago. Dá para mudar depois.","wz.per":"Com que frequência você fatura?","wz.q2":"O que você *fez*?","wz.q2_hourly":"Cada dia: início e fim, ou só as horas. O cálculo é automático.","wz.q2_daily":"Sua diária e depois toque nos dias trabalhados.","wz.q2_period":"O valor combinado para este período.","wz.q2_fixed":"O preço combinado pelo trabalho.","wz.maj":"+ Adicionar um adicional","wz.maj_n":"{n} ativo(s)","wz.maj_s":"Horas extras, noturnas ou feriados. Cada um tem sua própria taxa.","wz.q3":"Revise e *envie*","wz.q3s":"Para quem você fatura, os dados da fatura e o total.","wz.back":"‹ Voltar","wz.next":"Continuar →","wz.need":"Adicione seu trabalho primeiro.","wz.rec":"Resumo","wz.r_client":"Cliente","wz.r_none":"Ainda não escolhido","wz.r_period":"Período","wz.r_days":"Dias trabalhados","wz.r_hours":"Total de horas","wz.r_rate":"Taxa","wz.r_ot":"Horas extras","wz.r_nt":"Horas noturnas","wz.r_ph":"Feriados","wz.r_fixed":"Valor combinado","wz.r_exp":"Despesas","wz.r_sub":"Subtotal","wz.r_gst":"GST (10%)","wz.r_nogst":"Sem GST (não registrado)","wz.r_total":"Total AUD",
   "tab.home":"Início","tab.inv":"Faturas","tab.set":"Configurações","tab.aria":"Seções principais","d.hi":"Olá {name}","d.hi0":"Bem-vindo","d.create":"Criar uma fatura","d.create_s":"Suas horas, sua fatura PDF em 30 segundos.","d.resume":"Continuar seu rascunho","d.month":"Faturado em {m}","d.inv0":"Nenhuma fatura","d.inv1":"1 fatura","d.invn":"{n} faturas","d.pending":"Aguardando pagamento","d.late":"{n} atrasada(s)","d.allpaid":"Tudo pago","d.nopend":"Nada a cobrar","d.pay_pro":"Acompanhe quem te pagou","d.recent":"Últimas faturas","d.all":"Ver tudo","d.empty":"Suas faturas concluídas aparecerão aqui.","d.err":"Não foi possível carregar seus totais. Verifique sua conexão.","d.st_paid":"Paga","d.st_late":"Atrasada","d.st_wait":"Pendente","d.st_sent":"Enviada","d.st_done":"Concluída","d.loading":"Carregando…","i.drafts":"Rascunhos","i.finished":"Faturas concluídas","app.home":"‹ Início","top.prof":"Configurações e perfil",
-  "d.paid_m":"Pago em {m}","d.due":"A receber","d.pro_link":"Acompanhe seus pagamentos · Premium","f.all":"Todas","f.wait":"Pendentes","f.paid":"Pagas","f.late":"Atrasadas","f.done":"Concluídas","h.more":"Mais ações","d.st_draft":"Rascunho","sg.pro":"Dados profissionais","sg.bill":"Faturamento","sg.look":"Personalização","sg.acct":"Conta","sg.help":"Ajuda","f.aria":"Filtrar faturas","h.none_f":"Nenhuma fatura aqui.",
+  "d.paid_m":"Pago em {m}","d.due":"A receber","d.pro_link":"Acompanhe seus pagamentos · Premium","f.all":"Todas","f.wait":"A receber","f.paid":"Pagas","f.late":"Atrasadas","f.done":"Concluídas","h.more":"Mais ações","d.st_draft":"Rascunho","sg.pro":"Dados profissionais","sg.bill":"Faturamento","sg.look":"Personalização","sg.acct":"Conta","sg.help":"Ajuda","f.aria":"Filtrar faturas","h.none_f":"Nenhuma fatura aqui.",
   "s.search_ph":"Cliente, número ou valor","s.clear":"Limpar a busca","st.title":"Resumo financeiro","st.total":"Total faturado","st.year":"Em {y}","st.paid":"Pago","st.count":"Faturas","s.none":"Nenhuma fatura corresponde a “{q}”.",
+  "sec.due":"A receber","ia.pdf":"Baixar o PDF","ia.paid":"Marcar como paga","ia.unpaid":"Cancelar o pagamento","i.cli_all":"Todos os clientes","i.late_amt":"Atrasado",
   "bm.title":"Como você é pago?","bm.hourly":"Por hora","bm.hourly_s":"horas × valor","bm.daily":"Por dia","bm.daily_s":"dias × diária","bm.period":"Valor fixo","bm.period_s":"mesmo valor a cada período","bm.period_week":"Fixo semanal","bm.period_fortnight":"Fixo quinzenal","bm.period_month":"Fixo mensal","bm.fixed":"Preço fixo","bm.fixed_s":"por serviço","bm.d_rate":"Diária ($/dia)","bm.d_rate_ph":"ex. 350","bm.desc_ph":"ex. Services","bm.d_days":"Dias trabalhados (toque para adicionar / tirar)","bm.f_per":"Período faturado","bm.f_from":"Início","bm.f_to":"Fim","bm.f_amt":"Preço combinado ($)","bm.f_amt_week":"Valor da semana ($)","bm.f_amt_fortnight":"Valor da quinzena ($)","bm.f_amt_month":"Valor do mês ($)","bm.f_desc_job":"Descrição do serviço","bm.f_desc_job_ph":"ex. Novo site, faxina de fim de contrato…","bm.f_desc_per_ph":"ex. Weekly services","bm.f_note_per":"O valor não depende das suas horas: você fatura o combinado para o período.","bm.f_note_job":"Preço combinado com o cliente para este serviço. Não precisa de horas.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Informe sua diária.","bm.need_days":"Toque em pelo menos um dia trabalhado.","bm.need_amt":"Informe o valor a faturar.","bm.bad_dates":"A data de fim é antes da data de início.",
   "gi.note":"Ainda sem conta: seus dados ficam neste celular. Seu ABN será vinculado à sua conta quando você criá-la.","gi.abn_kept":"ABN anotado. Ele será vinculado à sua conta quando você criá-la.",
   "g.title":"Crie sua conta grátis","g.text":"Sua fatura está quase pronta. Crie sua conta grátis para adicionar seu ABN e baixar o PDF. Suas horas ficam guardadas.","g.l1":"3 faturas grátis, sem cartão","g.l2":"Seu ABN, BSB e GST em cada fatura","g.l3":"Leva 1 minuto","g.go":"Criar minha conta grátis","g.login":"Já tenho uma conta","g.later":"Continuar preenchendo minhas horas","g.top":"Criar conta","g.note":"Suas horas ficam guardadas: crie sua conta e elas passam para ela.","g.saved":"Salvo neste celular. Crie sua conta para guardar de vez.",
@@ -6157,7 +6229,7 @@ document.querySelectorAll("#tabbar [data-tab]").forEach(b=>b.onclick=()=>goTab(b
  grp("sg.bill",[q('[data-open="p_remind"]'),$("m_premium"),$("m_manage")]);
  grp("sg.look",[$("m_brand"),q('[data-open="p_lang"]:not(#m_prefs)')]);
  grp("sg.acct",[$("m_account"),$("m_ref"),$("m_install"),$("m_help"),$("m_admin"),$("logout")]);
- $("m_prefs").remove();$("m_settings").remove();$("histhost").appendChild($("p_hist"));$("p_hist").hidden=false}
+ $("m_prefs").remove();$("m_settings").remove();$("histhost").appendChild($("p_hist"));$("p_hist").hidden=false;["aside","hexport","histfree"].forEach(id=>$("ifoot").appendChild($(id)))}
 $("btn_prof").onclick=()=>goTab("set");$("app_home").onclick=()=>goTab("dash");
 $("d_all").onclick=()=>goTab("inv");
 /* the finished invoices come from the server (finished_invoices); paid / unpaid exists only for Premium (saved on each history entry) */
@@ -6175,10 +6247,10 @@ function invStats(rows){const pm=paidMap(),today=todayIso(),ym=today.slice(0,7),
   const S=a=>Math.round(a.reduce((x,r)=>x+r.t,0)*100)/100,isPaid=r=>!!(pm[r.id]&&pm[r.id].paid),by=(a,p)=>a.filter(r=>String(r.i).startsWith(p));
   const paid=rows.filter(isPaid),unpaid=rows.filter(r=>!isPaid(r)),month=by(rows,ym),year=by(rows,yr);
   return {n:rows.length,total:S(rows),month:S(month),monthN:month.length,year:S(year),yearN:year.length,
-    paid:S(paid),paidMonth:S(paid.filter(r=>String(pm[r.id].paid).startsWith(ym))),due:S(unpaid),dueN:unpaid.length,lateN:unpaid.filter(r=>r.u&&r.u<today).length}}
+    paid:S(paid),paidMonth:S(paid.filter(r=>String(pm[r.id].paid).startsWith(ym))),due:S(unpaid),dueN:unpaid.length,lateN:unpaid.filter(r=>r.u&&r.u<today).length,lateAmt:S(unpaid.filter(r=>r.u&&r.u<today))}}
 async function loadSum(){if(!sb||!session||isGuest()||sumBusy)return;sumBusy=true;
   try{const {data,error}=await sb.rpc("my_invoice_summary");if(!error&&data&&data.ok){sumData=data.invoices||[];sumErr=false}else sumErr=true}catch(e){sumErr=true}
-  finally{sumBusy=false}if(scr==="dash"&&!$("dash").hidden)renderDash(false);if(scr==="inv"&&!$("tinv").hidden)renderHstats()}
+  finally{sumBusy=false}if(scr==="dash"&&!$("dash").hidden)renderDash(false);if(scr==="inv"&&!$("tinv").hidden)renderISum()}
 const paidMap=()=>{const m={};(P().saved||[]).forEach(e=>{if(e.inv&&e.inv.id)m[e.inv.id]=e});return m};
 const cntTxt=n=>t(n===0?"d.inv0":n===1?"d.inv1":"d.invn",{n});
 function dashPill(x,pm){if(!plan.premium)return["",t("d.st_done")];const e=pm[x.d];if(e&&e.paid)return["ok",t("d.st_paid")];
@@ -6221,33 +6293,76 @@ let histFilt="all",histQ="";
 /* search: client, invoice number or amount ("1320", "1 320,00", "$1,320") */
 function qMatch(inv,e){const q=histQ.trim().toLowerCase();if(!q)return true;
   if(String(inv.billto||"").toLowerCase().includes(q)||(e&&e.custom&&String(e.name||"").toLowerCase().includes(q)))return true;
+  if(rangeText(inv.start,inv.end).toLowerCase().includes(q)||[inv.start,inv.end,inv.issue].some(d=>d&&(String(d).includes(q)||dmy(d).includes(q))))return true;
   const qn=q.replace(/^(n°|no\.?|#|nº)\s*/,"");if(qn&&String(inv.invno||"").toLowerCase()===qn)return true;
   const d=q.replace(/[^0-9]/g,"");if(d.length<2&&!/^\d+$/.test(q))return false;if(!d)return false;
   const amt=Math.round(invTotal(inv)*100),cents=String(amt),whole=String(Math.floor(amt/100));
   return whole.startsWith(d)||cents.startsWith(d)||String(inv.invno||"")===d}
 $("hq").addEventListener("input",e=>{histQ=e.target.value;$("hq_x").hidden=!histQ;renderInvTab()});
 $("hq_x").onclick=()=>{histQ="";$("hq").value="";$("hq_x").hidden=true;renderInvTab();$("hq").focus()};
-try{if(localStorage.getItem("sb_hstats")==="1")$("hstats").open=true}catch(e){}
-$("hstats").addEventListener("toggle",()=>{try{localStorage.setItem("sb_hstats",$("hstats").open?"1":"0")}catch(e){}});
-const asideEl=$("aside");
-function renderHstats(){const rows=finRows().filter(r=>!histCli||cKey(r.b)===histCli),st=invStats(rows),yr=todayIso().slice(0,4),box=$("hst_body");
-  $("hstats").hidden=!st.n;const cell=(l,v,c,sm)=>`<div class="${c||""}"><span>${esc(l)}</span><b>${esc(v)}</b>${sm?`<small>${esc(sm)}</small>`:""}</div>`;
-  $("hst_key").textContent=money(plan.premium?st.due:st.total);$("hst_key").title=plan.premium?t("d.due"):t("st.total");$("hst_key").classList.toggle("late",plan.premium&&st.lateN>0);
-  asideEl.remove();box.innerHTML=`<div class="hsg">${cell(t("st.total"),money(st.total),"hi")}${cell(t("st.year",{y:yr}),money(st.year))}`+
-    (plan.premium?cell(t("st.paid"),money(st.paid),"ok")+cell(t("d.due"),money(st.due),st.lateN?"late":"",st.lateN?t("d.late",{n:st.lateN}):""):cell(t("st.count"),String(st.n)))+`</div>`;
-  box.appendChild(asideEl)}
 const HF=()=>plan.premium?["all","drafts","wait","late","paid"]:["all","drafts","done"];
 function histState(e){const inv=e.inv||{};if(!inv.finished)return"draft";if(!plan.premium)return"done";if(e.paid)return"paid";if(isLate(e))return"late";return"wait"}
 function histPass(e){const st=histState(e);return histFilt==="all"||histFilt===st||(histFilt==="wait"&&st==="late")||(histFilt==="done"&&st!=="draft")}
 function histPill(e){const st=histState(e),sent=e.inv&&e.inv.sent&&e.inv.sent.to;
   const m={draft:["",t("d.st_draft")],done:["",t("d.st_done")],paid:["ok",t("d.st_paid")],late:["late",t("d.st_late")],wait:sent?["sent",t("d.st_sent")]:["wait",t("d.st_wait")]}[st];
   return `<span class="dpill ${m[0]}">${esc(m[1])}</span>`}
+/* ---------- Invoices tab: summary, filters, client, three sections (drafts / to collect / paid) ---------- */
+const asideEl=$("aside");let invOpen=null;
+function renderHstats(){renderISum()}
+function invItems(){const p=P(),out=[];draftsList().forEach(o=>out.push({k:"draft",o,inv:o.inv,st:"draft"}));
+  (p.saved||[]).forEach(e=>{if(e.inv&&e.inv.finished)out.push({k:"fin",e,inv:e.inv,st:histState(e)})});
+  return out.filter(x=>(!histCli||cKey(x.inv.billto)===histCli)&&qMatch(x.inv,x.e||null))}
+function renderISum(){const rows=finRows().filter(r=>!histCli||cKey(r.b)===histCli),st=invStats(rows),box=$("isum");
+  if(!st.n&&!sumData){box.innerHTML="";return}
+  const c=(cls,l,v,sm)=>`<div class="ism ${cls}"><span>${esc(l)}</span><b>${esc(v)}</b>${sm?`<small>${esc(sm)}</small>`:""}</div>`;
+  box.innerHTML=plan.premium?c("due",t("d.due"),money(st.due),st.dueN?cntTxt(st.dueN):"")+c("late"+(st.lateN?" on":""),t("i.late_amt"),money(st.lateAmt),st.lateN?cntTxt(st.lateN):"")+c("ok",t("st.paid"),money(st.paid),"")
+    :c("hi",t("st.total"),money(st.total),cntTxt(st.n))+`<button type="button" class="ism ipro" id="ipro"><span>${esc(t("d.pro_link"))} ›</span></button>`;
+  const pb=$("ipro");if(pb)pb.onclick=()=>showPremium("p.why_paid")}
 function renderInvTab(){if(!session||isGuest()||!P())return;if(!HF().includes(histFilt))histFilt="all";
-  $("hfilt").innerHTML=HF().map(k=>`<button type="button" data-f="${k}" aria-pressed="${k===histFilt}">${esc(t(k==="drafts"?"i.drafts":"f."+k))}</button>`).join("");
-  $("hfilt").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{histFilt=b.dataset.f;renderInvTab()});
-  const ds=draftsList().filter(o=>qMatch(o.inv,null)),ul=$("draftlist");$("tdrafts").hidden=!ds.length||!["all","drafts"].includes(histFilt);$("histhost").hidden=histFilt==="drafts";
-  ul.innerHTML=ds.map((o,i)=>`<li><button type="button" data-dr="${i}"><span class="dn">${esc(o.inv.billto||t("wz.r_none"))}</span><span class="da">${esc(money(invTotal(o.inv)))}</span><span class="ds">${esc(rangeText(o.inv.start,o.inv.end))} · ${esc(workText(o.inv))}</span><span class="dp"><span class="dpill">${esc(t("d.st_draft"))}</span></span></button></li>`).join("");
-  ul.querySelectorAll("[data-dr]").forEach(b=>b.onclick=()=>openDraft(ds[+b.dataset.dr]));renderHist();renderHstats();if(!sumData&&!sumErr)loadSum()}
+  /* client picker: "All clients" + each client with its number of invoices */
+  {const names={};[...(P().saved||[]).map(e=>e.inv),...draftsList().map(o=>o.inv)].forEach(inv=>{const n=String(inv&&inv.billto||"").trim();if(!n)return;const k=cKey(n);names[k]=names[k]||{n,c:0};names[k].c++});
+   const keys=Object.keys(names).sort((a,b)=>names[a].n.localeCompare(names[b].n));if(histCli&&!names[histCli])histCli="";
+   $("icli").hidden=keys.length<2;$("icli_sel").innerHTML=`<option value="">${esc(t("i.cli_all"))}</option>`+keys.map(k=>`<option value="${esc(k)}"${k===histCli?" selected":""}>${esc(names[k].n)} (${names[k].c})</option>`).join("")}
+  const items=invItems(),n={all:items.length,drafts:items.filter(x=>x.st==="draft").length,wait:items.filter(x=>x.st==="wait"||x.st==="late").length,late:items.filter(x=>x.st==="late").length,paid:items.filter(x=>x.st==="paid").length,done:items.filter(x=>x.k==="fin").length};
+  $("hfilt").innerHTML=HF().map(k=>`<button type="button" data-f="${k}" aria-pressed="${k===histFilt}">${esc(t(k==="drafts"?"i.drafts":"f."+k))}<span class="fc">${n[k]}</span></button>`).join("");
+  $("hfilt").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{histFilt=b.dataset.f;invOpen=null;renderInvTab()});
+  const F=histFilt,sec=[];
+  if(F==="all"||F==="drafts")sec.push(["i.drafts",items.filter(x=>x.st==="draft"),"draft"]);
+  if(plan.premium){if(F==="all"||F==="wait")sec.push(["sec.due",items.filter(x=>x.st==="wait"||x.st==="late"),"due"]);if(F==="late")sec.push(["f.late",items.filter(x=>x.st==="late"),"due"]);if(F==="all"||F==="paid")sec.push(["f.paid",items.filter(x=>x.st==="paid"),"paid"])}
+  else if(F==="all"||F==="done")sec.push(["f.done",items.filter(x=>x.k==="fin"),"done"]);
+  const by=a=>a.sort((x,y)=>(y.inv.start||"")<(x.inv.start||"")?-1:(y.inv.start||"")>(x.inv.start||"")?1:0);
+  const html=sec.filter(x=>x[1].length).map(([lb,list,cls])=>{by(list);const tot=list.reduce((a,x)=>a+invTotal(x.inv),0);
+    return `<section class="isec ${cls}"><div class="isech"><h2>${esc(t(lb))} <span>${list.length}</span></h2><b>${esc(money(tot))}</b></div><ul class="ilist">${list.map(invRow).join("")}</ul></section>`}).join("");
+  $("isecs").innerHTML=html||`<p class="iempty">${esc(histQ.trim()?t("s.none",{q:histQ.trim()}):t(items.length||(P().saved||[]).length?"h.none_f":"h.empty"))}</p>`;
+  wireRows(items);renderISum();renderAside((P().saved||[]));$("hexport").hidden=!session||isGuest();$("histfree").hidden=!!plan.premium;if(!sumData&&!sumErr)loadSum()}
+function invRow(x,i){const inv=x.inv,id=x.k==="fin"?x.e.id:"d:"+(inv.id||i),late=x.st==="late",nm=x.e&&x.e.custom?x.e.name:"";
+  const pill=x.k==="draft"?`<span class="dpill">${esc(t("d.st_draft"))}</span>`:histPill(x.e);
+  const meta=[x.k==="fin"?"#"+(inv.invno||"?"):"",rangeText(inv.start,inv.end),workText(inv)].filter(Boolean).join(" · ");
+  return `<li class="irow${late?" late":""}${invOpen===id?" open":""}" data-id="${esc(id)}"><button type="button" class="iopen"><span class="ic">${esc(inv.billto||t("wz.r_none"))}${nm?` <em>${esc(nm)}</em>`:""}</span><b class="ia">${esc(money(invTotal(inv)))}</b><span class="im">${esc(meta)}</span><span class="is">${pill}</span></button>${x.k==="fin"?`<button type="button" class="imore" aria-expanded="${invOpen===id}" aria-label="${esc(t("h.more"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>`:""}${invOpen===id?invMenu(x):""}</li>`}
+function invMenu(x){const e=x.e;return `<div class="imenu" role="group">`+
+  `<button type="button" data-a="pdf"><span>${esc(t("ia.pdf"))}</span></button>`+
+  (plan.premium?`<button type="button" data-a="paid" class="${e.paid?"on":""}"><span>${esc(t(e.paid?"ia.unpaid":"ia.paid"))}</span></button>`:"")+
+  `<button type="button" data-a="ren"><span>${esc(t("h.rename"))}</span></button><button type="button" data-a="del" class="del"><span>${esc(t("h.delete"))}</span></button></div>`}
+function wireRows(items){const p=P(),byId={};items.forEach((x,i)=>{byId[x.k==="fin"?x.e.id:"d:"+(x.inv.id||i)]=x});
+  $("isecs").querySelectorAll(".irow").forEach(li=>{const x=byId[li.dataset.id];if(!x)return;
+    li.querySelector(".iopen").onclick=()=>{if(x.k==="draft")openDraft(x.o);else openEntry(x.e)};
+    const mb=li.querySelector(".imore");if(mb)mb.onclick=()=>{invOpen=invOpen===li.dataset.id?null:li.dataset.id;renderInvTab()};
+    li.querySelectorAll(".imenu [data-a]").forEach(b=>b.onclick=()=>{const e=x.e,a=b.dataset.a;
+      if(a==="pdf"){invOpen=null;openEntry(e);setTimeout(()=>$("pdfbtn").click(),60);return}
+      if(a==="paid"){invOpen=null;e.paid=e.paid?null:todayIso();save();flushSave();renderInvTab();renderHistBadge();if(e.id===p.curSaved)renderFinish();return}
+      if(a==="ren"){const m=li.querySelector(".imenu");m.innerHTML=`<div class="iren"><input maxlength="80" placeholder="${esc(t("h.name_ph"))}"><button class="primary" type="button">${esc(t("h.ok"))}</button></div>`;
+        const inp=m.querySelector("input");inp.value=e.custom?e.name:"";inp.focus();
+        const done=()=>{const v=inp.value.trim();if(v){e.name=v;e.custom=true}else{e.custom=false;e.name=defaultName(e.inv)}invOpen=null;save();flushSave();renderInvTab()};
+        m.querySelector("button").onclick=done;inp.addEventListener("keydown",k=>{if(k.key==="Enter")done()});return}
+      if(a==="del"){if(!b.classList.contains("warn")){b.classList.add("warn");b.querySelector("span").textContent=t("h.confirm");return}b.disabled=true;histDelete(e)}})})}
+async function histDelete(e){const p=P(),inv=e.inv;
+  if(sb&&session&&inv.id){try{await sb.rpc("delete_my_invoice",{p_draft_id:inv.id});
+    const {data:pr}=await sb.rpc("get_my_profile");if(pr&&"last_invno" in pr)p.lastInvNo=+pr.last_invno||0;if(pr&&pr.last_invno_by&&typeof pr.last_invno_by==="object")p.lastInvBy=pr.last_invno_by}catch(err){}}
+  p.saved=p.saved.filter(x=>x.id!==e.id);
+  if(p.curSaved===e.id){p.curSaved=null;const o=p.inv||{};p.inv={billto:o.billto,site:o.site};p.inv=newInv(invType(inv),inv.start)}
+  else if(p.inv&&!p.inv.finished)fixInvNo(p.inv);
+  invOpen=null;sumData=null;save();flushSave();renderAll();renderStatus()}
+$("icli_sel").addEventListener("change",e=>{histCli=e.target.value;invOpen=null;renderInvTab()});
 /* ---------- guided creation: 1 how you're paid · 2 your work · 3 check and finish ---------- */
 let wz=1,wzFor=null,wzNav=false;
 function wzAuto(){const inv=I();if(locked())return 3;return hasHours(inv)?2:1}
