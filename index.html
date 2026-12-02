@@ -4,7 +4,7 @@
 <meta name="color-scheme" content="dark">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://www.google.com https://www.google.com.au https://googleads.g.doubleclick.net https://www.googletagmanager.com https://www.googleadservices.com; connect-src https://snfcqaubjscxgxjyugas.supabase.co wss://snfcqaubjscxgxjyugas.supabase.co https://www.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com; frame-src https://td.doubleclick.net https://www.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://www.google.com https://www.google.com.au https://googleads.g.doubleclick.net https://www.googletagmanager.com https://www.googleadservices.com; connect-src 'self' https://snfcqaubjscxgxjyugas.supabase.co wss://snfcqaubjscxgxjyugas.supabase.co https://www.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com; frame-src https://td.doubleclick.net https://www.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SubbieBill">
@@ -1967,12 +1967,15 @@ html.kbd .tabbar{display:none}
   .dcreate .dplus{width:auto;height:auto;background:none;font:500 24px/1 var(--body)}
   .dcreate .dctxt{flex:0 0 auto}
   .dcreate .dctxt b{font:700 18px/1 var(--body);letter-spacing:0}
+  .dcreate{color:#0E1210}   /* dark text on orange: about 7:1 contrast, readable in full sun */
+  .dall{color:var(--ink)}
+  .dall::after{content:" ›";color:var(--muted)}
   .dcreate .dctxt small{display:none}
   .dresume{margin-top:-12px;padding:14px 16px;min-height:0;gap:12px;border-radius:14px;background:color-mix(in srgb,var(--field) 60%,transparent);align-items:center}
   .dresume .dri,.dresume .drp{display:none}
   .dresume .drt{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:4px;align-items:baseline}
   .dresume .drh{display:contents}
-  .dresume .drh b{grid-column:1;grid-row:1;font-size:15px;font-weight:600;color:var(--accent);text-transform:none;letter-spacing:0}
+  .dresume .drh b{grid-column:1;grid-row:1;font-size:15px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
   .dresume .dra{grid-column:2;grid-row:1;font-family:var(--mono);font-size:19px;font-weight:600;color:var(--ink)}
   .dresume .drc,.dresume .drc.noc{grid-column:1/-1;grid-row:2;display:block;font-size:18px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
   .dresume .drpill{display:none}
@@ -5945,6 +5948,15 @@ const PAY_MONTHLY="https://buy.stripe.com/8x200igx97in9oh8OF53O00";   // Stripe 
 const PAY_YEARLY="https://buy.stripe.com/00w6oGbcP9qv1VPaWN53O01";    // Stripe yearly payment link
 const PORTAL="https://billing.stripe.com/p/login/8x200igx97in9oh8OF53O00";        // Stripe customer portal link  (https://billing.stripe.com/p/login/...)
 const SUPPORT_EMAIL="support@subbiebill.com";
+/* auto-update: the page checks whether a newer version is online and reloads itself (no more stale copy on the phone) */
+const BUILD="2026-12-02T20:00";
+async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
+  const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
+  const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
+  const m=(await r.text()).match(/const BUILD="([^"]+)"/);if(!m||!(m[1]>BUILD))return;
+  let done="";try{done=sessionStorage.getItem("sb_upd")||""}catch(e){}if(done===m[1])return;try{sessionStorage.setItem("sb_upd",m[1])}catch(e){}
+  try{await flushSave()}catch(e){}location.reload()}catch(e){}}
+setTimeout(checkUpdate,4000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(checkUpdate,800)});
 const SB_URL="https://snfcqaubjscxgxjyugas.supabase.co",SB_KEY="sb_publishable_bwuS5mtQwibK76OlJh93tQ_pOh7rg6G";
 const JSPDF_URL="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";
 /* ==================== */
