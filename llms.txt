@@ -48,6 +48,21 @@ SubbieBill is not accounting software: no bank reconciliation, BAS lodgement or 
 - [How much should a subcontractor charge per hour?](https://subbiebill.com/subcontractor-hourly-rate.html)
 - [How much tax do I pay on ABN income? (2026–27 calculator)](https://subbiebill.com/abn-tax-calculator.html)
 - [SubbieBill vs Excel vs Xero](https://subbiebill.com/subbiebill-vs-excel-vs-xero.html)
+- [GST calculator (add or remove 10% GST)](https://subbiebill.com/gst-calculator.html)
+- [Invoice templates by trade](https://subbiebill.com/invoice-templates.html)
+- [Plumber invoice template](https://subbiebill.com/plumber-invoice-template.html)
+- [Electrician invoice template](https://subbiebill.com/electrician-invoice-template.html)
+- [Carpenter invoice template](https://subbiebill.com/carpenter-invoice-template.html)
+- [Labourer invoice template](https://subbiebill.com/labourer-invoice-template.html)
+- [Cleaner invoice template](https://subbiebill.com/cleaner-invoice-template.html)
+- [Painter invoice template](https://subbiebill.com/painter-invoice-template.html)
+- [Tiler invoice template](https://subbiebill.com/tiler-invoice-template.html)
+- [Concreter invoice template](https://subbiebill.com/concreter-invoice-template.html)
+- [Bricklayer invoice template](https://subbiebill.com/bricklayer-invoice-template.html)
+- [Plasterer invoice template](https://subbiebill.com/plasterer-invoice-template.html)
+- [Landscaper invoice template](https://subbiebill.com/landscaper-invoice-template.html)
+- [Handyman invoice template](https://subbiebill.com/handyman-invoice-template.html)
+- [Courier and delivery driver invoice template](https://subbiebill.com/courier-driver-invoice-template.html)
 
 ## Contact
 
