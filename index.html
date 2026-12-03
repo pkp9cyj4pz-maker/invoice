@@ -2199,20 +2199,20 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
 /* ===================== COMPUTER & TABLET (≥768px): sidebar layout. Phones (<768px) are not touched. ===================== */
 .side{display:none}
 @media (min-width:768px){
-  html.loggedtabs{--sidew:264px;--dk-bg:#0C0F0E;--dk-side:#101412;--dk-card:#141A17;--dk-line:#212A25;--dk-or:#FF681C;--dk-green:#52C98A;--dk-yel:#D9F52F;--dk-gold:#E8B93F;--dk-ink:#F5F7F5;--dk-mut:#9BA49F}
+  html.loggedtabs{--sidew:224px;--dk-bg:#0C0F0E;--dk-side:#101412;--dk-card:#141A17;--dk-line:#212A25;--dk-or:#FF681C;--dk-green:#52C98A;--dk-yel:#D9F52F;--dk-gold:#E8B93F;--dk-ink:#F5F7F5;--dk-mut:#9BA49F}
   html.loggedtabs body{padding-left:var(--sidew);background:var(--dk-bg)}
-  html.loggedtabs .side:not([hidden]){display:flex;flex-direction:column;gap:28px;position:fixed;z-index:40;left:0;top:0;bottom:0;width:var(--sidew);padding:26px 18px calc(22px + env(safe-area-inset-bottom));background:var(--dk-side);border-right:1px solid var(--dk-line);overflow-y:auto}
+  html.loggedtabs .side:not([hidden]){display:flex;flex-direction:column;gap:22px;position:fixed;z-index:40;left:0;top:0;bottom:0;width:var(--sidew);padding:22px 14px calc(18px + env(safe-area-inset-bottom));background:var(--dk-side);border-right:1px solid var(--dk-line);overflow-y:auto}
   .sbrand{display:flex;align-items:center;gap:12px;padding:0 8px;color:var(--dk-ink);text-decoration:none}
-  .sbrand img{width:46px;height:46px;border-radius:12px;flex:none}
-  .sbn{font:800 22px/1 var(--head);letter-spacing:.005em;white-space:nowrap}
-  .sbrand b{font:800 17px/1 var(--head);color:var(--dk-gold);white-space:nowrap}
-  .sbrand{gap:10px;min-width:0}
-  .snav{display:flex;flex-direction:column;gap:6px}
-  .snav button{display:flex;align-items:center;gap:16px;width:100%;min-height:54px;padding:0 16px;border:0;border-radius:14px;background:none;color:var(--dk-ink);font:500 17px var(--body);text-align:left;cursor:pointer}
-  .snav button svg{width:24px;height:24px;flex:none;color:var(--dk-ink)}
+  .sbrand img{width:36px;height:36px;border-radius:10px;flex:none}
+  .sbn{font:800 19px/1 var(--head);letter-spacing:.005em;white-space:nowrap}
+  .sbrand b{font:800 14px/1 var(--head);color:var(--dk-gold);white-space:nowrap}
+  .sbrand{gap:8px;min-width:0}
+  .snav{display:flex;flex-direction:column;gap:4px}
+  .snav button{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--dk-ink);font:500 14.5px var(--body);text-align:left;cursor:pointer}
+  .snav button svg{width:19px;height:19px;flex:none;color:var(--dk-ink)}
   .snav button:hover{background:color-mix(in srgb,var(--dk-ink) 6%,transparent)}
-  .snav button[aria-current="page"]{background:var(--dk-or);color:#fff;font-weight:700}
-  .snav button[aria-current="page"] svg{color:#fff}
+  .snav button[aria-current="page"]{background:var(--dk-or);color:#0E1210;font-weight:700}
+  .snav button[aria-current="page"] svg{color:#0E1210}
   .snav #s_out{color:var(--dk-mut)}
   .snav #s_out svg{color:var(--dk-mut)}
   .profpop{position:fixed;z-index:60;width:280px;padding:8px;border:1px solid var(--dk-line);border-radius:16px;background:var(--dk-card);box-shadow:0 18px 40px -16px rgba(0,0,0,.7);display:flex;flex-direction:column}
@@ -2225,78 +2225,78 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
   .profpop button:hover,.profpop button:focus-visible{background:color-mix(in srgb,var(--dk-ink) 7%,transparent)}
   .profpop button[hidden]{display:none}
   .profpop .ppout{color:var(--dk-mut)}
-  .scard{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 18px 18px;border:1px solid var(--dk-line);border-radius:18px;background:var(--dk-card);text-align:center}
+  .scard{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 14px 14px;border:1px solid var(--dk-line);border-radius:14px;background:var(--dk-card);text-align:center}
   .scard.pro{border-color:color-mix(in srgb,var(--dk-gold) 45%,transparent)}
-  .scrown{width:34px;height:34px;color:var(--dk-mut)}
+  .scrown{width:26px;height:26px;color:var(--dk-mut)}
   .scard.pro .scrown{color:var(--dk-gold)}
-  .scard b{font:700 17px/1.2 var(--body);color:var(--dk-ink)}
-  .scard p{margin:0 0 6px;color:var(--dk-mut);font-size:14px;line-height:1.4}
-  .scard button{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--dk-or);background:var(--dk-or);color:#fff;font:700 15px var(--body)}
+  .scard b{font:700 14.5px/1.2 var(--body);color:var(--dk-ink)}
+  .scard p{margin:0 0 4px;color:var(--dk-mut);font-size:12.5px;line-height:1.4}
+  .scard button{width:100%;min-height:36px;border-radius:9px;border:1.5px solid var(--dk-or);background:var(--dk-or);color:#0E1210;font:700 13px var(--body)}
   .scard.pro button{background:none;border-color:var(--dk-gold);color:var(--dk-gold)}
   .scard button[hidden]{display:none}
   /* header: the brand moves to the sidebar, the avatar stays top right */
-  html.loggedtabs .top{max-width:none;margin:0;padding:22px 40px 0!important;border-bottom:0;justify-content:flex-end;background:none}
+  html.loggedtabs .top{max-width:none;margin:0;padding:16px 36px 0!important;border-bottom:0;justify-content:flex-end;background:none}
   html.loggedtabs .top .brand{display:none}
-  html.loggedtabs .profbtn{width:52px;height:52px;font-size:17px}
+  html.loggedtabs .profbtn{width:42px;height:42px;font-size:14px}
   html.loggedtabs .profbtn::after{content:"";position:absolute;right:-20px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--dk-mut);border-width:0 2px 2px 0;transform:rotate(45deg)}
   html.loggedtabs .profbtn{position:relative;margin-right:22px}
   html.loggedtabs #tabbar{display:none!important}
   html.loggedtabs .bottombar{left:var(--sidew)}
   html.loggedtabs .iselbar{left:var(--sidew);max-width:none}
-  html.loggedtabs main.tabpage{max-width:1220px;margin:0 auto;padding:0 56px 64px;box-sizing:border-box}
-  html.loggedtabs #tinv>*:not(.iselbar),html.loggedtabs #tset>*{max-width:1000px}
+  html.loggedtabs main.tabpage{max-width:1080px;margin:0 auto;padding:0 48px 56px;box-sizing:border-box}
+  html.loggedtabs #tinv>*:not(.iselbar),html.loggedtabs #tset>*{max-width:900px}
   /* ----- Home ----- */
-  html.loggedtabs #dash{display:flex;flex-direction:column;gap:22px}
+  html.loggedtabs #dash{display:flex;flex-direction:column;gap:16px}
   html.loggedtabs #dash[hidden]{display:none}
   html.loggedtabs #dash .dhello{margin:0}
-  html.loggedtabs #dash .dkick{margin:0 0 4px;font-size:20px;color:var(--dk-mut)}
-  html.loggedtabs #dash .dhello h1{margin:0;font-size:46px;line-height:1.05;color:var(--dk-ink)}
+  html.loggedtabs #dash .dkick{margin:0 0 2px;font-size:15px;color:var(--dk-mut)}
+  html.loggedtabs #dash .dhello h1{margin:0;font-size:36px;line-height:1.05;color:var(--dk-ink)}
   html.loggedtabs #dash .dhero{padding:0;border:0;background:none}
-  html.loggedtabs #dash .dhero .dl{font-size:20px;color:var(--dk-ink);opacity:.9}
-  html.loggedtabs #dash .dbig{font-size:84px;line-height:1.02;color:var(--dk-yel)}
-  html.loggedtabs #dash .dsub{font-size:18px;color:var(--dk-mut)}
-  html.loggedtabs #dash .dsplit:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;padding:0;border:0}
+  html.loggedtabs #dash .dhero .dl{font-size:15px;color:var(--dk-ink);opacity:.9}
+  html.loggedtabs #dash .dbig{font-size:64px;line-height:1.05;color:var(--dk-yel)}
+  html.loggedtabs #dash .dsub{font-size:14.5px;color:var(--dk-mut)}
+  html.loggedtabs #dash .dsplit:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding:0;border:0}
   html.loggedtabs #dash .dsplit::before,html.loggedtabs #dash .dsplit::after{display:none}
-  html.loggedtabs #dash .dsp{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:0;margin:0;padding:24px 28px;border:0;border-radius:18px;background:var(--dk-card);text-align:left}
+  html.loggedtabs #dash .dsp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:0;margin:0;padding:16px 22px;border:0;border-radius:14px;background:var(--dk-card);text-align:left}
   html.loggedtabs #dash .dsp+.dsp{border-left:0}
-  html.loggedtabs #dash .dsp .dsl{font-size:18px;color:var(--dk-ink)}
-  html.loggedtabs #dash .dsp b{font-size:38px;line-height:1.05}
+  html.loggedtabs #dash .dsp .dsl{font-size:14.5px;color:var(--dk-ink)}
+  html.loggedtabs #dash .dsp b{font-size:28px;line-height:1.1}
   html.loggedtabs #dash .dsp.ok b{color:var(--dk-green)}
   html.loggedtabs #dash .dsp.due b{color:var(--dk-ink)}
-  html.loggedtabs #dash .dsp small{font-size:16px;color:var(--dk-mut)}
+  html.loggedtabs #dash .dsp small{font-size:13.5px;color:var(--dk-mut)}
   html.loggedtabs #dash .dsp.due.late small{color:var(--red)}
-  html.loggedtabs #dash .dcreate{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;min-height:84px;margin:0;padding:12px 24px;border:0;border-radius:18px;background:var(--dk-or);color:#fff;box-shadow:none}
+  html.loggedtabs #dash .dcreate{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:60px;margin:0;padding:10px 22px;border:0;border-radius:14px;background:var(--dk-or);color:#0E1210;box-shadow:none}
   html.loggedtabs #dash .dcreate:hover{filter:brightness(1.06)}
-  html.loggedtabs #dash .dplus{width:auto;height:auto;background:none;font-size:34px;color:#fff}
-  html.loggedtabs #dash .dctxt b{font-size:26px;color:#fff}
-  html.loggedtabs #dash .dctxt small{font-size:14px;color:#fff;opacity:.9}
-  html.loggedtabs #dash .dresume:not([hidden]){display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:20px;width:100%;margin:0;padding:22px 28px;border:0;border-radius:18px;background:var(--dk-card)}
-  html.loggedtabs #dash .dri{width:56px;height:56px;border-radius:50%;background:var(--dk-bg);color:var(--dk-or)}
-  html.loggedtabs #dash .dri svg{width:24px;height:24px}
-  html.loggedtabs #dash .drh b{font-size:18px}
-  html.loggedtabs #dash .dra{font-size:24px}
-  html.loggedtabs #dash .drcn{font-size:18px}
-  html.loggedtabs #dash .drp{font-size:16px;color:var(--dk-mut)}
-  html.loggedtabs #dash .dsec{margin-top:18px}
-  html.loggedtabs #dash .dhead{margin-bottom:14px}
-  html.loggedtabs #dash .dhead h2{font:700 28px/1.1 var(--body);letter-spacing:0;text-transform:none;color:var(--dk-ink)}
-  html.loggedtabs #dash .dall{font-size:17px;font-weight:700;color:var(--dk-ink)}
+  html.loggedtabs #dash .dplus{width:auto;height:auto;background:none;font-size:24px;color:#0E1210}
+  html.loggedtabs #dash .dctxt b{font-size:19px;color:#0E1210}
+  html.loggedtabs #dash .dctxt small{display:none}
+  html.loggedtabs #dash .dresume:not([hidden]){display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:16px;width:100%;margin:0;padding:14px 22px;border:0;border-radius:14px;background:var(--dk-card)}
+  html.loggedtabs #dash .dri{width:42px;height:42px;border-radius:50%;background:var(--dk-bg);color:var(--dk-or)}
+  html.loggedtabs #dash .dri svg{width:19px;height:19px}
+  html.loggedtabs #dash .drh b{font-size:15px}
+  html.loggedtabs #dash .dra{font-size:18px}
+  html.loggedtabs #dash .drcn{font-size:15px}
+  html.loggedtabs #dash .drp{font-size:13.5px;color:var(--dk-mut)}
+  html.loggedtabs #dash .dsec{margin-top:10px}
+  html.loggedtabs #dash .dhead{margin-bottom:10px}
+  html.loggedtabs #dash .dhead h2{font:700 21px/1.1 var(--body);letter-spacing:0;text-transform:none;color:var(--dk-ink)}
+  html.loggedtabs #dash .dall{font-size:14px;font-weight:700;color:var(--dk-ink)}
   html.loggedtabs #dash .dall::after{content:" ›"}
-  html.loggedtabs #dash .dlist{display:flex;flex-direction:column;gap:12px}
+  html.loggedtabs #dash .dlist{display:flex;flex-direction:column;gap:8px}
   html.loggedtabs #dash .dlist li{border:0}
-  html.loggedtabs #dash .dlist li button{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"n a p" "s a p";align-items:center;column-gap:28px;row-gap:4px;width:100%;padding:18px 54px 18px 28px;border:0;border-radius:16px;background:var(--dk-card);position:relative;text-align:left}
-  html.loggedtabs #dash .dlist li button::after{content:"›";position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--dk-mut)}
+  html.loggedtabs #dash .dlist li button{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"n a p" "s a p";align-items:center;column-gap:24px;row-gap:2px;width:100%;padding:13px 46px 13px 22px;border:0;border-radius:12px;background:var(--dk-card);position:relative;text-align:left}
+  html.loggedtabs #dash .dlist li button::after{content:"›";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:21px;color:var(--dk-mut)}
   html.loggedtabs #dash .dlist li button:hover{background:color-mix(in srgb,var(--dk-card) 80%,var(--dk-ink) 5%)}
-  html.loggedtabs #dash .dn{grid-area:n;font-size:19px;font-weight:700;color:var(--dk-ink)}
-  html.loggedtabs #dash .ds{grid-area:s;font-size:15px;color:var(--dk-mut)}
-  html.loggedtabs #dash .da{grid-area:a;font-size:22px;color:var(--dk-ink)}
-  html.loggedtabs #dash .dp{grid-area:p;min-width:100px;text-align:left}
-  html.loggedtabs #dash .dpill{font-size:15px}
+  html.loggedtabs #dash .dn{grid-area:n;font-size:15.5px;font-weight:700;color:var(--dk-ink)}
+  html.loggedtabs #dash .ds{grid-area:s;font-size:13px;color:var(--dk-mut)}
+  html.loggedtabs #dash .da{grid-area:a;font-size:17px;color:var(--dk-ink)}
+  html.loggedtabs #dash .dp{grid-area:p;min-width:88px;text-align:left}
+  html.loggedtabs #dash .dpill{font-size:13px}
   html.loggedtabs #dash .instip{margin:0}
 }
 /* tablet: the sidebar becomes a narrow rail (icons + small labels) */
 @media (min-width:768px) and (max-width:1023px){
-  html.loggedtabs{--sidew:92px}
+  html.loggedtabs{--sidew:84px}
   html.loggedtabs .side:not([hidden]){padding:20px 10px;gap:22px;align-items:center}
   .sbrand{padding:0;justify-content:center}
   .sbn,.sbrand b{display:none}
@@ -2306,8 +2306,8 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
   .scard b,.scard p{display:none}
   .scard button{min-height:36px;padding:0 4px;font-size:11px;line-height:1.15}
   html.loggedtabs main.tabpage{padding:0 32px 56px}
-  html.loggedtabs #dash .dbig{font-size:68px}
-  html.loggedtabs #dash .dsp b{font-size:30px}
+  html.loggedtabs #dash .dbig{font-size:56px}
+  html.loggedtabs #dash .dsp b{font-size:25px}
   html.loggedtabs #dash .dlist li button{column-gap:18px;padding:16px 46px 16px 22px}
 }
 </style>
@@ -6428,7 +6428,7 @@ const PAY_YEARLY="https://buy.stripe.com/00w6oGbcP9qv1VPaWN53O01";    // Stripe 
 const PORTAL="https://billing.stripe.com/p/login/8x200igx97in9oh8OF53O00";        // Stripe customer portal link  (https://billing.stripe.com/p/login/...)
 const SUPPORT_EMAIL="support@subbiebill.com";
 /* auto-update: the page checks whether a newer version is online and reloads itself (no more stale copy on the phone) */
-const BUILD="2026-12-03T13:30";
+const BUILD="2026-12-03T14:30";
 async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
   const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
