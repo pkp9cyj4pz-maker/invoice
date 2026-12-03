@@ -2293,6 +2293,19 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
   html.loggedtabs #dash .dp{grid-area:p;min-width:88px;text-align:left}
   html.loggedtabs #dash .dpill{font-size:13px}
   html.loggedtabs #dash .instip{margin:0}
+  /* ----- invoice creation: use the width of the computer screen ----- */
+  html.loggedtabs div.wrap:has(>#app:not([hidden])){max-width:1080px;padding-inline:48px;box-sizing:border-box}
+  html.loggedtabs #app{max-width:none;width:100%}
+  html.loggedtabs #app .bmg{grid-template-columns:repeat(4,1fr)}
+  html.loggedtabs #app .wzper .seg{grid-template-columns:repeat(5,1fr);border-radius:999px}
+  html.loggedtabs #app .wzper .seg label,html.loggedtabs #app .wzper .seg label:nth-child(n+4){grid-column:auto}
+  html.loggedtabs #app .daylist{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  html.loggedtabs .bbin{max-width:1080px;margin:0 auto;padding-inline:48px;box-sizing:border-box}
+  html.loggedtabs .bottombar{margin:0 -16px 0 0}
+  html.loggedtabs #app .wzstep.on[data-step="3"]{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+  html.loggedtabs #app .wzstep.on[data-step="3"]>.wzq{grid-column:1/-1}
+  html.loggedtabs #app .wzstep.on[data-step="3"]>.wzrec{position:sticky;top:20px;margin:0}
+  html.loggedtabs #app .wzstep.on[data-step="3"]>.wzlock{margin:0}
 }
 /* tablet: the sidebar becomes a narrow rail (icons + small labels) */
 @media (min-width:768px) and (max-width:1023px){
@@ -6428,7 +6441,7 @@ const PAY_YEARLY="https://buy.stripe.com/00w6oGbcP9qv1VPaWN53O01";    // Stripe 
 const PORTAL="https://billing.stripe.com/p/login/8x200igx97in9oh8OF53O00";        // Stripe customer portal link  (https://billing.stripe.com/p/login/...)
 const SUPPORT_EMAIL="support@subbiebill.com";
 /* auto-update: the page checks whether a newer version is online and reloads itself (no more stale copy on the phone) */
-const BUILD="2026-12-03T14:30";
+const BUILD="2026-12-03T15:30";
 async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
   const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
