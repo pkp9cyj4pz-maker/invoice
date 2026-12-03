@@ -51,7 +51,7 @@
 
 ## Good to know
 
-- How much does it cost? Your first 3 finished invoices are free. Premium costs A$4.99 a month or A$39 a year and adds unlimited invoices, sending by email and the full history.
+- How much does it cost? Your first 3 finished invoices are free. Premium costs A$7.99 a month or A$59 a year and adds unlimited invoices, sending by email and the full history.
 - Can I change my ABN later? No. Your ABN is linked to your account for good once you confirm it, so check it carefully.
 - I didn't get the code by email. Wait a minute and check your spam or promotions folder. The email comes from noreply@subbiebill.com. You can ask for a new code after 60 seconds.
 - Can I fix a mistake after finishing? Yes. Open the invoice and tap Edit. It keeps the same invoice number.
