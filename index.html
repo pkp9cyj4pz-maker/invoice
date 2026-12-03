@@ -2345,6 +2345,18 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
   html.loggedtabs #dash #d_pro .dpt{font-size:16px}
   html.loggedtabs #dash #d_pro .dps{font-size:13.5px}
 }
+
+/* payment date: chosen when marking an invoice paid, can be changed later */
+.ipdate{display:flex;align-items:flex-end;gap:8px;padding:8px}
+.ipdate label{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+.ipdate input{width:100%;min-height:42px;font-size:16px}
+.imenu .ipdate button.primary{flex:none;width:auto;min-height:42px;padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:#0E1210;font-weight:700;justify-content:center}
+.imenu [data-a="pdate"]{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.imenu [data-a="pdate"] small{font-size:12.5px;color:var(--green);font-weight:600}
+.lockpdate{display:flex;align-items:center;gap:10px;width:100%;font-size:14px;font-weight:600;color:var(--muted)}
+.lockpdate span{white-space:nowrap}
+.lockpdate[hidden]{display:none}
+.lockpdate input{flex:1;min-width:0;min-height:42px;font-size:16px}
 </style>
 </head>
 <body>
@@ -3103,7 +3115,7 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
       <div id="lockbar" class="lockbar" hidden>
         <p id="locktxt"></p>
         <div id="rvask" class="rvask" hidden><span class="rvstar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor"/></svg></span><div class="rvbody"><p data-i18n="tpr.ask">Happy with SubbieBill? A quick review really helps.</p><div class="rvaskb"><a id="tp_go" class="btnlink primary" href="https://www.trustpilot.com/evaluate/subbiebill.com" target="_blank" rel="noopener" data-i18n="tpr.go">Leave a review</a><button id="tp_no" class="linkbtn" type="button" data-i18n="tpr.no">Not now</button></div></div></div>
-        <div class="lockbtns"><button id="lock_mail" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i18n="mail.btn">Email to client</span></button><button id="lock_paid" type="button" hidden></button><button id="lock_dl" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n="bar.pdf">Download PDF</span></button><button id="lock_edit" type="button" class="editbtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span data-i18n="fin.edit">Edit</span></button><button class="primary" id="lock_next" type="button" data-i18n="fin.next">Start the next invoice</button></div>
+        <div class="lockbtns"><button id="lock_mail" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i18n="mail.btn">Email to client</span></button><button id="lock_paid" type="button" hidden></button><label class="lockpdate" id="lock_pdw" hidden><span data-i18n="pay.date_l">Paid on</span><input type="date" id="lock_pdate"></label><button id="lock_dl" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n="bar.pdf">Download PDF</span></button><button id="lock_edit" type="button" class="editbtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span data-i18n="fin.edit">Edit</span></button><button class="primary" id="lock_next" type="button" data-i18n="fin.next">Start the next invoice</button></div>
         <p id="mailsent" class="mailsent" hidden></p>
       </div>
       <div class="fields">
@@ -3419,6 +3431,9 @@ en:{
 "sd.pro_s":"Every feature unlocked.",
 "sd.free_t":"Free account",
 "d.pro_s":"See your payments in real time and unlock every feature.",
+"ia.paid_date":"Change payment date",
+"pay.date_l":"Paid on",
+"pay.ok":"Confirm",
 "bm.title":"How are you paid?","bm.hourly":"By the hour","bm.hourly_s":"hours × rate","bm.daily":"By the day","bm.daily_s":"days × day rate","bm.period":"Fixed amount","bm.period_s":"same amount each period","bm.period_week":"Fixed weekly","bm.period_fortnight":"Fixed fortnightly","bm.period_month":"Fixed monthly","bm.fixed":"Fixed price","bm.fixed_s":"per job or project","bm.d_rate":"Day rate ($/day)","bm.d_rate_ph":"e.g. 350","bm.desc_ph":"e.g. Services","bm.d_days":"Days worked (tap to add or remove)","bm.f_per":"Period billed","bm.f_from":"Start","bm.f_to":"End","bm.f_amt":"Agreed price ($)","bm.f_amt_week":"Amount for the week ($)","bm.f_amt_fortnight":"Amount for the fortnight ($)","bm.f_amt_month":"Amount for the month ($)","bm.f_desc_job":"What the job is","bm.f_desc_job_ph":"e.g. Website redesign, end-of-lease clean…","bm.f_desc_per_ph":"e.g. Weekly services","bm.f_note_per":"The amount doesn't depend on your hours: you bill the amount agreed for the period.","bm.f_note_job":"The price agreed with your client for this job. No hours needed.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Enter your day rate.","bm.need_days":"Tap at least one day you worked.","bm.need_amt":"Enter the amount to bill.","bm.bad_dates":"The end date is before the start date.",
   "gi.note":"No account yet: your details stay on this phone. Your ABN is linked to your account when you create it.","gi.abn_kept":"ABN noted. It will be linked to your account when you create it.",
   "g.title":"Create your free account","g.text":"Your invoice is almost ready. Create your free account to add your ABN and download the PDF. Your hours are kept.","g.l1":"3 free invoices, no card","g.l2":"Your ABN, BSB and GST on every invoice","g.l3":"Takes 1 minute","g.go":"Create my free account","g.login":"I already have an account","g.later":"Keep filling in my hours","g.top":"Create account","g.note":"Your hours are kept: create your account and they move into it.","g.saved":"Saved on this phone. Create your account to keep it for good.",
@@ -4010,6 +4025,9 @@ fr:{
 "sd.pro_s":"Toutes les fonctionnalités débloquées.",
 "sd.free_t":"Compte gratuit",
 "d.pro_s":"Accède à tes paiements en temps réel et débloque toutes les fonctionnalités.",
+"ia.paid_date":"Changer la date de paiement",
+"pay.date_l":"Payée le",
+"pay.ok":"Valider",
 "bm.title":"Comment tu es payé ?","bm.hourly":"À l'heure","bm.hourly_s":"heures × taux","bm.daily":"À la journée","bm.daily_s":"jours × tarif","bm.period":"Forfait","bm.period_s":"même montant à chaque période","bm.period_week":"Forfait semaine","bm.period_fortnight":"Forfait 2 semaines","bm.period_month":"Forfait mois","bm.fixed":"Prix fixe","bm.fixed_s":"par mission","bm.d_rate":"Tarif par jour ($/jour)","bm.d_rate_ph":"ex. 350","bm.desc_ph":"ex. Services","bm.d_days":"Jours travaillés (touche pour ajouter / retirer)","bm.f_per":"Période facturée","bm.f_from":"Début","bm.f_to":"Fin","bm.f_amt":"Prix convenu ($)","bm.f_amt_week":"Montant de la semaine ($)","bm.f_amt_fortnight":"Montant des 2 semaines ($)","bm.f_amt_month":"Montant du mois ($)","bm.f_desc_job":"Description de la mission","bm.f_desc_job_ph":"ex. Refonte du site web, ménage de fin de bail…","bm.f_desc_per_ph":"ex. Weekly services","bm.f_note_per":"Le montant ne dépend pas des heures : tu factures le forfait convenu pour la période.","bm.f_note_job":"Prix convenu avec le client pour cette mission. Les heures ne sont pas demandées.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Indique ton tarif par jour.","bm.need_days":"Touche au moins un jour travaillé.","bm.need_amt":"Indique le montant à facturer.","bm.bad_dates":"La date de fin est avant la date de début.",
   "gi.note":"Pas encore de compte : tes infos restent sur ce téléphone. Ton ABN sera lié à ton compte quand tu le créeras.","gi.abn_kept":"ABN noté. Il sera lié à ton compte quand tu le créeras.",
   "g.title":"Crée ton compte gratuit","g.text":"Ta facture est presque prête. Crée ton compte gratuit pour ajouter ton ABN et télécharger le PDF. Tes heures sont gardées.","g.l1":"3 factures gratuites, sans carte","g.l2":"Ton ABN, ton BSB et la GST sur chaque facture","g.l3":"Ça prend 1 minute","g.go":"Créer mon compte gratuit","g.login":"J'ai déjà un compte","g.later":"Continuer à remplir mes heures","g.top":"Créer un compte","g.note":"Tes heures sont gardées : crée ton compte et elles y sont transférées.","g.saved":"Gardé sur ce téléphone. Crée ton compte pour le garder pour de bon.",
@@ -4509,6 +4527,9 @@ es:{
 "sd.pro_s":"Todas las funciones desbloqueadas.",
 "sd.free_t":"Cuenta gratuita",
 "d.pro_s":"Consulta tus pagos en tiempo real y desbloquea todas las funciones.",
+"ia.paid_date":"Cambiar la fecha de pago",
+"pay.date_l":"Pagada el",
+"pay.ok":"Confirmar",
 "bm.title":"¿Cómo te pagan?","bm.hourly":"Por hora","bm.hourly_s":"horas × tarifa","bm.daily":"Por día","bm.daily_s":"días × tarifa","bm.period":"Monto fijo","bm.period_s":"mismo monto cada periodo","bm.period_week":"Fijo semanal","bm.period_fortnight":"Fijo quincenal","bm.period_month":"Fijo mensual","bm.fixed":"Precio fijo","bm.fixed_s":"por trabajo","bm.d_rate":"Tarifa por día ($/día)","bm.d_rate_ph":"p. ej. 350","bm.desc_ph":"p. ej. Services","bm.d_days":"Días trabajados (toca para añadir o quitar)","bm.f_per":"Periodo facturado","bm.f_from":"Inicio","bm.f_to":"Fin","bm.f_amt":"Precio acordado ($)","bm.f_amt_week":"Monto de la semana ($)","bm.f_amt_fortnight":"Monto de la quincena ($)","bm.f_amt_month":"Monto del mes ($)","bm.f_desc_job":"Descripción del trabajo","bm.f_desc_job_ph":"p. ej. Rediseño web, limpieza de fin de contrato…","bm.f_desc_per_ph":"p. ej. Weekly services","bm.f_note_per":"El monto no depende de tus horas: facturas lo acordado para el periodo.","bm.f_note_job":"Precio acordado con tu cliente para este trabajo. No hacen falta horas.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Indica tu tarifa por día.","bm.need_days":"Toca al menos un día trabajado.","bm.need_amt":"Indica el monto a facturar.","bm.bad_dates":"La fecha de fin es anterior a la de inicio.",
   "gi.note":"Aún sin cuenta: tus datos se quedan en este móvil. Tu ABN se vinculará a tu cuenta cuando la crees.","gi.abn_kept":"ABN anotado. Se vinculará a tu cuenta cuando la crees.",
   "g.title":"Crea tu cuenta gratis","g.text":"Tu factura está casi lista. Crea tu cuenta gratis para añadir tu ABN y descargar el PDF. Tus horas se guardan.","g.l1":"3 facturas gratis, sin tarjeta","g.l2":"Tu ABN, BSB y GST en cada factura","g.l3":"Lleva 1 minuto","g.go":"Crear mi cuenta gratis","g.login":"Ya tengo una cuenta","g.later":"Seguir llenando mis horas","g.top":"Crear cuenta","g.note":"Tus horas se guardan: crea tu cuenta y pasan a ella.","g.saved":"Guardado en este móvil. Crea tu cuenta para conservarlo.",
@@ -5106,6 +5127,9 @@ it:{
 "sd.pro_s":"Tutte le funzioni sbloccate.",
 "sd.free_t":"Account gratuito",
 "d.pro_s":"Segui i tuoi pagamenti in tempo reale e sblocca tutte le funzioni.",
+"ia.paid_date":"Cambia la data di pagamento",
+"pay.date_l":"Pagata il",
+"pay.ok":"Conferma",
 "bm.title":"Come vieni pagato?","bm.hourly":"A ore","bm.hourly_s":"ore × tariffa","bm.daily":"A giornata","bm.daily_s":"giorni × tariffa","bm.period":"Importo fisso","bm.period_s":"stesso importo ogni periodo","bm.period_week":"Fisso settimanale","bm.period_fortnight":"Fisso quindicinale","bm.period_month":"Fisso mensile","bm.fixed":"Prezzo fisso","bm.fixed_s":"per lavoro","bm.d_rate":"Tariffa giornaliera ($/giorno)","bm.d_rate_ph":"es. 350","bm.desc_ph":"es. Services","bm.d_days":"Giorni lavorati (tocca per aggiungere / togliere)","bm.f_per":"Periodo fatturato","bm.f_from":"Inizio","bm.f_to":"Fine","bm.f_amt":"Prezzo concordato ($)","bm.f_amt_week":"Importo della settimana ($)","bm.f_amt_fortnight":"Importo delle 2 settimane ($)","bm.f_amt_month":"Importo del mese ($)","bm.f_desc_job":"Descrizione del lavoro","bm.f_desc_job_ph":"es. Rifacimento sito web, pulizia di fine contratto…","bm.f_desc_per_ph":"es. Weekly services","bm.f_note_per":"L'importo non dipende dalle ore: fatturi quanto concordato per il periodo.","bm.f_note_job":"Prezzo concordato con il cliente per questo lavoro. Le ore non servono.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Inserisci la tariffa giornaliera.","bm.need_days":"Tocca almeno un giorno lavorato.","bm.need_amt":"Inserisci l'importo da fatturare.","bm.bad_dates":"La data di fine è prima di quella di inizio.",
   "gi.note":"Ancora senza account: i tuoi dati restano su questo telefono. Il tuo ABN sarà collegato all'account quando lo crei.","gi.abn_kept":"ABN salvato. Sarà collegato al tuo account quando lo crei.",
   "g.title":"Crea il tuo account gratuito","g.text":"La tua fattura è quasi pronta. Crea l'account gratuito per aggiungere il tuo ABN e scaricare il PDF. Le tue ore restano salvate.","g.l1":"3 fatture gratis, senza carta","g.l2":"ABN, BSB e GST su ogni fattura","g.l3":"Ci vuole 1 minuto","g.go":"Crea il mio account gratuito","g.login":"Ho già un account","g.later":"Continua a inserire le ore","g.top":"Crea account","g.note":"Le tue ore restano salvate: crea l'account e passano lì.","g.saved":"Salvato su questo telefono. Crea l'account per conservarlo.",
@@ -5852,6 +5876,9 @@ pt:{
 "sd.pro_s":"Todos os recursos liberados.",
 "sd.free_t":"Conta grátis",
 "d.pro_s":"Veja seus pagamentos em tempo real e libere todos os recursos.",
+"ia.paid_date":"Alterar a data de pagamento",
+"pay.date_l":"Paga em",
+"pay.ok":"Confirmar",
 "bm.title":"Como você é pago?","bm.hourly":"Por hora","bm.hourly_s":"horas × valor","bm.daily":"Por dia","bm.daily_s":"dias × diária","bm.period":"Valor fixo","bm.period_s":"mesmo valor a cada período","bm.period_week":"Fixo semanal","bm.period_fortnight":"Fixo quinzenal","bm.period_month":"Fixo mensal","bm.fixed":"Preço fixo","bm.fixed_s":"por serviço","bm.d_rate":"Diária ($/dia)","bm.d_rate_ph":"ex. 350","bm.desc_ph":"ex. Services","bm.d_days":"Dias trabalhados (toque para adicionar / tirar)","bm.f_per":"Período faturado","bm.f_from":"Início","bm.f_to":"Fim","bm.f_amt":"Preço combinado ($)","bm.f_amt_week":"Valor da semana ($)","bm.f_amt_fortnight":"Valor da quinzena ($)","bm.f_amt_month":"Valor do mês ($)","bm.f_desc_job":"Descrição do serviço","bm.f_desc_job_ph":"ex. Novo site, faxina de fim de contrato…","bm.f_desc_per_ph":"ex. Weekly services","bm.f_note_per":"O valor não depende das suas horas: você fatura o combinado para o período.","bm.f_note_job":"Preço combinado com o cliente para este serviço. Não precisa de horas.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Informe sua diária.","bm.need_days":"Toque em pelo menos um dia trabalhado.","bm.need_amt":"Informe o valor a faturar.","bm.bad_dates":"A data de fim é antes da data de início.",
   "gi.note":"Ainda sem conta: seus dados ficam neste celular. Seu ABN será vinculado à sua conta quando você criá-la.","gi.abn_kept":"ABN anotado. Ele será vinculado à sua conta quando você criá-la.",
   "g.title":"Crie sua conta grátis","g.text":"Sua fatura está quase pronta. Crie sua conta grátis para adicionar seu ABN e baixar o PDF. Suas horas ficam guardadas.","g.l1":"3 faturas grátis, sem cartão","g.l2":"Seu ABN, BSB e GST em cada fatura","g.l3":"Leva 1 minuto","g.go":"Criar minha conta grátis","g.login":"Já tenho uma conta","g.later":"Continuar preenchendo minhas horas","g.top":"Criar conta","g.note":"Suas horas ficam guardadas: crie sua conta e elas passam para ela.","g.saved":"Salvo neste celular. Crie sua conta para guardar de vez.",
@@ -6468,7 +6495,7 @@ const PAY_YEARLY="https://buy.stripe.com/00w6oGbcP9qv1VPaWN53O01";    // Stripe 
 const PORTAL="https://billing.stripe.com/p/login/8x200igx97in9oh8OF53O00";        // Stripe customer portal link  (https://billing.stripe.com/p/login/...)
 const SUPPORT_EMAIL="support@subbiebill.com";
 /* auto-update: the page checks whether a newer version is online and reloads itself (no more stale copy on the phone) */
-const BUILD="2026-12-03T16:30";
+const BUILD="2026-12-03T17:00";
 async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
   const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
@@ -6905,7 +6932,7 @@ function invRow(x,i){const inv=x.inv,id=x.k==="fin"?x.e.id:"d:"+(inv.id||i),late
   return `<li class="irow${late?" late":""}${invOpen===id?" open":""}" data-id="${esc(id)}"><button type="button" class="iopen"><span class="ic">${esc(inv.billto||t("wz.r_none"))}${nm?` <em>${esc(nm)}</em>`:""}</span><b class="ia">${esc(money(invTotal(inv)))}</b><span class="iln"><span class="is">${pill}</span><span class="im">${esc(meta)}</span></span></button>${x.k==="fin"?`<button type="button" class="imore" aria-expanded="${invOpen===id}" aria-label="${esc(t("h.more"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>`:""}${invOpen===id?invMenu(x):""}</li>`}
 function invMenu(x){const e=x.e;return `<div class="imenu" role="group">`+
   `<button type="button" data-a="pdf"><span>${esc(t("ia.pdf"))}</span></button>`+
-  (plan.premium?`<button type="button" data-a="paid" class="${e.paid?"on":""}"><span>${esc(t(e.paid?"ia.unpaid":"ia.paid"))}</span></button>`:"")+
+  (plan.premium?(e.paid?`<button type="button" data-a="pdate"><span>${esc(t("ia.paid_date"))}</span><small>${esc(t("pay.paid_on",{date:dmy(e.paid)}))}</small></button>`:"")+`<button type="button" data-a="paid" class="${e.paid?"on":""}"><span>${esc(t(e.paid?"ia.unpaid":"ia.paid"))}</span></button>`:"")+
   `<button type="button" data-a="ren"><span>${esc(t("h.rename"))}</span></button><button type="button" data-a="del" class="del"><span>${esc(t("h.delete"))}</span></button></div>`}
 function wireRows(items){const p=P(),byId={};items.forEach((x,i)=>{byId[x.k==="fin"?x.e.id:"d:"+(x.inv.id||i)]=x});selItems=byId;
   if(selMode){$("isecs").querySelectorAll(".irow").forEach(li=>{li.querySelector(".iopen").onclick=()=>{const id=li.dataset.id;if(selIds.has(id))selIds.delete(id);else selIds.add(id);selArm=false;
@@ -6915,7 +6942,12 @@ function wireRows(items){const p=P(),byId={};items.forEach((x,i)=>{byId[x.k==="f
     const mb=li.querySelector(".imore");if(mb)mb.onclick=()=>{invOpen=invOpen===li.dataset.id?null:li.dataset.id;renderInvTab()};
     li.querySelectorAll(".imenu [data-a]").forEach(b=>b.onclick=()=>{const e=x.e,a=b.dataset.a;
       if(a==="pdf"){invOpen=null;openEntry(e);setTimeout(()=>$("pdfbtn").click(),60);return}
-      if(a==="paid"){invOpen=null;e.paid=e.paid?null:todayIso();save();flushSave();renderInvTab();renderHistBadge();if(e.id===p.curSaved)renderFinish();return}
+      if(a==="paid"&&e.paid){invOpen=null;e.paid=null;save();flushSave();renderInvTab();renderHistBadge();if(e.id===p.curSaved)renderFinish();return}
+      if(a==="paid"||a==="pdate"){const m=li.querySelector(".imenu");   /* choose the payment date (today by default) */
+        m.innerHTML=`<div class="ipdate"><label><span>${esc(t("pay.date_l"))}</span><input type="date" max="${todayIso()}" value="${esc(e.paid||todayIso())}"></label><button class="primary" type="button">${esc(t("pay.ok"))}</button></div>`;
+        const inp=m.querySelector("input");inp.focus();
+        const done=()=>{const v=/^\d{4}-\d{2}-\d{2}$/.test(inp.value)?inp.value:todayIso();e.paid=v>todayIso()?todayIso():v;invOpen=null;save();flushSave();renderInvTab();renderHistBadge();if(e.id===p.curSaved)renderFinish()};
+        m.querySelector("button").onclick=done;inp.addEventListener("keydown",k=>{if(k.key==="Enter")done()});return}
       if(a==="ren"){const m=li.querySelector(".imenu");m.innerHTML=`<div class="iren"><input maxlength="80" placeholder="${esc(t("h.name_ph"))}"><button class="primary" type="button">${esc(t("h.ok"))}</button></div>`;
         const inp=m.querySelector("input");inp.value=e.custom?e.name:"";inp.focus();
         const done=()=>{const v=inp.value.trim();if(v){e.name=v;e.custom=true}else{e.custom=false;e.name=defaultName(e.inv)}invOpen=null;save();flushSave();renderInvTab()};
@@ -8999,6 +9031,7 @@ function renderFinish(){if(!session||!P())return;const b=$("pdfbtn"),inv=I(),lk=
   $("lock_mail").classList.toggle("pl",!plan.premium);mailLabel();const sn=I().sent;$("mailsent").hidden=!(lk&&sn&&sn.to);
   if(lk&&sn&&sn.to)$("mailsent").textContent=t("mail.sent_on",{email:sn.to,date:clean(new Date(sn.at).toLocaleDateString(loc()))+" "+clean(new Date(sn.at).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"}))});const ce=curEntry(),lp=$("lock_paid");lp.hidden=!(lk&&plan.premium&&ce);
   if(!lp.hidden){lp.textContent=ce.paid?t("pay.paid_on",{date:dmy(ce.paid)}):t("pay.mark");lp.classList.toggle("paid",!!ce.paid)}
+  $("lock_pdw").hidden=lp.hidden||!ce||!ce.paid;if(!$("lock_pdw").hidden){const d=$("lock_pdate");d.max=todayIso();if(document.activeElement!==d)d.value=ce.paid}
   if(lk)$("locktxt").textContent=t("fin.locked",{date:clean(new Date(inv.finished.at).toLocaleDateString(loc()))});
   document.querySelectorAll('input[name="ptype"]').forEach(x=>{x.closest("label").classList.toggle("dim",lk)});
   renderStatus();
@@ -9174,6 +9207,7 @@ $("snd_go").onclick=async()=>{const b=$("snd_go");if(b.disabled)return;const inv
   catch(e){console.error(e);err.textContent=t("mail.fail")}
   finally{b.disabled=false;b.textContent=t(I().sent&&I().sent.to?"snd.again":"snd.go")}};
 $("hist_pro").onclick=()=>{closeSheet();showPremium(null)};
+$("lock_pdate").onchange=e2=>{const e=curEntry(),v=e2.target.value;if(!e||!plan.premium||!e.paid||!/^\d{4}-\d{2}-\d{2}$/.test(v))return;e.paid=v>todayIso()?todayIso():v;save();flushSave();renderFinish();renderHistBadge()};
 $("lock_paid").onclick=()=>{const e=curEntry();if(!e||!plan.premium)return;e.paid=e.paid?null:todayIso();save();flushSave();renderFinish();renderHistBadge()};
 
 /* ---------- paid / unpaid (Premium): saved on each history entry; overdue = finished, not paid, past its due date ---------- */
