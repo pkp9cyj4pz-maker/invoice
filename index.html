@@ -1680,6 +1680,49 @@ html[data-bill]:not([data-bill="hourly"]) .hronly{display:none!important}
 .tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 main.tabpage{display:flex;flex-direction:column;gap:28px;padding:8px 20px calc(110px + env(safe-area-inset-bottom));min-height:calc(100dvh - 90px)}
 main.tabpage[hidden]{display:none}
+/* period: 5 choices (3 + 2 on one block), "Other" dates, "No dates" free lines */
+.wzper .seg{display:grid;grid-template-columns:repeat(6,1fr);border-radius:20px}
+.wzper .seg label{grid-column:span 2}
+.wzper .seg label:nth-child(n+4){grid-column:span 3}
+.custbox{margin-top:12px}
+.custbox .bmrow{margin:0}
+.custmsg{color:var(--red);font-weight:600}
+.custmsg:empty{display:none}
+#nd_note{margin:12px 0 0}
+html[data-ptype="nodate"] #billsel,html[data-ptype="nodate"] .wznav,html[data-ptype="nodate"] .hronly{display:none!important}
+html[data-ptype="custom"] .bmt[data-bm="period"],html[data-ptype="nodate"] .bmt[data-bm="period"]{display:none}
+.fllist{display:grid;gap:12px;margin:12px 0}
+.flrow{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px}
+.flhead{display:flex;gap:8px;align-items:center}
+.flhead input{flex:1;min-width:0}
+.fldel{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);font-size:1.4rem;line-height:1}
+.flseg{display:inline-flex;justify-self:start;gap:2px;padding:3px;border-radius:999px;background:var(--field)}
+.flseg button{min-height:38px;padding:6px 16px;border:0;border-radius:999px;background:none;color:var(--muted);font-weight:700;font-size:15px}
+.flseg button[aria-pressed="true"]{background:var(--accent);color:#0E1210}
+.flnums{display:flex;align-items:flex-end;gap:8px}
+.flnums .field{flex:1;min-width:0;margin:0}
+.flnums .field span{display:block;margin-bottom:4px;color:var(--muted);font-size:13px;font-weight:600}
+.flx{padding-bottom:13px;color:var(--muted)}
+.fltot{flex:none;min-width:86px;padding-bottom:13px;text-align:right;font-family:var(--mono);font-size:15px}
+.tabhrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.idelbtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--field);color:var(--muted);display:grid;place-items:center;flex:none}
+.idelbtn svg{width:21px;height:21px}
+.idelbtn[aria-pressed="true"]{color:var(--red);border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.iselhint{margin:10px 0 0;color:var(--red);font-weight:600;font-size:15px}
+.irow.selm{grid-template-columns:1fr}
+.selm .iopen{position:relative;padding-left:40px}
+.ick{position:absolute;left:4px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;border:2px solid var(--muted)}
+.selm.on .ick{border-color:var(--red);background:var(--red)}
+.selm.on .ick::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.selm.on .iopen{background:color-mix(in srgb,var(--red) 8%,transparent)}
+.iselbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:auto 1fr;gap:10px;max-width:560px;margin:0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.iselbar[hidden]{display:none}
+.iselbar button{min-height:50px;font-size:16px;font-weight:700}
+.idanger{background:var(--red-strong);border-color:var(--red-strong);color:#fff}
+.idanger.warn{background:#B42318;border-color:#B42318}
+.idanger:disabled{opacity:.45}
+html.isel .tabbar{display:none}
+html.isel #tinv{padding-bottom:110px}
 .tabh{margin:6px 0 -6px;font-family:var(--head);font-weight:800;font-size:2.5rem;line-height:1;letter-spacing:.005em}
 .profbtn{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--field);border:0;color:var(--ink);font:800 .9rem/1 var(--head);letter-spacing:.03em}
 .profbtn.pro{box-shadow:0 0 0 2px var(--gold)}
@@ -2152,7 +2195,122 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
 .i2done p{margin:0;color:var(--muted);font-size:15px;max-width:32ch}
 .i2go{width:100%;min-height:52px;color:#0E1210}
 .i2never{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:var(--muted);font-size:14px}
-@media (max-width:360px){.i2steps li{grid-template-columns:1fr}.i2ill{height:84px}}</style>
+@media (max-width:360px){.i2steps li{grid-template-columns:1fr}.i2ill{height:84px}}
+/* ===================== COMPUTER & TABLET (≥768px): sidebar layout. Phones (<768px) are not touched. ===================== */
+.side{display:none}
+@media (min-width:768px){
+  html.loggedtabs{--sidew:264px;--dk-bg:#0C0F0E;--dk-side:#101412;--dk-card:#141A17;--dk-line:#212A25;--dk-or:#FF681C;--dk-green:#52C98A;--dk-yel:#D9F52F;--dk-gold:#E8B93F;--dk-ink:#F5F7F5;--dk-mut:#9BA49F}
+  html.loggedtabs body{padding-left:var(--sidew);background:var(--dk-bg)}
+  html.loggedtabs .side:not([hidden]){display:flex;flex-direction:column;gap:28px;position:fixed;z-index:40;left:0;top:0;bottom:0;width:var(--sidew);padding:26px 18px calc(22px + env(safe-area-inset-bottom));background:var(--dk-side);border-right:1px solid var(--dk-line);overflow-y:auto}
+  .sbrand{display:flex;align-items:center;gap:12px;padding:0 8px;color:var(--dk-ink);text-decoration:none}
+  .sbrand img{width:46px;height:46px;border-radius:12px;flex:none}
+  .sbn{font:800 22px/1 var(--head);letter-spacing:.005em;white-space:nowrap}
+  .sbrand b{font:800 17px/1 var(--head);color:var(--dk-gold);white-space:nowrap}
+  .sbrand{gap:10px;min-width:0}
+  .snav{display:flex;flex-direction:column;gap:6px}
+  .snav button{display:flex;align-items:center;gap:16px;width:100%;min-height:54px;padding:0 16px;border:0;border-radius:14px;background:none;color:var(--dk-ink);font:500 17px var(--body);text-align:left;cursor:pointer}
+  .snav button svg{width:24px;height:24px;flex:none;color:var(--dk-ink)}
+  .snav button:hover{background:color-mix(in srgb,var(--dk-ink) 6%,transparent)}
+  .snav button[aria-current="page"]{background:var(--dk-or);color:#fff;font-weight:700}
+  .snav button[aria-current="page"] svg{color:#fff}
+  .snav #s_out{color:var(--dk-mut)}
+  .snav #s_out svg{color:var(--dk-mut)}
+  .profpop{position:fixed;z-index:60;width:280px;padding:8px;border:1px solid var(--dk-line);border-radius:16px;background:var(--dk-card);box-shadow:0 18px 40px -16px rgba(0,0,0,.7);display:flex;flex-direction:column}
+  .profpop[hidden]{display:none}
+  .pphead{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px;margin-bottom:4px;border-bottom:1px solid var(--dk-line)}
+  .pphead b{font-size:15px;color:var(--dk-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pphead span{font-size:13px;color:var(--dk-mut)}
+  .pphead span.pro{color:var(--dk-gold);font-weight:700}
+  .profpop button{min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--dk-ink);font:500 15px var(--body);text-align:left}
+  .profpop button:hover,.profpop button:focus-visible{background:color-mix(in srgb,var(--dk-ink) 7%,transparent)}
+  .profpop button[hidden]{display:none}
+  .profpop .ppout{color:var(--dk-mut)}
+  .scard{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 18px 18px;border:1px solid var(--dk-line);border-radius:18px;background:var(--dk-card);text-align:center}
+  .scard.pro{border-color:color-mix(in srgb,var(--dk-gold) 45%,transparent)}
+  .scrown{width:34px;height:34px;color:var(--dk-mut)}
+  .scard.pro .scrown{color:var(--dk-gold)}
+  .scard b{font:700 17px/1.2 var(--body);color:var(--dk-ink)}
+  .scard p{margin:0 0 6px;color:var(--dk-mut);font-size:14px;line-height:1.4}
+  .scard button{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--dk-or);background:var(--dk-or);color:#fff;font:700 15px var(--body)}
+  .scard.pro button{background:none;border-color:var(--dk-gold);color:var(--dk-gold)}
+  .scard button[hidden]{display:none}
+  /* header: the brand moves to the sidebar, the avatar stays top right */
+  html.loggedtabs .top{max-width:none;margin:0;padding:22px 40px 0!important;border-bottom:0;justify-content:flex-end;background:none}
+  html.loggedtabs .top .brand{display:none}
+  html.loggedtabs .profbtn{width:52px;height:52px;font-size:17px}
+  html.loggedtabs .profbtn::after{content:"";position:absolute;right:-20px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--dk-mut);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  html.loggedtabs .profbtn{position:relative;margin-right:22px}
+  html.loggedtabs #tabbar{display:none!important}
+  html.loggedtabs .bottombar{left:var(--sidew)}
+  html.loggedtabs .iselbar{left:var(--sidew);max-width:none}
+  html.loggedtabs main.tabpage{max-width:1220px;margin:0 auto;padding:0 56px 64px;box-sizing:border-box}
+  html.loggedtabs #tinv>*:not(.iselbar),html.loggedtabs #tset>*{max-width:1000px}
+  /* ----- Home ----- */
+  html.loggedtabs #dash{display:flex;flex-direction:column;gap:22px}
+  html.loggedtabs #dash[hidden]{display:none}
+  html.loggedtabs #dash .dhello{margin:0}
+  html.loggedtabs #dash .dkick{margin:0 0 4px;font-size:20px;color:var(--dk-mut)}
+  html.loggedtabs #dash .dhello h1{margin:0;font-size:46px;line-height:1.05;color:var(--dk-ink)}
+  html.loggedtabs #dash .dhero{padding:0;border:0;background:none}
+  html.loggedtabs #dash .dhero .dl{font-size:20px;color:var(--dk-ink);opacity:.9}
+  html.loggedtabs #dash .dbig{font-size:84px;line-height:1.02;color:var(--dk-yel)}
+  html.loggedtabs #dash .dsub{font-size:18px;color:var(--dk-mut)}
+  html.loggedtabs #dash .dsplit:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;padding:0;border:0}
+  html.loggedtabs #dash .dsplit::before,html.loggedtabs #dash .dsplit::after{display:none}
+  html.loggedtabs #dash .dsp{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:0;margin:0;padding:24px 28px;border:0;border-radius:18px;background:var(--dk-card);text-align:left}
+  html.loggedtabs #dash .dsp+.dsp{border-left:0}
+  html.loggedtabs #dash .dsp .dsl{font-size:18px;color:var(--dk-ink)}
+  html.loggedtabs #dash .dsp b{font-size:38px;line-height:1.05}
+  html.loggedtabs #dash .dsp.ok b{color:var(--dk-green)}
+  html.loggedtabs #dash .dsp.due b{color:var(--dk-ink)}
+  html.loggedtabs #dash .dsp small{font-size:16px;color:var(--dk-mut)}
+  html.loggedtabs #dash .dsp.due.late small{color:var(--red)}
+  html.loggedtabs #dash .dcreate{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;min-height:84px;margin:0;padding:12px 24px;border:0;border-radius:18px;background:var(--dk-or);color:#fff;box-shadow:none}
+  html.loggedtabs #dash .dcreate:hover{filter:brightness(1.06)}
+  html.loggedtabs #dash .dplus{width:auto;height:auto;background:none;font-size:34px;color:#fff}
+  html.loggedtabs #dash .dctxt b{font-size:26px;color:#fff}
+  html.loggedtabs #dash .dctxt small{font-size:14px;color:#fff;opacity:.9}
+  html.loggedtabs #dash .dresume:not([hidden]){display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:20px;width:100%;margin:0;padding:22px 28px;border:0;border-radius:18px;background:var(--dk-card)}
+  html.loggedtabs #dash .dri{width:56px;height:56px;border-radius:50%;background:var(--dk-bg);color:var(--dk-or)}
+  html.loggedtabs #dash .dri svg{width:24px;height:24px}
+  html.loggedtabs #dash .drh b{font-size:18px}
+  html.loggedtabs #dash .dra{font-size:24px}
+  html.loggedtabs #dash .drcn{font-size:18px}
+  html.loggedtabs #dash .drp{font-size:16px;color:var(--dk-mut)}
+  html.loggedtabs #dash .dsec{margin-top:18px}
+  html.loggedtabs #dash .dhead{margin-bottom:14px}
+  html.loggedtabs #dash .dhead h2{font:700 28px/1.1 var(--body);letter-spacing:0;text-transform:none;color:var(--dk-ink)}
+  html.loggedtabs #dash .dall{font-size:17px;font-weight:700;color:var(--dk-ink)}
+  html.loggedtabs #dash .dall::after{content:" ›"}
+  html.loggedtabs #dash .dlist{display:flex;flex-direction:column;gap:12px}
+  html.loggedtabs #dash .dlist li{border:0}
+  html.loggedtabs #dash .dlist li button{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"n a p" "s a p";align-items:center;column-gap:28px;row-gap:4px;width:100%;padding:18px 54px 18px 28px;border:0;border-radius:16px;background:var(--dk-card);position:relative;text-align:left}
+  html.loggedtabs #dash .dlist li button::after{content:"›";position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--dk-mut)}
+  html.loggedtabs #dash .dlist li button:hover{background:color-mix(in srgb,var(--dk-card) 80%,var(--dk-ink) 5%)}
+  html.loggedtabs #dash .dn{grid-area:n;font-size:19px;font-weight:700;color:var(--dk-ink)}
+  html.loggedtabs #dash .ds{grid-area:s;font-size:15px;color:var(--dk-mut)}
+  html.loggedtabs #dash .da{grid-area:a;font-size:22px;color:var(--dk-ink)}
+  html.loggedtabs #dash .dp{grid-area:p;min-width:100px;text-align:left}
+  html.loggedtabs #dash .dpill{font-size:15px}
+  html.loggedtabs #dash .instip{margin:0}
+}
+/* tablet: the sidebar becomes a narrow rail (icons + small labels) */
+@media (min-width:768px) and (max-width:1023px){
+  html.loggedtabs{--sidew:92px}
+  html.loggedtabs .side:not([hidden]){padding:20px 10px;gap:22px;align-items:center}
+  .sbrand{padding:0;justify-content:center}
+  .sbn,.sbrand b{display:none}
+  .snav{width:100%}
+  .snav button{flex-direction:column;justify-content:center;gap:5px;min-height:66px;padding:8px 4px;font-size:12px;text-align:center}
+  .scard{width:100%;padding:12px 6px;gap:6px}
+  .scard b,.scard p{display:none}
+  .scard button{min-height:36px;padding:0 4px;font-size:11px;line-height:1.15}
+  html.loggedtabs main.tabpage{padding:0 32px 56px}
+  html.loggedtabs #dash .dbig{font-size:68px}
+  html.loggedtabs #dash .dsp b{font-size:30px}
+  html.loggedtabs #dash .dlist li button{column-gap:18px;padding:16px 46px 16px 22px}
+}
+</style>
 </head>
 <body>
 
@@ -2815,7 +2973,14 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
         <label><input type="radio" name="ptype" value="week"> <span data-i18n="per.week">Week</span></label>
         <label><input type="radio" name="ptype" value="fortnight"> <span data-i18n="per.fortnight">Fortnight</span></label>
         <label><input type="radio" name="ptype" value="month"> <span data-i18n="per.month">Month</span></label>
+        <label><input type="radio" name="ptype" value="custom"> <span data-i18n="per.custom">Other</span></label>
+        <label><input type="radio" name="ptype" value="nodate"> <span data-i18n="per.nodate">No dates</span></label>
       </div>
+      <div class="custbox" id="custbox" hidden>
+        <div class="bmrow"><div class="field"><label for="cust_from" data-i18n="per.c_from">From</label><input id="cust_from" type="date"></div><div class="field"><label for="cust_to" data-i18n="per.c_to">To</label><input id="cust_to" type="date"></div></div>
+        <p class="note" id="cust_note" data-i18n="per.c_note">Choose any dates, up to 2 months.</p><p class="note custmsg" id="cust_msg" role="status"></p>
+      </div>
+      <p class="note" id="nd_note" hidden data-i18n="per.nd_note">For a job without set dates: you write the invoice lines yourself.</p>
       </section>
     </div>
 
@@ -2846,6 +3011,13 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
       <div class="bmsum" id="f_sum"></div>
     </section>
 
+    <section class="card bmpanel freeonly" id="bp_free" aria-labelledby="fl_t" hidden>
+      <h2 class="wzh" id="fl_t" data-i18n="fl.title">Invoice lines</h2>
+      <p class="note" data-i18n="fl.note">One line per job: hours × rate, or a set amount.</p>
+      <div id="fl_list" class="fllist"></div>
+      <button id="fl_add" class="addexp" type="button" data-i18n="fl.add">+ Add a line</button>
+      <div class="bmsum" id="fl_sum"></div>
+    </section>
     <section class="card hmode hronly" aria-labelledby="hm_t"><h2 class="wzh" id="hm_t" data-i18n="days.mode_q">How do you want to enter your hours?</h2>
     <div class="modeseg hmcards" id="modeseg" role="radiogroup" aria-labelledby="hm_t">
       <label class="hmc"><input type="radio" name="mode2" value="times"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b data-i18n="days.mode_times">Start – finish</b><small data-i18n="days.mode_times_s">e.g. 7:00 → 15:30. We work out the hours.</small></label>
@@ -2943,7 +3115,8 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
     <p class="note" id="d_err" role="status" hidden></p>
   </main>
   <main id="tinv" class="wrap tabpage" hidden>
-    <h1 class="tabh" data-i18n="tab.inv">Invoices</h1>
+    <div class="tabhrow"><h1 class="tabh" data-i18n="tab.inv">Invoices</h1><button type="button" class="idelbtn" id="idel" data-i18n-aria="i.del_mode" aria-label="Delete invoices" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <p class="iselhint" id="iselhint" hidden data-i18n="i.sel_hint">Tap the invoices and drafts to delete.</p>
     <div class="hsearch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="hq" type="search" enterkeyhint="search" autocomplete="off" data-i18n-ph="s.search_ph" data-i18n-aria="s.search_ph" aria-label="Search"><button type="button" id="hq_x" hidden data-i18n-aria="s.clear" aria-label="Clear search">×</button></div>
     <div class="hfilt" id="hfilt" role="group" data-i18n-aria="f.aria" aria-label="Filter invoices"></div>
     <div class="icli" id="icli" hidden><select id="icli_sel" data-i18n-aria="h.cli_lbl" aria-label="Client"></select></div>
@@ -2951,12 +3124,19 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
     <div id="isecs"></div>
     <div id="ifoot" class="ifoot"></div>
     <div id="histhost" hidden></div>
+    <div class="iselbar" id="iselbar" hidden><button type="button" id="isel_x" data-i18n="i.sel_cancel">Cancel</button><button type="button" id="isel_del" class="idanger" disabled></button></div>
   </main>
   <main id="tset" class="wrap tabpage" hidden>
     <h1 class="tabh" data-i18n="tab.set">Settings</h1>
     <div id="sethost"></div>
   </main>
-  <nav class="tabbar" id="tabbar" hidden data-i18n-aria="tab.aria" aria-label="Main sections">
+  <div class="profpop" id="profpop" role="menu" hidden><div class="pphead"><b id="pp_mail"></b><span id="pp_plan"></span></div><button type="button" role="menuitem" id="pp_set"></button><button type="button" role="menuitem" id="pp_sub"></button><button type="button" role="menuitem" id="pp_out" class="ppout"></button></div>
+<aside class="side" id="side" data-i18n-aria="tab.aria" aria-label="Main sections" hidden>
+  <a class="sbrand" href="#" id="s_brand"><img id="s_logo" alt=""><span class="sbn">SubbieBill</span><b id="s_pro" hidden>Premium</b></a>
+  <nav class="snav" id="s_nav"></nav>
+  <div class="scard" id="s_card"><svg class="scrown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><b id="s_ct"></b><p id="s_cs"></p><button type="button" id="s_cb"></button></div>
+</aside>
+<nav class="tabbar" id="tabbar" hidden data-i18n-aria="tab.aria" aria-label="Main sections">
     <button type="button" data-tab="dash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="tab.home">Home</span></button>
     <button type="button" data-tab="inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="tab.inv">Invoices</span></button>
     <button type="button" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="tab.set">Settings</span></button>
@@ -3159,7 +3339,7 @@ en:{
   "i.first_ph":"e.g. Jack",
   "a.free_val2":"{used} used of {limit} · {left} left",
   "a.zero_free":"None left",
-  "wz.title":"Create an invoice","wz.step":"Step {n} of 3","wz.l1":"How","wz.l2":"Your work","wz.l3":"Check","wz.q1":"How did you *work*?","wz.q1s":"Choose how you're paid. You can change it later.","wz.per":"How often do you invoice?","wz.q2":"What did you *do*?","wz.q2_hourly":"Each day: start and finish, or just the hours. The maths is done for you.","wz.q2_daily":"Your day rate, then tap the days you worked.","wz.q2_period":"The amount agreed for this period.","wz.q2_fixed":"The price agreed for the job.","wz.maj":"+ Add a higher rate","wz.maj_n":"{n} on","wz.maj_s":"Overtime, night hours or public holidays. Each one has its own rate.","wz.q3":"Check and *send*","wz.q3s":"Who you bill, the invoice details and the total.","wz.back":"‹ Back","wz.next":"Continue →","wz.need":"Add your work first.","wz.rec":"Summary","wz.r_client":"Client","wz.r_none":"Not chosen yet","wz.r_period":"Period","wz.r_days":"Days worked","wz.r_hours":"Total hours","wz.r_rate":"Rate","wz.r_ot":"Overtime","wz.r_nt":"Night hours","wz.r_ph":"Public holidays","wz.r_fixed":"Agreed amount","wz.r_exp":"Expenses","wz.r_sub":"Subtotal","wz.r_gst":"GST (10%)","wz.r_nogst":"No GST (not registered)","wz.r_total":"Total AUD",
+  "wz.title":"Create an invoice","wz.step":"Step {n} of 3","wz.l1":"How","wz.l2":"Your work","wz.l3":"Check","wz.q1":"How did you *work*?","wz.q1s":"Choose how you're paid. You can change it later.","wz.per":"What does the invoice cover?","wz.q2_nodate":"Write each line: what you did, the hours or the amount.","wz.q2":"What did you *do*?","wz.q2_hourly":"Each day: start and finish, or just the hours. The maths is done for you.","wz.q2_daily":"Your day rate, then tap the days you worked.","wz.q2_period":"The amount agreed for this period.","wz.q2_fixed":"The price agreed for the job.","wz.maj":"+ Add a higher rate","wz.maj_n":"{n} on","wz.maj_s":"Overtime, night hours or public holidays. Each one has its own rate.","wz.q3":"Check and *send*","wz.q3s":"Who you bill, the invoice details and the total.","wz.back":"‹ Back","wz.next":"Continue →","wz.need":"Add your work first.","wz.rec":"Summary","wz.r_client":"Client","wz.r_none":"Not chosen yet","wz.r_period":"Period","wz.r_days":"Days worked","wz.r_hours":"Total hours","wz.r_rate":"Rate","wz.r_ot":"Overtime","wz.r_nt":"Night hours","wz.r_ph":"Public holidays","wz.r_fixed":"Agreed amount","wz.r_exp":"Expenses","wz.r_sub":"Subtotal","wz.r_gst":"GST (10%)","wz.r_nogst":"No GST (not registered)","wz.r_total":"Total AUD",
   "tab.home":"Home","tab.inv":"Invoices","tab.set":"Settings","tab.aria":"Main sections","d.hi":"Hi {name}","d.hi0":"Welcome","d.create":"Create an invoice","d.create_s":"Hours in, PDF invoice out in 30 seconds.","d.resume":"Continue your draft","d.month":"Invoiced in {m}","d.inv0":"No invoice yet","d.inv1":"1 invoice","d.invn":"{n} invoices","d.pending":"Awaiting payment","d.late":"{n} overdue","d.allpaid":"All paid","d.nopend":"Nothing to chase","d.pay_pro":"Track who has paid you","d.recent":"Latest invoices","d.all":"See all","d.empty":"Your finished invoices will show here.","d.err":"Couldn't load your totals. Check your connection.","d.st_paid":"Paid","d.st_late":"Overdue","d.st_wait":"Unpaid","d.st_sent":"Sent","d.st_done":"Finished","d.loading":"Loading…","i.drafts":"Drafts","i.finished":"Finished invoices","app.home":"‹ Home","top.prof":"Settings and profile",
   "d.paid_m":"Paid in {m}","d.due":"To receive","d.pro_link":"Track your payments · Premium","f.all":"All","f.wait":"To receive","f.paid":"Paid","f.late":"Overdue","f.done":"Finished","h.more":"More actions","d.st_draft":"Draft","sg.pro":"Business details","sg.bill":"Invoicing","sg.look":"Personalisation","sg.acct":"Account","sg.help":"Help","f.aria":"Filter invoices","h.none_f":"No invoice here.",
   "s.search_ph":"Client, number or amount","s.clear":"Clear search","st.title":"Financial summary","st.total":"Total invoiced","st.year":"In {y}","st.paid":"Paid","st.count":"Invoices","s.none":"No invoice matches “{q}”.",
@@ -3171,6 +3351,38 @@ en:{
 "gift.text":"Thanks for installing the SubbieBill app. You now have 1 more free invoice.",
 "gift.ok":"Great",
 "ins.tip_gift":"🎁 Add SubbieBill to your home screen and get 1 free invoice.",
+"i.del_mode":"Delete invoices",
+"i.sel_hint":"Tap the invoices and drafts to delete.",
+"i.sel_cancel":"Cancel",
+"i.sel_none":"Select invoices",
+"i.sel_del":"Delete ({n})",
+"i.sel_confirm":"Tap again to delete {n}",
+"i.sel_busy":"Deleting…",
+"per.custom":"Other",
+"per.nodate":"No dates",
+"per.c_from":"From",
+"per.c_to":"To",
+"per.c_note":"Choose any dates, up to 2 months.",
+"per.c_max":"2 months maximum: end date moved to {d}.",
+"per.c_order":"The end date must be after the start date.",
+"per.c_label":"{n} days",
+"per.nd_note":"For a job without set dates: you write the invoice lines yourself.",
+"bm.period_custom":"Fixed for the period",
+"bm.period_nodate":"Fixed price",
+"fl.title":"Invoice lines",
+"fl.note":"One line per job: hours × rate, or a set amount.",
+"fl.desc_ph":"e.g. Plasterboard install",
+"fl.hours":"Hours",
+"fl.amount":"Amount",
+"fl.rate":"Rate $/h",
+"fl.amt_l":"Amount $",
+"fl.add":"+ Add a line",
+"fl.del":"Remove this line",
+"fl.n1":"1 line",
+"fl.n":"{n} lines",
+"sd.pro_t":"Premium account",
+"sd.pro_s":"Every feature unlocked.",
+"sd.free_t":"Free account",
 "bm.title":"How are you paid?","bm.hourly":"By the hour","bm.hourly_s":"hours × rate","bm.daily":"By the day","bm.daily_s":"days × day rate","bm.period":"Fixed amount","bm.period_s":"same amount each period","bm.period_week":"Fixed weekly","bm.period_fortnight":"Fixed fortnightly","bm.period_month":"Fixed monthly","bm.fixed":"Fixed price","bm.fixed_s":"per job or project","bm.d_rate":"Day rate ($/day)","bm.d_rate_ph":"e.g. 350","bm.desc_ph":"e.g. Services","bm.d_days":"Days worked (tap to add or remove)","bm.f_per":"Period billed","bm.f_from":"Start","bm.f_to":"End","bm.f_amt":"Agreed price ($)","bm.f_amt_week":"Amount for the week ($)","bm.f_amt_fortnight":"Amount for the fortnight ($)","bm.f_amt_month":"Amount for the month ($)","bm.f_desc_job":"What the job is","bm.f_desc_job_ph":"e.g. Website redesign, end-of-lease clean…","bm.f_desc_per_ph":"e.g. Weekly services","bm.f_note_per":"The amount doesn't depend on your hours: you bill the amount agreed for the period.","bm.f_note_job":"The price agreed with your client for this job. No hours needed.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Enter your day rate.","bm.need_days":"Tap at least one day you worked.","bm.need_amt":"Enter the amount to bill.","bm.bad_dates":"The end date is before the start date.",
   "gi.note":"No account yet: your details stay on this phone. Your ABN is linked to your account when you create it.","gi.abn_kept":"ABN noted. It will be linked to your account when you create it.",
   "g.title":"Create your free account","g.text":"Your invoice is almost ready. Create your free account to add your ABN and download the PDF. Your hours are kept.","g.l1":"3 free invoices, no card","g.l2":"Your ABN, BSB and GST on every invoice","g.l3":"Takes 1 minute","g.go":"Create my free account","g.login":"I already have an account","g.later":"Keep filling in my hours","g.top":"Create account","g.note":"Your hours are kept: create your account and they move into it.","g.saved":"Saved on this phone. Create your account to keep it for good.",
@@ -3717,7 +3929,7 @@ fr:{
   "i.first_ph":"ex. Lucas",
   "a.free_val2":"{used} utilisée(s) sur {limit} · {left} restante(s)",
   "a.zero_free":"Aucune gratuite",
-  "wz.title":"Créer une facture","wz.step":"Étape {n} sur 3","wz.l1":"Mode","wz.l2":"Travail","wz.l3":"Vérifier","wz.q1":"Comment as-tu *travaillé* ?","wz.q1s":"Choisis comment tu es payé. Tu pourras changer plus tard.","wz.per":"Tu factures tous les…","wz.q2":"Qu'as-tu *fait* ?","wz.q2_hourly":"Pour chaque jour : début et fin, ou juste les heures. Le calcul se fait tout seul.","wz.q2_daily":"Ton tarif à la journée, puis touche les jours travaillés.","wz.q2_period":"Le montant convenu pour cette période.","wz.q2_fixed":"Le prix convenu pour le travail.","wz.maj":"+ Ajouter une majoration","wz.maj_n":"{n} active(s)","wz.maj_s":"Heures sup, heures de nuit ou jours fériés. Chacun a son propre taux.","wz.q3":"Vérifie et *envoie*","wz.q3s":"À qui tu factures, les infos de la facture et le total.","wz.back":"‹ Retour","wz.next":"Continuer →","wz.need":"Ajoute d'abord ton travail.","wz.rec":"Récapitulatif","wz.r_client":"Client","wz.r_none":"Pas encore choisi","wz.r_period":"Période","wz.r_days":"Jours travaillés","wz.r_hours":"Total d'heures","wz.r_rate":"Tarif","wz.r_ot":"Heures sup","wz.r_nt":"Heures de nuit","wz.r_ph":"Jours fériés","wz.r_fixed":"Montant convenu","wz.r_exp":"Frais","wz.r_sub":"Sous-total","wz.r_gst":"GST (10 %)","wz.r_nogst":"Pas de GST (non inscrit)","wz.r_total":"Total AUD",
+  "wz.title":"Créer une facture","wz.step":"Étape {n} sur 3","wz.l1":"Mode","wz.l2":"Travail","wz.l3":"Vérifier","wz.q1":"Comment as-tu *travaillé* ?","wz.q1s":"Choisis comment tu es payé. Tu pourras changer plus tard.","wz.per":"Quelle période couvre la facture ?","wz.q2_nodate":"Écris chaque ligne : ce que tu as fait, les heures ou le montant.","wz.q2":"Qu'as-tu *fait* ?","wz.q2_hourly":"Pour chaque jour : début et fin, ou juste les heures. Le calcul se fait tout seul.","wz.q2_daily":"Ton tarif à la journée, puis touche les jours travaillés.","wz.q2_period":"Le montant convenu pour cette période.","wz.q2_fixed":"Le prix convenu pour le travail.","wz.maj":"+ Ajouter une majoration","wz.maj_n":"{n} active(s)","wz.maj_s":"Heures sup, heures de nuit ou jours fériés. Chacun a son propre taux.","wz.q3":"Vérifie et *envoie*","wz.q3s":"À qui tu factures, les infos de la facture et le total.","wz.back":"‹ Retour","wz.next":"Continuer →","wz.need":"Ajoute d'abord ton travail.","wz.rec":"Récapitulatif","wz.r_client":"Client","wz.r_none":"Pas encore choisi","wz.r_period":"Période","wz.r_days":"Jours travaillés","wz.r_hours":"Total d'heures","wz.r_rate":"Tarif","wz.r_ot":"Heures sup","wz.r_nt":"Heures de nuit","wz.r_ph":"Jours fériés","wz.r_fixed":"Montant convenu","wz.r_exp":"Frais","wz.r_sub":"Sous-total","wz.r_gst":"GST (10 %)","wz.r_nogst":"Pas de GST (non inscrit)","wz.r_total":"Total AUD",
   "tab.home":"Accueil","tab.inv":"Factures","tab.set":"Paramètres","tab.aria":"Sections principales","d.hi":"Bonjour {name}","d.hi0":"Bienvenue","d.create":"Créer une facture","d.create_s":"Tes heures, ta facture PDF en 30 secondes.","d.resume":"Reprendre ton brouillon","d.month":"Facturé en {m}","d.inv0":"Aucune facture","d.inv1":"1 facture","d.invn":"{n} factures","d.pending":"En attente de paiement","d.late":"{n} en retard","d.allpaid":"Tout est payé","d.nopend":"Rien à relancer","d.pay_pro":"Suis qui t'a payé","d.recent":"Dernières factures","d.all":"Tout voir","d.empty":"Tes factures terminées s'afficheront ici.","d.err":"Impossible de charger tes totaux. Vérifie ta connexion.","d.st_paid":"Payée","d.st_late":"En retard","d.st_wait":"En attente","d.st_sent":"Envoyée","d.st_done":"Terminée","d.loading":"Chargement…","i.drafts":"Brouillons","i.finished":"Factures terminées","app.home":"‹ Accueil","top.prof":"Paramètres et profil",
   "d.paid_m":"Payé en {m}","d.due":"À recevoir","d.pro_link":"Suis tes paiements · Premium","f.all":"Toutes","f.wait":"À recevoir","f.paid":"Payées","f.late":"En retard","f.done":"Terminées","h.more":"Plus d'actions","d.st_draft":"Brouillon","sg.pro":"Informations professionnelles","sg.bill":"Facturation","sg.look":"Personnalisation","sg.acct":"Compte","sg.help":"Aide","f.aria":"Filtrer les factures","h.none_f":"Aucune facture ici.",
   "s.search_ph":"Client, numéro ou montant","s.clear":"Effacer la recherche","st.title":"Résumé financier","st.total":"Total facturé","st.year":"En {y}","st.paid":"Payé","st.count":"Factures","s.none":"Aucune facture ne correspond à « {q} ».",
@@ -3729,6 +3941,38 @@ fr:{
 "gift.text":"Merci d'avoir installé l'app SubbieBill. Tu as maintenant 1 facture gratuite de plus.",
 "gift.ok":"Super",
 "ins.tip_gift":"🎁 Ajoute SubbieBill sur ton écran d'accueil et gagne 1 facture gratuite.",
+"i.del_mode":"Supprimer des factures",
+"i.sel_hint":"Touche les factures et brouillons à supprimer.",
+"i.sel_cancel":"Annuler",
+"i.sel_none":"Choisis des factures",
+"i.sel_del":"Supprimer ({n})",
+"i.sel_confirm":"Touche encore pour supprimer ({n})",
+"i.sel_busy":"Suppression…",
+"per.custom":"Autre",
+"per.nodate":"Sans date",
+"per.c_from":"Du",
+"per.c_to":"Au",
+"per.c_note":"Choisis tes dates, jusqu'à 2 mois.",
+"per.c_max":"2 mois maximum : date de fin ramenée au {d}.",
+"per.c_order":"La date de fin doit être après la date de début.",
+"per.c_label":"{n} jours",
+"per.nd_note":"Pour un travail sans dates précises : tu écris toi-même les lignes de la facture.",
+"bm.period_custom":"Forfait pour la période",
+"bm.period_nodate":"Prix fixe",
+"fl.title":"Lignes de la facture",
+"fl.note":"Une ligne par travail : heures × taux, ou un montant.",
+"fl.desc_ph":"ex. Pose de placo",
+"fl.hours":"Heures",
+"fl.amount":"Montant",
+"fl.rate":"Taux $/h",
+"fl.amt_l":"Montant $",
+"fl.add":"+ Ajouter une ligne",
+"fl.del":"Supprimer cette ligne",
+"fl.n1":"1 ligne",
+"fl.n":"{n} lignes",
+"sd.pro_t":"Compte Premium",
+"sd.pro_s":"Toutes les fonctionnalités débloquées.",
+"sd.free_t":"Compte gratuit",
 "bm.title":"Comment tu es payé ?","bm.hourly":"À l'heure","bm.hourly_s":"heures × taux","bm.daily":"À la journée","bm.daily_s":"jours × tarif","bm.period":"Forfait","bm.period_s":"même montant à chaque période","bm.period_week":"Forfait semaine","bm.period_fortnight":"Forfait 2 semaines","bm.period_month":"Forfait mois","bm.fixed":"Prix fixe","bm.fixed_s":"par mission","bm.d_rate":"Tarif par jour ($/jour)","bm.d_rate_ph":"ex. 350","bm.desc_ph":"ex. Services","bm.d_days":"Jours travaillés (touche pour ajouter / retirer)","bm.f_per":"Période facturée","bm.f_from":"Début","bm.f_to":"Fin","bm.f_amt":"Prix convenu ($)","bm.f_amt_week":"Montant de la semaine ($)","bm.f_amt_fortnight":"Montant des 2 semaines ($)","bm.f_amt_month":"Montant du mois ($)","bm.f_desc_job":"Description de la mission","bm.f_desc_job_ph":"ex. Refonte du site web, ménage de fin de bail…","bm.f_desc_per_ph":"ex. Weekly services","bm.f_note_per":"Le montant ne dépend pas des heures : tu factures le forfait convenu pour la période.","bm.f_note_job":"Prix convenu avec le client pour cette mission. Les heures ne sont pas demandées.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Indique ton tarif par jour.","bm.need_days":"Touche au moins un jour travaillé.","bm.need_amt":"Indique le montant à facturer.","bm.bad_dates":"La date de fin est avant la date de début.",
   "gi.note":"Pas encore de compte : tes infos restent sur ce téléphone. Ton ABN sera lié à ton compte quand tu le créeras.","gi.abn_kept":"ABN noté. Il sera lié à ton compte quand tu le créeras.",
   "g.title":"Crée ton compte gratuit","g.text":"Ta facture est presque prête. Crée ton compte gratuit pour ajouter ton ABN et télécharger le PDF. Tes heures sont gardées.","g.l1":"3 factures gratuites, sans carte","g.l2":"Ton ABN, ton BSB et la GST sur chaque facture","g.l3":"Ça prend 1 minute","g.go":"Créer mon compte gratuit","g.login":"J'ai déjà un compte","g.later":"Continuer à remplir mes heures","g.top":"Créer un compte","g.note":"Tes heures sont gardées : crée ton compte et elles y sont transférées.","g.saved":"Gardé sur ce téléphone. Crée ton compte pour le garder pour de bon.",
@@ -4183,7 +4427,7 @@ es:{
   "price.free_qr":"Un pequeño código de verificación SubbieBill al pie de cada factura.",
   "p.f6":"Facturas limpias: sin el código SubbieBill abajo",
   "i.first_ph":"ej. Mateo",
-  "wz.title":"Crear una factura","wz.step":"Paso {n} de 3","wz.l1":"Modo","wz.l2":"Trabajo","wz.l3":"Revisar","wz.q1":"¿Cómo *trabajaste*?","wz.q1s":"Elige cómo te pagan. Puedes cambiarlo después.","wz.per":"¿Cada cuánto facturas?","wz.q2":"¿Qué *hiciste*?","wz.q2_hourly":"Cada día: inicio y fin, o solo las horas. El cálculo se hace solo.","wz.q2_daily":"Tu tarifa por día y luego toca los días trabajados.","wz.q2_period":"El monto acordado para este período.","wz.q2_fixed":"El precio acordado por el trabajo.","wz.maj":"+ Agregar un recargo","wz.maj_n":"{n} activo(s)","wz.maj_s":"Horas extra, horas nocturnas o festivos. Cada uno tiene su propia tarifa.","wz.q3":"Revisa y *envía*","wz.q3s":"A quién facturas, los datos de la factura y el total.","wz.back":"‹ Atrás","wz.next":"Continuar →","wz.need":"Primero agrega tu trabajo.","wz.rec":"Resumen","wz.r_client":"Cliente","wz.r_none":"Aún no elegido","wz.r_period":"Período","wz.r_days":"Días trabajados","wz.r_hours":"Horas totales","wz.r_rate":"Tarifa","wz.r_ot":"Horas extra","wz.r_nt":"Horas nocturnas","wz.r_ph":"Festivos","wz.r_fixed":"Monto acordado","wz.r_exp":"Gastos","wz.r_sub":"Subtotal","wz.r_gst":"GST (10 %)","wz.r_nogst":"Sin GST (no registrado)","wz.r_total":"Total AUD",
+  "wz.title":"Crear una factura","wz.step":"Paso {n} de 3","wz.l1":"Modo","wz.l2":"Trabajo","wz.l3":"Revisar","wz.q1":"¿Cómo *trabajaste*?","wz.q1s":"Elige cómo te pagan. Puedes cambiarlo después.","wz.per":"¿Qué periodo cubre la factura?","wz.q2_nodate":"Escribe cada línea: lo que hiciste, las horas o el importe.","wz.q2":"¿Qué *hiciste*?","wz.q2_hourly":"Cada día: inicio y fin, o solo las horas. El cálculo se hace solo.","wz.q2_daily":"Tu tarifa por día y luego toca los días trabajados.","wz.q2_period":"El monto acordado para este período.","wz.q2_fixed":"El precio acordado por el trabajo.","wz.maj":"+ Agregar un recargo","wz.maj_n":"{n} activo(s)","wz.maj_s":"Horas extra, horas nocturnas o festivos. Cada uno tiene su propia tarifa.","wz.q3":"Revisa y *envía*","wz.q3s":"A quién facturas, los datos de la factura y el total.","wz.back":"‹ Atrás","wz.next":"Continuar →","wz.need":"Primero agrega tu trabajo.","wz.rec":"Resumen","wz.r_client":"Cliente","wz.r_none":"Aún no elegido","wz.r_period":"Período","wz.r_days":"Días trabajados","wz.r_hours":"Horas totales","wz.r_rate":"Tarifa","wz.r_ot":"Horas extra","wz.r_nt":"Horas nocturnas","wz.r_ph":"Festivos","wz.r_fixed":"Monto acordado","wz.r_exp":"Gastos","wz.r_sub":"Subtotal","wz.r_gst":"GST (10 %)","wz.r_nogst":"Sin GST (no registrado)","wz.r_total":"Total AUD",
   "tab.home":"Inicio","tab.inv":"Facturas","tab.set":"Ajustes","tab.aria":"Secciones principales","d.hi":"Hola {name}","d.hi0":"Bienvenido","d.create":"Crear una factura","d.create_s":"Tus horas, tu factura PDF en 30 segundos.","d.resume":"Continuar tu borrador","d.month":"Facturado en {m}","d.inv0":"Ninguna factura","d.inv1":"1 factura","d.invn":"{n} facturas","d.pending":"Pendiente de pago","d.late":"{n} vencida(s)","d.allpaid":"Todo pagado","d.nopend":"Nada pendiente","d.pay_pro":"Sigue quién te pagó","d.recent":"Últimas facturas","d.all":"Ver todo","d.empty":"Tus facturas terminadas aparecerán aquí.","d.err":"No se pudieron cargar tus totales. Revisa tu conexión.","d.st_paid":"Pagada","d.st_late":"Vencida","d.st_wait":"Pendiente","d.st_sent":"Enviada","d.st_done":"Terminada","d.loading":"Cargando…","i.drafts":"Borradores","i.finished":"Facturas terminadas","app.home":"‹ Inicio","top.prof":"Ajustes y perfil",
   "d.paid_m":"Pagado en {m}","d.due":"Por cobrar","d.pro_link":"Sigue tus pagos · Premium","f.all":"Todas","f.wait":"Por cobrar","f.paid":"Pagadas","f.late":"Vencidas","f.done":"Terminadas","h.more":"Más acciones","d.st_draft":"Borrador","sg.pro":"Datos profesionales","sg.bill":"Facturación","sg.look":"Personalización","sg.acct":"Cuenta","sg.help":"Ayuda","f.aria":"Filtrar facturas","h.none_f":"Ninguna factura aquí.",
   "s.search_ph":"Cliente, número o importe","s.clear":"Borrar la búsqueda","st.title":"Resumen financiero","st.total":"Total facturado","st.year":"En {y}","st.paid":"Pagado","st.count":"Facturas","s.none":"Ninguna factura coincide con «{q}».",
@@ -4195,6 +4439,38 @@ es:{
 "gift.text":"Gracias por instalar la app SubbieBill. Ahora tienes 1 factura gratis más.",
 "gift.ok":"Genial",
 "ins.tip_gift":"🎁 Añade SubbieBill a tu pantalla de inicio y gana 1 factura gratis.",
+"i.del_mode":"Eliminar facturas",
+"i.sel_hint":"Toca las facturas y borradores que quieres eliminar.",
+"i.sel_cancel":"Cancelar",
+"i.sel_none":"Elige facturas",
+"i.sel_del":"Eliminar ({n})",
+"i.sel_confirm":"Toca otra vez para eliminar ({n})",
+"i.sel_busy":"Eliminando…",
+"per.custom":"Otra",
+"per.nodate":"Sin fechas",
+"per.c_from":"Desde",
+"per.c_to":"Hasta",
+"per.c_note":"Elige tus fechas, hasta 2 meses.",
+"per.c_max":"2 meses como máximo: fecha final cambiada al {d}.",
+"per.c_order":"La fecha final debe ser posterior a la inicial.",
+"per.c_label":"{n} días",
+"per.nd_note":"Para un trabajo sin fechas concretas: tú escribes las líneas de la factura.",
+"bm.period_custom":"Fijo por el periodo",
+"bm.period_nodate":"Precio fijo",
+"fl.title":"Líneas de la factura",
+"fl.note":"Una línea por trabajo: horas × tarifa, o un importe.",
+"fl.desc_ph":"ej. Instalación de pladur",
+"fl.hours":"Horas",
+"fl.amount":"Importe",
+"fl.rate":"Tarifa $/h",
+"fl.amt_l":"Importe $",
+"fl.add":"+ Añadir una línea",
+"fl.del":"Quitar esta línea",
+"fl.n1":"1 línea",
+"fl.n":"{n} líneas",
+"sd.pro_t":"Cuenta Premium",
+"sd.pro_s":"Todas las funciones desbloqueadas.",
+"sd.free_t":"Cuenta gratuita",
 "bm.title":"¿Cómo te pagan?","bm.hourly":"Por hora","bm.hourly_s":"horas × tarifa","bm.daily":"Por día","bm.daily_s":"días × tarifa","bm.period":"Monto fijo","bm.period_s":"mismo monto cada periodo","bm.period_week":"Fijo semanal","bm.period_fortnight":"Fijo quincenal","bm.period_month":"Fijo mensual","bm.fixed":"Precio fijo","bm.fixed_s":"por trabajo","bm.d_rate":"Tarifa por día ($/día)","bm.d_rate_ph":"p. ej. 350","bm.desc_ph":"p. ej. Services","bm.d_days":"Días trabajados (toca para añadir o quitar)","bm.f_per":"Periodo facturado","bm.f_from":"Inicio","bm.f_to":"Fin","bm.f_amt":"Precio acordado ($)","bm.f_amt_week":"Monto de la semana ($)","bm.f_amt_fortnight":"Monto de la quincena ($)","bm.f_amt_month":"Monto del mes ($)","bm.f_desc_job":"Descripción del trabajo","bm.f_desc_job_ph":"p. ej. Rediseño web, limpieza de fin de contrato…","bm.f_desc_per_ph":"p. ej. Weekly services","bm.f_note_per":"El monto no depende de tus horas: facturas lo acordado para el periodo.","bm.f_note_job":"Precio acordado con tu cliente para este trabajo. No hacen falta horas.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Indica tu tarifa por día.","bm.need_days":"Toca al menos un día trabajado.","bm.need_amt":"Indica el monto a facturar.","bm.bad_dates":"La fecha de fin es anterior a la de inicio.",
   "gi.note":"Aún sin cuenta: tus datos se quedan en este móvil. Tu ABN se vinculará a tu cuenta cuando la crees.","gi.abn_kept":"ABN anotado. Se vinculará a tu cuenta cuando la crees.",
   "g.title":"Crea tu cuenta gratis","g.text":"Tu factura está casi lista. Crea tu cuenta gratis para añadir tu ABN y descargar el PDF. Tus horas se guardan.","g.l1":"3 facturas gratis, sin tarjeta","g.l2":"Tu ABN, BSB y GST en cada factura","g.l3":"Lleva 1 minuto","g.go":"Crear mi cuenta gratis","g.login":"Ya tengo una cuenta","g.later":"Seguir llenando mis horas","g.top":"Crear cuenta","g.note":"Tus horas se guardan: crea tu cuenta y pasan a ella.","g.saved":"Guardado en este móvil. Crea tu cuenta para conservarlo.",
@@ -4747,7 +5023,7 @@ it:{
   "price.free_qr":"Un piccolo codice di verifica SubbieBill in fondo a ogni fattura.",
   "p.f6":"Fatture pulite: senza il codice SubbieBill in fondo",
   "i.first_ph":"es. Luca",
-  "wz.title":"Crea una fattura","wz.step":"Passo {n} di 3","wz.l1":"Modalità","wz.l2":"Lavoro","wz.l3":"Verifica","wz.q1":"Come hai *lavorato*?","wz.q1s":"Scegli come vieni pagato. Puoi cambiarlo dopo.","wz.per":"Ogni quanto fatturi?","wz.q2":"Cosa hai *fatto*?","wz.q2_hourly":"Ogni giorno: inizio e fine, o solo le ore. Il calcolo è automatico.","wz.q2_daily":"La tua tariffa giornaliera, poi tocca i giorni lavorati.","wz.q2_period":"L'importo concordato per questo periodo.","wz.q2_fixed":"Il prezzo concordato per il lavoro.","wz.maj":"+ Aggiungi una maggiorazione","wz.maj_n":"{n} attiva(e)","wz.maj_s":"Straordinari, ore notturne o festivi. Ognuno ha la sua tariffa.","wz.q3":"Controlla e *invia*","wz.q3s":"A chi fatturi, i dati della fattura e il totale.","wz.back":"‹ Indietro","wz.next":"Continua →","wz.need":"Aggiungi prima il tuo lavoro.","wz.rec":"Riepilogo","wz.r_client":"Cliente","wz.r_none":"Non ancora scelto","wz.r_period":"Periodo","wz.r_days":"Giorni lavorati","wz.r_hours":"Ore totali","wz.r_rate":"Tariffa","wz.r_ot":"Straordinari","wz.r_nt":"Ore notturne","wz.r_ph":"Festivi","wz.r_fixed":"Importo concordato","wz.r_exp":"Spese","wz.r_sub":"Subtotale","wz.r_gst":"GST (10%)","wz.r_nogst":"Nessuna GST (non registrato)","wz.r_total":"Totale AUD",
+  "wz.title":"Crea una fattura","wz.step":"Passo {n} di 3","wz.l1":"Modalità","wz.l2":"Lavoro","wz.l3":"Verifica","wz.q1":"Come hai *lavorato*?","wz.q1s":"Scegli come vieni pagato. Puoi cambiarlo dopo.","wz.per":"Che periodo copre la fattura?","wz.q2_nodate":"Scrivi ogni riga: cosa hai fatto, le ore o l'importo.","wz.q2":"Cosa hai *fatto*?","wz.q2_hourly":"Ogni giorno: inizio e fine, o solo le ore. Il calcolo è automatico.","wz.q2_daily":"La tua tariffa giornaliera, poi tocca i giorni lavorati.","wz.q2_period":"L'importo concordato per questo periodo.","wz.q2_fixed":"Il prezzo concordato per il lavoro.","wz.maj":"+ Aggiungi una maggiorazione","wz.maj_n":"{n} attiva(e)","wz.maj_s":"Straordinari, ore notturne o festivi. Ognuno ha la sua tariffa.","wz.q3":"Controlla e *invia*","wz.q3s":"A chi fatturi, i dati della fattura e il totale.","wz.back":"‹ Indietro","wz.next":"Continua →","wz.need":"Aggiungi prima il tuo lavoro.","wz.rec":"Riepilogo","wz.r_client":"Cliente","wz.r_none":"Non ancora scelto","wz.r_period":"Periodo","wz.r_days":"Giorni lavorati","wz.r_hours":"Ore totali","wz.r_rate":"Tariffa","wz.r_ot":"Straordinari","wz.r_nt":"Ore notturne","wz.r_ph":"Festivi","wz.r_fixed":"Importo concordato","wz.r_exp":"Spese","wz.r_sub":"Subtotale","wz.r_gst":"GST (10%)","wz.r_nogst":"Nessuna GST (non registrato)","wz.r_total":"Totale AUD",
   "tab.home":"Home","tab.inv":"Fatture","tab.set":"Impostazioni","tab.aria":"Sezioni principali","d.hi":"Ciao {name}","d.hi0":"Benvenuto","d.create":"Crea una fattura","d.create_s":"Le tue ore, la tua fattura PDF in 30 secondi.","d.resume":"Riprendi la bozza","d.month":"Fatturato a {m}","d.inv0":"Nessuna fattura","d.inv1":"1 fattura","d.invn":"{n} fatture","d.pending":"In attesa di pagamento","d.late":"{n} scaduta(e)","d.allpaid":"Tutto pagato","d.nopend":"Niente da sollecitare","d.pay_pro":"Segui chi ti ha pagato","d.recent":"Ultime fatture","d.all":"Vedi tutte","d.empty":"Le tue fatture completate appariranno qui.","d.err":"Impossibile caricare i totali. Controlla la connessione.","d.st_paid":"Pagata","d.st_late":"Scaduta","d.st_wait":"In attesa","d.st_sent":"Inviata","d.st_done":"Completata","d.loading":"Caricamento…","i.drafts":"Bozze","i.finished":"Fatture completate","app.home":"‹ Home","top.prof":"Impostazioni e profilo",
   "d.paid_m":"Pagato a {m}","d.due":"Da incassare","d.pro_link":"Segui i tuoi pagamenti · Premium","f.all":"Tutte","f.wait":"Da incassare","f.paid":"Pagate","f.late":"Scadute","f.done":"Completate","h.more":"Altre azioni","d.st_draft":"Bozza","sg.pro":"Dati professionali","sg.bill":"Fatturazione","sg.look":"Personalizzazione","sg.acct":"Account","sg.help":"Aiuto","f.aria":"Filtra le fatture","h.none_f":"Nessuna fattura qui.",
   "s.search_ph":"Cliente, numero o importo","s.clear":"Cancella la ricerca","st.title":"Riepilogo finanziario","st.total":"Totale fatturato","st.year":"Nel {y}","st.paid":"Pagato","st.count":"Fatture","s.none":"Nessuna fattura corrisponde a «{q}».",
@@ -4759,6 +5035,38 @@ it:{
 "gift.text":"Grazie per aver installato l'app SubbieBill. Ora hai 1 fattura gratuita in più.",
 "gift.ok":"Ottimo",
 "ins.tip_gift":"🎁 Aggiungi SubbieBill alla schermata Home e ricevi 1 fattura gratuita.",
+"i.del_mode":"Elimina fatture",
+"i.sel_hint":"Tocca le fatture e le bozze da eliminare.",
+"i.sel_cancel":"Annulla",
+"i.sel_none":"Scegli le fatture",
+"i.sel_del":"Elimina ({n})",
+"i.sel_confirm":"Tocca di nuovo per eliminare ({n})",
+"i.sel_busy":"Eliminazione…",
+"per.custom":"Altro",
+"per.nodate":"Senza date",
+"per.c_from":"Dal",
+"per.c_to":"Al",
+"per.c_note":"Scegli le date, fino a 2 mesi.",
+"per.c_max":"Massimo 2 mesi: data di fine spostata al {d}.",
+"per.c_order":"La data di fine deve essere dopo quella di inizio.",
+"per.c_label":"{n} giorni",
+"per.nd_note":"Per un lavoro senza date precise: scrivi tu le righe della fattura.",
+"bm.period_custom":"Fisso per il periodo",
+"bm.period_nodate":"Prezzo fisso",
+"fl.title":"Righe della fattura",
+"fl.note":"Una riga per lavoro: ore × tariffa, o un importo.",
+"fl.desc_ph":"es. Posa cartongesso",
+"fl.hours":"Ore",
+"fl.amount":"Importo",
+"fl.rate":"Tariffa $/h",
+"fl.amt_l":"Importo $",
+"fl.add":"+ Aggiungi una riga",
+"fl.del":"Togli questa riga",
+"fl.n1":"1 riga",
+"fl.n":"{n} righe",
+"sd.pro_t":"Account Premium",
+"sd.pro_s":"Tutte le funzioni sbloccate.",
+"sd.free_t":"Account gratuito",
 "bm.title":"Come vieni pagato?","bm.hourly":"A ore","bm.hourly_s":"ore × tariffa","bm.daily":"A giornata","bm.daily_s":"giorni × tariffa","bm.period":"Importo fisso","bm.period_s":"stesso importo ogni periodo","bm.period_week":"Fisso settimanale","bm.period_fortnight":"Fisso quindicinale","bm.period_month":"Fisso mensile","bm.fixed":"Prezzo fisso","bm.fixed_s":"per lavoro","bm.d_rate":"Tariffa giornaliera ($/giorno)","bm.d_rate_ph":"es. 350","bm.desc_ph":"es. Services","bm.d_days":"Giorni lavorati (tocca per aggiungere / togliere)","bm.f_per":"Periodo fatturato","bm.f_from":"Inizio","bm.f_to":"Fine","bm.f_amt":"Prezzo concordato ($)","bm.f_amt_week":"Importo della settimana ($)","bm.f_amt_fortnight":"Importo delle 2 settimane ($)","bm.f_amt_month":"Importo del mese ($)","bm.f_desc_job":"Descrizione del lavoro","bm.f_desc_job_ph":"es. Rifacimento sito web, pulizia di fine contratto…","bm.f_desc_per_ph":"es. Weekly services","bm.f_note_per":"L'importo non dipende dalle ore: fatturi quanto concordato per il periodo.","bm.f_note_job":"Prezzo concordato con il cliente per questo lavoro. Le ore non servono.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Inserisci la tariffa giornaliera.","bm.need_days":"Tocca almeno un giorno lavorato.","bm.need_amt":"Inserisci l'importo da fatturare.","bm.bad_dates":"La data di fine è prima di quella di inizio.",
   "gi.note":"Ancora senza account: i tuoi dati restano su questo telefono. Il tuo ABN sarà collegato all'account quando lo crei.","gi.abn_kept":"ABN salvato. Sarà collegato al tuo account quando lo crei.",
   "g.title":"Crea il tuo account gratuito","g.text":"La tua fattura è quasi pronta. Crea l'account gratuito per aggiungere il tuo ABN e scaricare il PDF. Le tue ore restano salvate.","g.l1":"3 fatture gratis, senza carta","g.l2":"ABN, BSB e GST su ogni fattura","g.l3":"Ci vuole 1 minuto","g.go":"Crea il mio account gratuito","g.login":"Ho già un account","g.later":"Continua a inserire le ore","g.top":"Crea account","g.note":"Le tue ore restano salvate: crea l'account e passano lì.","g.saved":"Salvato su questo telefono. Crea l'account per conservarlo.",
@@ -5460,7 +5768,7 @@ pt:{
   "price.free_qr":"Um pequeno código de verificação SubbieBill no rodapé de cada fatura.",
   "p.f6":"Faturas limpas: sem o código SubbieBill no rodapé",
   "i.first_ph":"ex. Lucas",
-  "wz.title":"Criar uma fatura","wz.step":"Etapa {n} de 3","wz.l1":"Modo","wz.l2":"Trabalho","wz.l3":"Revisar","wz.q1":"Como você *trabalhou*?","wz.q1s":"Escolha como você é pago. Dá para mudar depois.","wz.per":"Com que frequência você fatura?","wz.q2":"O que você *fez*?","wz.q2_hourly":"Cada dia: início e fim, ou só as horas. O cálculo é automático.","wz.q2_daily":"Sua diária e depois toque nos dias trabalhados.","wz.q2_period":"O valor combinado para este período.","wz.q2_fixed":"O preço combinado pelo trabalho.","wz.maj":"+ Adicionar um adicional","wz.maj_n":"{n} ativo(s)","wz.maj_s":"Horas extras, noturnas ou feriados. Cada um tem sua própria taxa.","wz.q3":"Revise e *envie*","wz.q3s":"Para quem você fatura, os dados da fatura e o total.","wz.back":"‹ Voltar","wz.next":"Continuar →","wz.need":"Adicione seu trabalho primeiro.","wz.rec":"Resumo","wz.r_client":"Cliente","wz.r_none":"Ainda não escolhido","wz.r_period":"Período","wz.r_days":"Dias trabalhados","wz.r_hours":"Total de horas","wz.r_rate":"Taxa","wz.r_ot":"Horas extras","wz.r_nt":"Horas noturnas","wz.r_ph":"Feriados","wz.r_fixed":"Valor combinado","wz.r_exp":"Despesas","wz.r_sub":"Subtotal","wz.r_gst":"GST (10%)","wz.r_nogst":"Sem GST (não registrado)","wz.r_total":"Total AUD",
+  "wz.title":"Criar uma fatura","wz.step":"Etapa {n} de 3","wz.l1":"Modo","wz.l2":"Trabalho","wz.l3":"Revisar","wz.q1":"Como você *trabalhou*?","wz.q1s":"Escolha como você é pago. Dá para mudar depois.","wz.per":"Qual período a fatura cobre?","wz.q2_nodate":"Escreva cada linha: o que você fez, as horas ou o valor.","wz.q2":"O que você *fez*?","wz.q2_hourly":"Cada dia: início e fim, ou só as horas. O cálculo é automático.","wz.q2_daily":"Sua diária e depois toque nos dias trabalhados.","wz.q2_period":"O valor combinado para este período.","wz.q2_fixed":"O preço combinado pelo trabalho.","wz.maj":"+ Adicionar um adicional","wz.maj_n":"{n} ativo(s)","wz.maj_s":"Horas extras, noturnas ou feriados. Cada um tem sua própria taxa.","wz.q3":"Revise e *envie*","wz.q3s":"Para quem você fatura, os dados da fatura e o total.","wz.back":"‹ Voltar","wz.next":"Continuar →","wz.need":"Adicione seu trabalho primeiro.","wz.rec":"Resumo","wz.r_client":"Cliente","wz.r_none":"Ainda não escolhido","wz.r_period":"Período","wz.r_days":"Dias trabalhados","wz.r_hours":"Total de horas","wz.r_rate":"Taxa","wz.r_ot":"Horas extras","wz.r_nt":"Horas noturnas","wz.r_ph":"Feriados","wz.r_fixed":"Valor combinado","wz.r_exp":"Despesas","wz.r_sub":"Subtotal","wz.r_gst":"GST (10%)","wz.r_nogst":"Sem GST (não registrado)","wz.r_total":"Total AUD",
   "tab.home":"Início","tab.inv":"Faturas","tab.set":"Configurações","tab.aria":"Seções principais","d.hi":"Olá {name}","d.hi0":"Bem-vindo","d.create":"Criar uma fatura","d.create_s":"Suas horas, sua fatura PDF em 30 segundos.","d.resume":"Continuar seu rascunho","d.month":"Faturado em {m}","d.inv0":"Nenhuma fatura","d.inv1":"1 fatura","d.invn":"{n} faturas","d.pending":"Aguardando pagamento","d.late":"{n} atrasada(s)","d.allpaid":"Tudo pago","d.nopend":"Nada a cobrar","d.pay_pro":"Acompanhe quem te pagou","d.recent":"Últimas faturas","d.all":"Ver tudo","d.empty":"Suas faturas concluídas aparecerão aqui.","d.err":"Não foi possível carregar seus totais. Verifique sua conexão.","d.st_paid":"Paga","d.st_late":"Atrasada","d.st_wait":"Pendente","d.st_sent":"Enviada","d.st_done":"Concluída","d.loading":"Carregando…","i.drafts":"Rascunhos","i.finished":"Faturas concluídas","app.home":"‹ Início","top.prof":"Configurações e perfil",
   "d.paid_m":"Pago em {m}","d.due":"A receber","d.pro_link":"Acompanhe seus pagamentos · Premium","f.all":"Todas","f.wait":"A receber","f.paid":"Pagas","f.late":"Atrasadas","f.done":"Concluídas","h.more":"Mais ações","d.st_draft":"Rascunho","sg.pro":"Dados profissionais","sg.bill":"Faturamento","sg.look":"Personalização","sg.acct":"Conta","sg.help":"Ajuda","f.aria":"Filtrar faturas","h.none_f":"Nenhuma fatura aqui.",
   "s.search_ph":"Cliente, número ou valor","s.clear":"Limpar a busca","st.title":"Resumo financeiro","st.total":"Total faturado","st.year":"Em {y}","st.paid":"Pago","st.count":"Faturas","s.none":"Nenhuma fatura corresponde a “{q}”.",
@@ -5472,6 +5780,38 @@ pt:{
 "gift.text":"Obrigado por instalar o app SubbieBill. Agora você tem 1 fatura grátis a mais.",
 "gift.ok":"Ótimo",
 "ins.tip_gift":"🎁 Adicione o SubbieBill à tela de início e ganhe 1 fatura grátis.",
+"i.del_mode":"Excluir faturas",
+"i.sel_hint":"Toque nas faturas e rascunhos que quer excluir.",
+"i.sel_cancel":"Cancelar",
+"i.sel_none":"Escolha faturas",
+"i.sel_del":"Excluir ({n})",
+"i.sel_confirm":"Toque de novo para excluir ({n})",
+"i.sel_busy":"Excluindo…",
+"per.custom":"Outro",
+"per.nodate":"Sem datas",
+"per.c_from":"De",
+"per.c_to":"Até",
+"per.c_note":"Escolha as datas, até 2 meses.",
+"per.c_max":"Máximo de 2 meses: data final mudada para {d}.",
+"per.c_order":"A data final precisa ser depois da inicial.",
+"per.c_label":"{n} dias",
+"per.nd_note":"Para um trabalho sem datas definidas: você escreve as linhas da fatura.",
+"bm.period_custom":"Fixo pelo período",
+"bm.period_nodate":"Preço fixo",
+"fl.title":"Linhas da fatura",
+"fl.note":"Uma linha por trabalho: horas × valor, ou um valor fixo.",
+"fl.desc_ph":"ex. Instalação de drywall",
+"fl.hours":"Horas",
+"fl.amount":"Valor",
+"fl.rate":"Valor $/h",
+"fl.amt_l":"Valor $",
+"fl.add":"+ Adicionar uma linha",
+"fl.del":"Remover esta linha",
+"fl.n1":"1 linha",
+"fl.n":"{n} linhas",
+"sd.pro_t":"Conta Premium",
+"sd.pro_s":"Todos os recursos liberados.",
+"sd.free_t":"Conta grátis",
 "bm.title":"Como você é pago?","bm.hourly":"Por hora","bm.hourly_s":"horas × valor","bm.daily":"Por dia","bm.daily_s":"dias × diária","bm.period":"Valor fixo","bm.period_s":"mesmo valor a cada período","bm.period_week":"Fixo semanal","bm.period_fortnight":"Fixo quinzenal","bm.period_month":"Fixo mensal","bm.fixed":"Preço fixo","bm.fixed_s":"por serviço","bm.d_rate":"Diária ($/dia)","bm.d_rate_ph":"ex. 350","bm.desc_ph":"ex. Services","bm.d_days":"Dias trabalhados (toque para adicionar / tirar)","bm.f_per":"Período faturado","bm.f_from":"Início","bm.f_to":"Fim","bm.f_amt":"Preço combinado ($)","bm.f_amt_week":"Valor da semana ($)","bm.f_amt_fortnight":"Valor da quinzena ($)","bm.f_amt_month":"Valor do mês ($)","bm.f_desc_job":"Descrição do serviço","bm.f_desc_job_ph":"ex. Novo site, faxina de fim de contrato…","bm.f_desc_per_ph":"ex. Weekly services","bm.f_note_per":"O valor não depende das suas horas: você fatura o combinado para o período.","bm.f_note_job":"Preço combinado com o cliente para este serviço. Não precisa de horas.","bm.sum_d":"{d} · AUD","bm.sum_f":"{m} · AUD","bm.rv_d":"{d} × {r}","bm.need_drate":"Informe sua diária.","bm.need_days":"Toque em pelo menos um dia trabalhado.","bm.need_amt":"Informe o valor a faturar.","bm.bad_dates":"A data de fim é antes da data de início.",
   "gi.note":"Ainda sem conta: seus dados ficam neste celular. Seu ABN será vinculado à sua conta quando você criá-la.","gi.abn_kept":"ABN anotado. Ele será vinculado à sua conta quando você criá-la.",
   "g.title":"Crie sua conta grátis","g.text":"Sua fatura está quase pronta. Crie sua conta grátis para adicionar seu ABN e baixar o PDF. Suas horas ficam guardadas.","g.l1":"3 faturas grátis, sem cartão","g.l2":"Seu ABN, BSB e GST em cada fatura","g.l3":"Leva 1 minuto","g.go":"Criar minha conta grátis","g.login":"Já tenho uma conta","g.later":"Continuar preenchendo minhas horas","g.top":"Criar conta","g.note":"Suas horas ficam guardadas: crie sua conta e elas passam para ela.","g.saved":"Salvo neste celular. Crie sua conta para guardar de vez.",
@@ -6088,7 +6428,7 @@ const PAY_YEARLY="https://buy.stripe.com/00w6oGbcP9qv1VPaWN53O01";    // Stripe 
 const PORTAL="https://billing.stripe.com/p/login/8x200igx97in9oh8OF53O00";        // Stripe customer portal link  (https://billing.stripe.com/p/login/...)
 const SUPPORT_EMAIL="support@subbiebill.com";
 /* auto-update: the page checks whether a newer version is online and reloads itself (no more stale copy on the phone) */
-const BUILD="2026-12-03T06:30";
+const BUILD="2026-12-03T13:30";
 async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
   const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
@@ -6199,7 +6539,7 @@ const fxAmt=inv=>{const a=+(inv&&inv.fx&&inv.fx.amt);return a>0&&a<=1000000?a:0}
 const dRate=inv=>{const a=+(inv&&inv.drate);return a>0&&a<=10000?a:0};
 const workDays=inv=>(inv&&inv.rows||[]).filter(r=>r.day).length;
 /* "has something to bill" (kept the old name: it is used everywhere) */
-const hasHours=inv=>{if(!inv)return false;const b=billOf(inv);
+const hasHours=inv=>{if(!inv)return false;if(isND(inv))return(inv.rows||[]).some(r=>r.fl==="amt"?+r.rate>0:+r.hours>0&&+r.rate>0);const b=billOf(inv);
   if(b==="daily")return workDays(inv)>0;if(b==="period"||b==="fixed")return fxAmt(inv)>0;return(inv.rows||[]).some(r=>r.hours>0)};
 /* overtime: hours above "after" in a day are paid at rate × mult (settings saved on each invoice) */
 const OT_DEF={on:false,after:8,mult:1.5};
@@ -6231,7 +6571,10 @@ const cents=v=>Math.round(Number(((+v||0)*100).toFixed(4)));
 const EXP_MAX=20;   /* expense lines per invoice (fuel, materials, tolls…), amounts excl. GST */
 const GST_RATE=0.1;
 function invLines(inv){const out=[],ot=inv.ot,ph=inv.ph,bill=billOf(inv);
-  if(bill==="daily"){const u=cents(dRate(inv)),d=String(inv.ddesc||"").trim().slice(0,60)||"Services";
+  if(isND(inv)){(inv.rows||[]).forEach(r=>{const d=String(r.desc||"").trim().slice(0,90)||"Services";
+      if(r.fl==="amt"){const a=cents(Math.min(1000000,Math.max(0,+r.rate||0)));if(a>0)out.push({date:"",loc:"",kind:"fixed",desc:d,hours:0,rate:null,amt:a,src:r});return}
+      const h=+r.hours||0,u=cents(+r.rate||0);if(h>0&&u>0)out.push({date:"",loc:"",kind:"std",desc:d,hours:h,rate:u,amt:cents(h*u/100),src:r})})}
+  else if(bill==="daily"){const u=cents(dRate(inv)),d=String(inv.ddesc||"").trim().slice(0,60)||"Services";
     (inv.rows||[]).forEach(r=>{if(!r.day)return;out.push({date:r.date,loc:r.loc||inv.site||"",kind:"day",desc:d,hours:0,qty:1,rate:u,amt:u,src:r})})}
   else if(bill==="period"||bill==="fixed"){const a=cents(fxAmt(inv)),fx=inv.fx||{},job=bill==="fixed";
     const from=job&&fx.from?fx.from:inv.start,to=job&&fx.to?fx.to:inv.end;
@@ -6252,18 +6595,28 @@ function invCalc(inv,me){const lines=invLines(inv),sub=lines.reduce((s,l)=>s+l.a
 const meNow=()=>({gst:!!(P()&&P().gstReg)});
 function rowAmt(r,ot,inv){return invLines({...inv,rows:[r],exp:[]}).reduce((s,l)=>s+l.amt,0)/100}
 const invTotal=inv=>invCalc(inv,meNow()).total/100;
-const invHours=inv=>billOf(inv)==="hourly"?(inv.rows||[]).reduce((s,r)=>s+(r.hours||0),0):0;
+const invHours=inv=>billOf(inv)==="hourly"?(inv.rows||[]).reduce((s,r)=>s+(r.fl==="amt"?0:(r.hours||0)),0):0;
 /* short "what was billed" text: 42h30 / 5 days / Fixed price */
-function workText(inv){const b=billOf(inv);if(b==="hourly")return dur(invHours(inv));if(b==="daily"){const n=workDays(inv);return t(n===1?"bar.day":"bar.days",{n})}return t(b==="fixed"?"bm.fixed":"bm.period_"+invType(inv))}
-const PT={week:{file:"Weekly"},fortnight:{file:"Fortnightly"},month:{file:"Monthly"}};
-function periodRange(type,ref){const d=parse(ref);if(type==="month")return[isoLocal(new Date(d.getFullYear(),d.getMonth(),1,12)),isoLocal(new Date(d.getFullYear(),d.getMonth()+1,0,12))];
+function workText(inv){const b=billOf(inv);if(isND(inv)){const h=invHours(inv),n=(inv.rows||[]).filter(r=>r.fl==="amt"?+r.rate>0:+r.hours>0).length;return h>0?dur(h):t(n===1?"fl.n1":"fl.n",{n})}if(b==="hourly")return dur(invHours(inv));if(b==="daily"){const n=workDays(inv);return t(n===1?"bar.day":"bar.days",{n})}return t(b==="fixed"?"bm.fixed":"bm.period_"+invType(inv))}
+const deskMQ=matchMedia("(min-width:768px)");
+const PT={week:{file:"Weekly"},fortnight:{file:"Fortnightly"},month:{file:"Monthly"},custom:{file:""},nodate:{file:""}};
+const CUST_MAX=62;   /* "Other": any dates, up to 2 months (62 days, the server limit on rows) */
+const isND=inv=>!!inv&&inv.type==="nodate";
+/* period shown to people: a date range, or "No dates" */
+function perText(inv){return isND(inv)?t("per.nodate"):rangeText(inv.start,inv.end)}
+const pdfPrefix=inv=>{const f=PT[invType(inv)].file;return f?f+" Invoice":"Invoice"};
+const freeRow=()=>({date:"",loc:"",desc:"",start:"",end:"",pause:0,hours:0,rate:+(P()&&P().rate)||0,fl:"h"});
+function periodRange(type,ref,end){if(type==="nodate")return[ref,ref];
+  if(type==="custom"){let b=end&&end>=ref?end:addDays(ref,13);if(b>addDays(ref,CUST_MAX-1))b=addDays(ref,CUST_MAX-1);return[ref,b]}
+  const d=parse(ref);if(type==="month")return[isoLocal(new Date(d.getFullYear(),d.getMonth(),1,12)),isoLocal(new Date(d.getFullYear(),d.getMonth()+1,0,12))];
   const s=mondayOf(ref);return[s,addDays(s,type==="fortnight"?13:6)]}
-function periodShift(type,start,dir){if(type==="month"){const d=parse(start);return isoLocal(new Date(d.getFullYear(),d.getMonth()+dir,1,12))}return addDays(start,dir*7)}   /* fortnight too: one week per tap, so 23 Nov - 6 Dec is reachable, not only fixed pairs */
+const spanDays=(a,b)=>Math.round((parse(b)-parse(a))/864e5)+1;
+function periodShift(type,start,dir,end){if(type==="nodate")return start;if(type==="custom")return addDays(start,dir*spanDays(start,end||start));if(type==="month"){const d=parse(start);return isoLocal(new Date(d.getFullYear(),d.getMonth()+dir,1,12))}return addDays(start,dir*7)}   /* fortnight too: one week per tap, so 23 Nov - 6 Dec is reachable, not only fixed pairs */
 function datesBetween(a,b){const out=[];for(let d=a,n=0;d<=b&&n<62;d=addDays(d,1),n++)out.push(d);return out}
 const invType=inv=>PT[inv&&inv.type]?inv.type:"week";
 const todayIso=()=>isoLocal(new Date());
 function rangeText(a,b){const y=parse(b).getFullYear()!==new Date().getFullYear()?" "+parse(b).getFullYear():"";return `${nice(a)} → ${nice(b)}${y}`}
-function defaultName(inv){return `${PT[invType(inv)].file} ${dm(inv.start)}–${dm(inv.end)}`+(inv.billto?` · ${inv.billto}`:"")}
+function defaultName(inv){const f=PT[invType(inv)].file;return (isND(inv)?`Invoice ${dm(inv.issue||inv.start)}`:`${f?f+" ":""}${dm(inv.start)}–${dm(inv.end)}`)+(inv.billto?` · ${inv.billto}`:"")}
 /* invoice numbers run per client: a new client starts at 1, an old client carries on from its last number.
    lastInvBy comes from the server (finished invoices); older servers only send one global number. */
 const cKey=v=>String(v||"").trim().toLowerCase();
@@ -6276,7 +6629,10 @@ function nextInvNo(billto){const p=P();if(billto===undefined)billto=p.inv&&p.inv
 function fixInvNo(inv){if(inv&&!inv.finished&&!inv.invnoSet){const n=nextInvNo(inv.billto);if(String(inv.invno)!==String(n))inv.invno=n}}
 function blankRow(date,site){const p=P();return{date,loc:site,desc:p.desc||"Services",start:"",end:"",pause:0,hours:0,rate:isWkd(date)?0:(p.rate||0)}}
 function buildRows(a,b,site,prev){const by={};(prev||[]).forEach(r=>{if(r.date)by[r.date]=r});return datesBetween(a,b).map(d=>by[d]||blankRow(d,site))}
-function newInv(type,ref){const p=P(),old=p.inv||{},[a,b]=periodRange(type,ref),site=old.site||state.sites[0]||"";
+function newInv(type,ref,end){const p=P(),old=p.inv||{},[a,b]=periodRange(type,ref,end),site=old.site||state.sites[0]||"";
+  if(type==="nodate"){const cl=old.billto||state.clients[0]||"";return{id:newId(),type,start:a,end:b,billto:cl,site,invno:nextInvNo(cl),issue:a,due:addDays(a,7),weekstart:a,rows:[freeRow()],
+    ot:{...clone(p.ot||OT_DEF),on:false},nt:{...clone(p.nt||NT_DEF),on:false},ph:{...clone(p.ph||PH_DEF),on:false},gst:{applies:true},bill:"hourly",drate:null,ddesc:"",fx:{amt:null,desc:"",from:"",to:""},
+    billto_abn:(p.clientAbn||{})[cl]||"",billto_email:(p.clientEmail||{})[cl]||"",exp:[]}}
   return{id:newId(),type,start:a,end:b,billto:old.billto||state.clients[0]||"",site,invno:nextInvNo(old.billto||state.clients[0]||""),issue:b,due:addDays(b,7),weekstart:a,rows:buildRows(a,b,site),ot:clone(p.ot||OT_DEF),nt:clone(p.nt||NT_DEF),ph:clone(p.ph||PH_DEF),gst:{applies:true},bill:BILLS.includes(p.bill)?p.bill:"hourly",drate:p.drate||null,ddesc:p.ddesc||"",fx:p.bill==="period"?{amt:p.pamt||null,desc:p.pdesc||""}:{amt:null,desc:"",from:"",to:""},billto_abn:(p.clientAbn||{})[old.billto||state.clients[0]||""]||"",billto_email:(p.clientEmail||{})[old.billto||state.clients[0]||""]||"",exp:[]}}
 function curEntry(){const p=P();return p&&p.curSaved&&(p.saved||[]).find(x=>x.id===p.curSaved)}
 
@@ -6373,7 +6729,7 @@ window.addEventListener("online",()=>{if(session&&syncMsg&&syncMsg.k==="st.offli
 function infosDone(){const p=P();return !!(p.first&&p.last&&p.name&&p.abn&&p.abnLocked&&p.bsb&&p.acc)}
 function renderAll(){renderTop();if(!session)return;loadJsPDF().catch(()=>{});renderWeek();renderDays();renderExp();renderTotals();renderOnboard();renderStatus();renderFinish();renderWz();if(scr==="dash")renderDash(false);if(scr==="inv")renderInvTab()}
 /* ---------- tabs: home (dashboard), invoices, settings ---------- */
-function goTab(n){if(!session||isGuest())return;closeMenu();if(!$("sheetov").hidden)closeSheet();flushSave();view="app";scr=n;renderTop();
+function goTab(n){if(!session||isGuest())return;if(selMode&&n!=="inv"){selMode=false;selIds=new Set();selArm=false;document.documentElement.classList.remove("isel");$("iselbar").hidden=true;$("iselhint").hidden=true}closeMenu();if(!$("sheetov").hidden)closeSheet();flushSave();view="app";scr=n;renderTop();
   if(n==="dash")renderDash(true);if(n==="inv")renderInvTab();if(n==="set")renderMenu();window.scrollTo(0,0)}
 document.querySelectorAll("#tabbar [data-tab]").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
 {const sh=$("sethost"),mp=$("menupop"),ps=document.querySelector("#p_settings nav");sh.appendChild(mp.querySelector(".m2head"));
@@ -6384,7 +6740,15 @@ document.querySelectorAll("#tabbar [data-tab]").forEach(b=>b.onclick=()=>goTab(b
  grp("sg.look",[$("m_brand"),q('[data-open="p_lang"]:not(#m_prefs)')]);
  grp("sg.acct",[$("m_account"),$("m_ref"),$("m_install"),$("m_help"),$("m_admin"),$("logout")]);
  $("m_prefs").remove();$("m_settings").remove();$("histhost").appendChild($("p_hist"));$("p_hist").hidden=false;["aside","hexport","histfree"].forEach(id=>$("ifoot").appendChild($(id)))}
-$("btn_prof").onclick=()=>goTab("set");$("app_home").onclick=()=>goTab("dash");
+$("btn_prof").onclick=e=>{if(!deskMQ.matches){goTab("set");return}e.stopPropagation();const pp=$("profpop");if(!pp.hidden){closeProf();return}
+  const pro=!!plan.premium;$("pp_mail").textContent=session&&session.email||"";$("pp_plan").textContent=t(pro?"sd.pro_t":"sd.free_t");$("pp_plan").classList.toggle("pro",pro);
+  $("pp_set").textContent=t("tab.set");$("pp_sub").textContent=t(pro?"m.manage":"top.gopro");$("pp_sub").hidden=pro&&!stripeSub();$("pp_out").textContent=t("m.logout");
+  const r=$("btn_prof").getBoundingClientRect();pp.style.top=Math.round(r.bottom+10)+"px";pp.style.right=Math.max(16,Math.round(innerWidth-r.right))+"px";pp.hidden=false;$("btn_prof").setAttribute("aria-expanded","true");$("pp_set").focus()};
+function closeProf(){$("profpop").hidden=true;$("btn_prof").setAttribute("aria-expanded","false")}
+document.addEventListener("click",e=>{if(!$("profpop").hidden&&!e.target.closest("#profpop,#btn_prof"))closeProf()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("profpop").hidden){closeProf();$("btn_prof").focus()}});
+$("pp_set").onclick=()=>{closeProf();goTab("set")};$("pp_sub").onclick=()=>{closeProf();$("s_cb").click()};$("pp_out").onclick=()=>{closeProf();$("logout").click()};
+deskMQ.addEventListener("change",()=>{closeProf();renderTop()});$("app_home").onclick=()=>goTab("dash");
 $("d_all").onclick=()=>goTab("inv");
 /* the finished invoices come from the server (finished_invoices); paid / unpaid exists only for Premium (saved on each history entry) */
 let sumData=null,sumBusy=false,sumErr=false;
@@ -6416,9 +6780,9 @@ function draftsList(){const p=P(),cur=p.inv,out=[];if(cur&&!cur.finished&&hasHou
 function openEntry(e){const p=P();if(e.id!==p.curSaved)keepCurrent();syncSaved();p.inv=clone(e.inv);p.curSaved=e.id;p.period=invType(e.inv);migrateInv(p.inv);
   if(!$("sheetov").hidden)closeSheet();syncMsg=null;view="app";scr="app";wzFor=null;renderAll();save();flushSave();window.scrollTo(0,0)}
 function openDraft(o){view="app";scr="app";wzFor=null;if(o.k==="saved"){openEntry(o.e);return}
-  if(o.k==="draft"){openPeriod(invType(o.inv),o.inv.start);window.scrollTo(0,0);return}renderAll();window.scrollTo(0,0)}
+  if(o.k==="draft"){if(isND(o.inv)){openND(o.inv)}else openPeriod(invType(o.inv),o.inv.start,o.inv.end);window.scrollTo(0,0);return}renderAll();window.scrollTo(0,0)}
 function openInvoiceId(id){const p=P(),e=(p.saved||[]).find(x=>x.inv&&x.inv.id===id);if(e){openEntry(e);return}
-  const d=Object.values(p.drafts||{}).find(x=>x&&x.id===id);if(d){view="app";scr="app";wzFor=null;openPeriod(invType(d),d.start);window.scrollTo(0,0);return}goTab("inv")}
+  const d=Object.values(p.drafts||{}).find(x=>x&&x.id===id);if(d){view="app";scr="app";wzFor=null;if(isND(d)){openND(d)}else openPeriod(invType(d),d.start,d.end);window.scrollTo(0,0);return}goTab("inv")}
 /* "Create an invoice": this period's invoice (a new one, or the draft already started); if this period is already finished, the next one */
 function createInvoice(){const p=P(),cur=p.inv;view="app";scr="app";wzFor=null;
   if(!(cur&&!cur.finished&&!hasHours(cur))){const ty=p.period||(cur&&invType(cur))||"week";openPeriod(ty,todayIso());if(locked())openPeriod(ty,periodShift(ty,I().start,1))}
@@ -6428,7 +6792,7 @@ function modeName(inv){const b=billOf(inv);return t(b==="period"?"bm.period_"+in
 function renderDash(fetch){if(!session||isGuest()||!P())return;const p=P(),nm=String(p.first||"").trim(),mName=clean(new Date().toLocaleDateString(loc(),{month:"long"}));
   $("d_hi").textContent=nm?t("d.hi",{name:nm}):t("d.hi0");$("d_date").textContent=clean(new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"}));
   const dr=draftsList()[0],rb=$("d_resume");rb.hidden=!dr;
-  if(dr){rb.innerHTML=`<span class="dri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="drt"><span class="drh"><b>${esc(t("d.resume"))}</b><span class="dra">${esc(money(invTotal(dr.inv)))}</span></span><span class="drc${dr.inv.billto?"":" noc"}"><span class="drpill">${esc(t("d.st_draft"))}</span><span class="drcn">${esc(dr.inv.billto||t("wz.r_none"))}</span></span><small class="drp">${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(workText(dr.inv))}</small><small class="drm">${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(modeName(dr.inv))} · ${esc(workText(dr.inv))}</small><small class="drm2"><b>${esc(t("d.st_draft"))}</b> · ${esc(rangeText(dr.inv.start,dr.inv.end))} · ${esc(workText(dr.inv))}</small></span><span class="dchev" aria-hidden="true">›</span>`;rb.onclick=()=>openDraft(dr);rb.setAttribute("aria-label",t("d.resume")+" — "+(dr.inv.billto||"")+" — "+money(invTotal(dr.inv)))}
+  if(dr){rb.innerHTML=`<span class="dri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="drt"><span class="drh"><b>${esc(t("d.resume"))}</b><span class="dra">${esc(money(invTotal(dr.inv)))}</span></span><span class="drc${dr.inv.billto?"":" noc"}"><span class="drpill">${esc(t("d.st_draft"))}</span><span class="drcn">${esc(dr.inv.billto||t("wz.r_none"))}</span></span><small class="drp">${esc(perText(dr.inv))} · ${esc(workText(dr.inv))}</small><small class="drm">${esc(perText(dr.inv))} · ${esc(modeName(dr.inv))} · ${esc(workText(dr.inv))}</small><small class="drm2"><b>${esc(t("d.st_draft"))}</b> · ${esc(perText(dr.inv))} · ${esc(workText(dr.inv))}</small></span><span class="dchev" aria-hidden="true">›</span>`;rb.onclick=()=>openDraft(dr);rb.setAttribute("aria-label",t("d.resume")+" — "+(dr.inv.billto||"")+" — "+money(invTotal(dr.inv)))}
   $("d_month_l").textContent=t("d.month",{m:mName});$("d_paid_l").textContent=t("d.paid_m",{m:mName});$("d_pend_l").textContent=t("d.due");
   $("d_split").hidden=!plan.premium;$("d_pro").hidden=!!plan.premium;$("d_pro").textContent=t("d.pro_link")+" ›";$("d_pro").onclick=()=>showPremium("p.why_paid");$("d_pend").onclick=()=>{histFilt="wait";goTab("inv")};
   const L=sumData,sk='<span class="dskel"></span>';$("d_err").hidden=!(sumErr&&!L);$("d_err").textContent=t("d.err");
@@ -6439,7 +6803,7 @@ function renderDash(fetch){if(!session||isGuest()||!P())return;const p=P(),nm=St
     if(plan.premium){$("d_paid_v").textContent=money(st.paidMonth);$("d_pend_v").textContent=money(st.due);
       $("d_pend_n").textContent=st.lateN?t("d.late",{n:st.lateN}):st.dueN?cntTxt(st.dueN):t("d.allpaid");$("d_pend").classList.toggle("late",st.lateN>0)}
     $("d_list").innerHTML=L.length?L.slice(0,3).map(x=>{const [c,lb]=dashPill(x,pm);
-      return `<li><button type="button" data-inv="${esc(x.d)}"><span class="dn">${esc(x.b||"—")}</span><span class="da">${esc(money(+x.t||0))}</span><span class="ds">${esc(t("h.inv",{no:x.n||"?"}))} · ${esc(x.s&&x.e?rangeText(x.s,x.e):dmy(x.i))}</span><span class="dp"><span class="dpill ${c}">${esc(lb)}</span></span></button></li>`}).join("")
+      return `<li><button type="button" data-inv="${esc(x.d)}"><span class="dn">${esc(x.b||"—")}</span><span class="da">${esc(money(+x.t||0))}</span><span class="ds">${esc(t("h.inv",{no:x.n||"?"}))} · ${esc(x.s&&x.e&&x.p!=="nodate"?rangeText(x.s,x.e):dmy(x.i))}</span><span class="dp"><span class="dpill ${c}">${esc(lb)}</span></span></button></li>`}).join("")
       :`<li class="dempty">${esc(t("d.empty"))}</li>`;
     $("d_list").querySelectorAll("[data-inv]").forEach(b=>b.onclick=()=>openInvoiceId(b.dataset.inv))}
   if(fetch||(!sumData&&!sumErr))loadSum()}
@@ -6447,9 +6811,9 @@ let histFilt="all",histQ="";
 /* search: client, invoice number or amount ("1320", "1 320,00", "$1,320") */
 function qMatch(inv,e){const q=histQ.trim().toLowerCase();if(!q)return true;
   if(String(inv.billto||"").toLowerCase().includes(q)||(e&&e.custom&&String(e.name||"").toLowerCase().includes(q)))return true;
-  if(rangeText(inv.start,inv.end).toLowerCase().includes(q)||[inv.start,inv.end,inv.issue].some(d=>d&&(String(d).includes(q)||dmy(d).includes(q))))return true;
+  if(perText(inv).toLowerCase().includes(q)||[inv.start,inv.end,inv.issue].some(d=>d&&(String(d).includes(q)||dmy(d).includes(q))))return true;
   const qn=q.replace(/^(n°|no\.?|#|nº)\s*/,"");if(qn&&String(inv.invno||"").toLowerCase()===qn)return true;
-  const d=q.replace(/[^0-9]/g,"");if(d.length<2&&!/^\d+$/.test(q))return false;if(!d)return false;
+  const d=q.replace(/[^0-9]/g,"");if(!d)return false;if(d.length<2&&!/^[\s$aud]*\d[\s$]*$/.test(q))return false;
   const amt=Math.round(invTotal(inv)*100),cents=String(amt),whole=String(Math.floor(amt/100));
   return whole.startsWith(d)||cents.startsWith(d)||String(inv.invno||"")===d}
 $("hq").addEventListener("input",e=>{histQ=e.target.value;$("hq_x").hidden=!histQ;renderInvTab()});
@@ -6465,7 +6829,8 @@ const asideEl=$("aside");let invOpen=null;
 function renderHstats(){renderISum()}
 function invItems(){const p=P(),out=[];draftsList().forEach(o=>out.push({k:"draft",o,inv:o.inv,st:"draft"}));
   (p.saved||[]).forEach(e=>{if(e.inv&&e.inv.finished)out.push({k:"fin",e,inv:e.inv,st:histState(e)})});
-  return out.filter(x=>(!histCli||cKey(x.inv.billto)===histCli)&&qMatch(x.inv,x.e||null))}
+  const q=histQ.trim();   /* while searching, look through every invoice (all statuses, all clients) */
+  return out.filter(x=>(q||!histCli||cKey(x.inv.billto)===histCli)&&qMatch(x.inv,x.e||null))}
 function renderISum(){const rows=finRows().filter(r=>!histCli||cKey(r.b)===histCli),st=invStats(rows),box=$("isum");
   if(!st.n&&!sumData){box.innerHTML="";return}
   const c=(cls,l,v,sm)=>`<div class="ism ${cls}"><span>${esc(l)}</span><b>${esc(v)}</b>${sm?`<small>${esc(sm)}</small>`:""}</div>`;
@@ -6477,10 +6842,10 @@ function renderInvTab(){if(!session||isGuest()||!P())return;if(!HF().includes(hi
   {const names={};[...(P().saved||[]).map(e=>e.inv),...draftsList().map(o=>o.inv)].forEach(inv=>{const n=String(inv&&inv.billto||"").trim();if(!n)return;const k=cKey(n);names[k]=names[k]||{n,c:0};names[k].c++});
    const keys=Object.keys(names).sort((a,b)=>names[a].n.localeCompare(names[b].n));if(histCli&&!names[histCli])histCli="";
    $("icli").hidden=keys.length<2;$("icli_sel").innerHTML=`<option value="">${esc(t("i.cli_all"))}</option>`+keys.map(k=>`<option value="${esc(k)}"${k===histCli?" selected":""}>${esc(names[k].n)} (${names[k].c})</option>`).join("")}
-  const items=invItems(),n={all:items.length,drafts:items.filter(x=>x.st==="draft").length,wait:items.filter(x=>x.st==="wait"||x.st==="late").length,late:items.filter(x=>x.st==="late").length,paid:items.filter(x=>x.st==="paid").length,done:items.filter(x=>x.k==="fin").length};
-  $("hfilt").innerHTML=HF().map(k=>`<button type="button" data-f="${k}" aria-pressed="${k===histFilt}">${esc(t(k==="drafts"?"i.drafts":"f."+k))}<span class="fc">${n[k]}</span></button>`).join("");
+  const F=histQ.trim()?"all":histFilt,items=invItems(),n={all:items.length,drafts:items.filter(x=>x.st==="draft").length,wait:items.filter(x=>x.st==="wait"||x.st==="late").length,late:items.filter(x=>x.st==="late").length,paid:items.filter(x=>x.st==="paid").length,done:items.filter(x=>x.k==="fin").length};
+  $("hfilt").innerHTML=HF().map(k=>`<button type="button" data-f="${k}" aria-pressed="${k===F}">${esc(t(k==="drafts"?"i.drafts":"f."+k))}<span class="fc">${n[k]}</span></button>`).join("");
   $("hfilt").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{histFilt=b.dataset.f;invOpen=null;renderInvTab()});
-  const F=histFilt,sec=[];
+  const sec=[];
   if(F==="all"||F==="drafts")sec.push(["i.drafts",items.filter(x=>x.st==="draft"),"draft"]);
   if(plan.premium){if(F==="all"||F==="wait")sec.push(["sec.due",items.filter(x=>x.st==="wait"),"due"]);if(F==="all"||F==="wait"||F==="late")sec.push(["f.late",items.filter(x=>x.st==="late"),"lates"]);if(F==="all"||F==="paid")sec.push(["f.paid",items.filter(x=>x.st==="paid"),"paid"])}
   else if(F==="all"||F==="done")sec.push(["f.done",items.filter(x=>x.k==="fin"),"done"]);
@@ -6488,16 +6853,22 @@ function renderInvTab(){if(!session||isGuest()||!P())return;if(!HF().includes(hi
   const html=sec.filter(x=>x[1].length).map(([lb,list,cls])=>{by(list);const tot=list.reduce((a,x)=>a+invTotal(x.inv),0);
     return `<section class="isec ${cls}"><div class="isech"><h2>${esc(t(lb))} <span>${list.length}</span></h2><b>${esc(money(tot))}</b></div><ul class="ilist">${list.map(invRow).join("")}</ul></section>`}).join("");
   $("isecs").innerHTML=html||`<p class="iempty">${esc(histQ.trim()?t("s.none",{q:histQ.trim()}):t(items.length||(P().saved||[]).length?"h.none_f":"h.empty"))}</p>`;
+  $("idel").hidden=!items.length&&!selMode;
   wireRows(items);renderISum();renderAside((P().saved||[]));$("hexport").hidden=!session||isGuest();$("histfree").hidden=!!plan.premium;if(!sumData&&!sumErr)loadSum()}
 function invRow(x,i){const inv=x.inv,id=x.k==="fin"?x.e.id:"d:"+(inv.id||i),late=x.st==="late",nm=x.e&&x.e.custom?x.e.name:"";
+  if(selMode){const on=selIds.has(id),meta=[x.k==="fin"?"#"+(inv.invno||"?"):"",perText(inv),workText(inv)].filter(Boolean).join(" · ");
+    const pill=x.k==="draft"?`<span class="dpill">${esc(t("d.st_draft"))}</span>`:histPill(x.e);
+    return `<li class="irow selm${on?" on":""}" data-id="${esc(id)}"><button type="button" class="iopen" aria-pressed="${on}"><span class="ick" aria-hidden="true"></span><span class="ic">${esc(inv.billto||t("wz.r_none"))}${nm?` <em>${esc(nm)}</em>`:""}</span><b class="ia">${esc(money(invTotal(inv)))}</b><span class="iln"><span class="is">${pill}</span><span class="im">${esc(meta)}</span></span></button></li>`}
   const pill=x.k==="draft"?`<span class="dpill">${esc(t("d.st_draft"))}</span>`:histPill(x.e);
-  const meta=[x.k==="fin"?"#"+(inv.invno||"?"):"",rangeText(inv.start,inv.end),workText(inv)].filter(Boolean).join(" · ");
+  const meta=[x.k==="fin"?"#"+(inv.invno||"?"):"",perText(inv),workText(inv)].filter(Boolean).join(" · ");
   return `<li class="irow${late?" late":""}${invOpen===id?" open":""}" data-id="${esc(id)}"><button type="button" class="iopen"><span class="ic">${esc(inv.billto||t("wz.r_none"))}${nm?` <em>${esc(nm)}</em>`:""}</span><b class="ia">${esc(money(invTotal(inv)))}</b><span class="iln"><span class="is">${pill}</span><span class="im">${esc(meta)}</span></span></button>${x.k==="fin"?`<button type="button" class="imore" aria-expanded="${invOpen===id}" aria-label="${esc(t("h.more"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>`:""}${invOpen===id?invMenu(x):""}</li>`}
 function invMenu(x){const e=x.e;return `<div class="imenu" role="group">`+
   `<button type="button" data-a="pdf"><span>${esc(t("ia.pdf"))}</span></button>`+
   (plan.premium?`<button type="button" data-a="paid" class="${e.paid?"on":""}"><span>${esc(t(e.paid?"ia.unpaid":"ia.paid"))}</span></button>`:"")+
   `<button type="button" data-a="ren"><span>${esc(t("h.rename"))}</span></button><button type="button" data-a="del" class="del"><span>${esc(t("h.delete"))}</span></button></div>`}
-function wireRows(items){const p=P(),byId={};items.forEach((x,i)=>{byId[x.k==="fin"?x.e.id:"d:"+(x.inv.id||i)]=x});
+function wireRows(items){const p=P(),byId={};items.forEach((x,i)=>{byId[x.k==="fin"?x.e.id:"d:"+(x.inv.id||i)]=x});selItems=byId;
+  if(selMode){$("isecs").querySelectorAll(".irow").forEach(li=>{li.querySelector(".iopen").onclick=()=>{const id=li.dataset.id;if(selIds.has(id))selIds.delete(id);else selIds.add(id);selArm=false;
+      li.classList.toggle("on",selIds.has(id));li.querySelector(".iopen").setAttribute("aria-pressed",String(selIds.has(id)));renderSelBar()}});renderSelBar();return}
   $("isecs").querySelectorAll(".irow").forEach(li=>{const x=byId[li.dataset.id];if(!x)return;
     li.querySelector(".iopen").onclick=()=>{if(x.k==="draft")openDraft(x.o);else openEntry(x.e)};
     const mb=li.querySelector(".imore");if(mb)mb.onclick=()=>{invOpen=invOpen===li.dataset.id?null:li.dataset.id;renderInvTab()};
@@ -6509,13 +6880,30 @@ function wireRows(items){const p=P(),byId={};items.forEach((x,i)=>{byId[x.k==="f
         const done=()=>{const v=inp.value.trim();if(v){e.name=v;e.custom=true}else{e.custom=false;e.name=defaultName(e.inv)}invOpen=null;save();flushSave();renderInvTab()};
         m.querySelector("button").onclick=done;inp.addEventListener("keydown",k=>{if(k.key==="Enter")done()});return}
       if(a==="del"){if(!b.classList.contains("warn")){b.classList.add("warn");b.querySelector("span").textContent=t("h.confirm");return}b.disabled=true;histDelete(e)}})})}
-async function histDelete(e){const p=P(),inv=e.inv;
+/* ---------- delete mode (trash button): pick invoices and drafts, then delete them together ---------- */
+let selMode=false,selIds=new Set(),selItems={},selArm=false,selBusy=false;
+function setSelMode(on){selMode=on;selIds=new Set();selArm=false;invOpen=null;document.documentElement.classList.toggle("isel",on);
+  $("iselbar").hidden=!on;$("iselhint").hidden=!on;$("idel").setAttribute("aria-pressed",String(on));renderInvTab()}
+function renderSelBar(){const n=selIds.size,b=$("isel_del");b.disabled=!n||selBusy;b.classList.toggle("warn",selArm);
+  b.textContent=selBusy?t("i.sel_busy"):n?t(selArm?"i.sel_confirm":"i.sel_del",{n}):t("i.sel_none")}
+/* a draft lives in the open invoice, in an unfinished saved entry and/or in p.drafts: remove it everywhere */
+function dropDraft(inv){const p=P(),id=inv&&inv.id;if(!id)return;
+  if(p.drafts)Object.keys(p.drafts).forEach(k=>{if(p.drafts[k]&&p.drafts[k].id===id&&!p.drafts[k].finished)delete p.drafts[k]});
+  p.saved=(p.saved||[]).filter(e=>!(e.inv&&e.inv.id===id&&!e.inv.finished));
+  if(p.inv&&p.inv.id===id){p.curSaved=null;const o=p.inv;p.inv={billto:o.billto,site:o.site};p.inv=newInv(invType(o),o.start)}}
+$("idel").onclick=()=>setSelMode(!selMode);
+$("isel_x").onclick=()=>setSelMode(false);
+$("isel_del").onclick=async()=>{if(!selIds.size||selBusy)return;if(!selArm){selArm=true;renderSelBar();return}
+  selBusy=true;renderSelBar();const list=[...selIds].map(id=>selItems[id]).filter(Boolean);
+  for(const x of list){if(x.k==="fin")await histDelete(x.e,true);else dropDraft(x.inv)}
+  selBusy=false;sumData=null;save();flushSave();setSelMode(false);renderAll();renderStatus()};
+async function histDelete(e,quiet){const p=P(),inv=e.inv;
   if(sb&&session&&inv.id){try{await sb.rpc("delete_my_invoice",{p_draft_id:inv.id});
     const {data:pr}=await sb.rpc("get_my_profile");if(pr&&"last_invno" in pr)p.lastInvNo=+pr.last_invno||0;if(pr&&pr.last_invno_by&&typeof pr.last_invno_by==="object")p.lastInvBy=pr.last_invno_by}catch(err){}}
   p.saved=p.saved.filter(x=>x.id!==e.id);
   if(p.curSaved===e.id){p.curSaved=null;const o=p.inv||{};p.inv={billto:o.billto,site:o.site};p.inv=newInv(invType(inv),inv.start)}
   else if(p.inv&&!p.inv.finished)fixInvNo(p.inv);
-  invOpen=null;sumData=null;save();flushSave();renderAll();renderStatus()}
+  if(quiet)return;invOpen=null;sumData=null;save();flushSave();renderAll();renderStatus()}
 /* phone keyboard open (search, rename…): hide the tab bar so it doesn't float above the keyboard */
 document.addEventListener("focusin",e=>{if(e.target.matches&&e.target.matches("input,select,textarea")&&e.target.closest("main.tabpage"))document.documentElement.classList.add("kbd")});
 document.addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(!(a&&a.matches&&a.matches("input,select,textarea")&&a.closest("main.tabpage")))document.documentElement.classList.remove("kbd")},60));
@@ -6543,14 +6931,14 @@ function renderWz(){if(!session||!P()||!I())return;const inv=I(),b=billOf(inv);
   $("wzpill").textContent=t("wz.step",{n:wz});
   document.querySelectorAll("#wzbar li").forEach((li,i)=>{li.classList.toggle("on",i+1===wz);li.classList.toggle("done",i+1<wz)});
   $("wznext").hidden=wz===3;$("pdfbtn").hidden=wz!==3;$("wznext").textContent=t("wz.next");
-  $("wzq2s").textContent=t("wz.q2_"+b);
+  $("wzq2s").textContent=t(isND(I())?"wz.q2_nodate":"wz.q2_"+b);
   const n=["ot","nt","ph"].filter(k=>inv[k]&&inv[k].on).length;$("wzmaj_n").textContent=n?t("wz.maj_n",{n}):"";$("wzmaj").classList.toggle("act",n>0);
   if(wz===3)renderRecap()}
 function renderRecap(){const inv=I(),c=invCalc(inv,meNow()),b=billOf(inv),m=x=>money(x/100),L=c.lines;
   const sum=k=>L.filter(l=>l.kind===k).reduce((s,l)=>s+l.amt,0),hrs=k=>L.filter(l=>l.kind===k).reduce((s,l)=>s+l.hours,0);
   const row=(k,v,cls)=>`<div class="rr${cls?" "+cls:""}"><span>${esc(k)}</span><b>${v}</b></div>`;let h="";
   h+=row(t("wz.r_client"),inv.billto?esc(inv.billto):`<i>${esc(t("wz.r_none"))}</i>`);
-  h+=row(t("wz.r_period"),esc(rangeText(inv.start,inv.end)));
+  h+=row(t("wz.r_period"),esc(perText(inv)));
   if(b==="hourly"){const days=inv.rows.filter(r=>r.hours>0).length,rates=[...new Set(inv.rows.filter(r=>r.hours>0&&r.rate>0).map(r=>+r.rate))].sort((x,y)=>x-y);
     h+=row(t("wz.r_days"),String(days));h+=row(t("wz.r_hours"),esc(dur(invHours(inv))));
     if(rates.length)h+=row(t("wz.r_rate"),esc(rates.length>1?money(rates[0])+" – "+money(rates[rates.length-1])+"/h":money(rates[0])+"/h"));
@@ -6579,11 +6967,26 @@ function renderTop(){document.documentElement.classList.toggle("guestmode",isGue
   if(tabs){const me=P()||{},ini=((me.first||"").trim()[0]||"")+((me.last||"").trim()[0]||"");$("prof_init").textContent=(ini||(session.email||"?").slice(0,2)).toUpperCase();$("btn_prof").classList.toggle("pro",!!plan.premium)}
   {const pro=on&&!isGuest()&&!!plan.premium,bi=document.querySelector(".brand img");$("brandpro").hidden=!pro;document.querySelector(".brand").classList.toggle("pro",pro);
    if(!bi.dataset.std)bi.dataset.std=bi.src;const want=pro?PRO_ICON:bi.dataset.std;if(bi.src!==want)bi.src=want}   /* "SubbieBill Premium" logo: Premium members only */
+  renderSide(tabs,sc);
   $("auth").hidden=on;$("btn_app").hidden=!(on&&home);$("btn_hist").hidden=(on&&home)||tabs;$("planbadge").hidden=tabs;
   document.querySelectorAll("[data-auth]").forEach(el=>{el.textContent=on?t("nav.app"):t(el.dataset.i18n)});
   if(on)$("lstick").hidden=true;renderInstall();
   if(!on)return;const b=$("planbadge");b.textContent=plan.premium?t("top.premium"):t("top.free");b.classList.toggle("pro",plan.premium);
   $("btn_gopro").hidden=plan.premium||home||tabs;renderHistBadge()}
+/* ---------- desktop / tablet sidebar (same tabs as the phone tab bar) ---------- */
+function buildSide(){const nav=$("s_nav");document.querySelectorAll("#tabbar [data-tab]").forEach(b=>{const x=document.createElement("button");x.type="button";x.dataset.stab=b.dataset.tab;
+    x.innerHTML=b.querySelector("svg").outerHTML+`<span>${esc(b.querySelector("span").textContent)}</span>`;x.querySelector("span").dataset.i18n=b.querySelector("span").dataset.i18n||"";x.onclick=()=>goTab(b.dataset.tab);nav.appendChild(x)});
+  const o=document.createElement("button");o.type="button";o.id="s_out";o.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="m.logout">Log out</span>';
+  o.onclick=()=>$("logout").click();nav.appendChild(o);
+  $("s_brand").onclick=e=>{e.preventDefault();goTab("dash")};
+  $("s_cb").onclick=()=>{if(plan.premium){renderMenu();$("m_manage").click()}else showPremium(null)}}
+function renderSide(on,sc){const sd=$("side");sd.hidden=!on;if(!on)return;if(!$("s_nav").children.length)buildSide();
+  sd.querySelectorAll("[data-stab]").forEach(b=>{if(b.dataset.stab===sc)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");b.querySelector("span").textContent=t(b.querySelector("span").dataset.i18n)});
+  $("s_out").querySelector("span").textContent=t("m.logout");
+  const bi=document.querySelector(".brand img");$("s_logo").src=bi.src;$("s_pro").hidden=!plan.premium;$("side").classList.toggle("pro",!!plan.premium);
+  const pro=!!plan.premium,c=$("s_card");c.classList.toggle("pro",pro);$("s_ct").textContent=t(pro?"sd.pro_t":"sd.free_t");
+  if(pro){$("s_cs").textContent=t("sd.pro_s");$("s_cb").textContent=t("m.manage");$("s_cb").hidden=!stripeSub()}
+  else{const n=freeLeft();$("s_cs").textContent=t(n===1?"m2.free_1":n>0?"m2.free_n":"m2.free_0",{n});$("s_cb").textContent=t("top.gopro");$("s_cb").hidden=false}}
 function renderOnboard(){const s1=infosDone(),s2=!!I().billto,s3=hasHours(I());
   [s1,s2,s3].forEach((d,i)=>{const li=$("st"+(i+1));li.classList.toggle("done",d);li.querySelector(".dot").textContent=d?"✓":String(i+1)});
   $("st1").querySelector("button").hidden=s1;
@@ -6600,10 +7003,12 @@ function pickUI(sel,inp,list,cur,addKey){const direct=!list.length&&!cur,n=$(inp
   if(direct)n.hidden=false;else if(document.activeElement!==n)n.hidden=true;
   const lb=document.querySelector(`label[for="${sel}"],label[for="${inp}"]`);if(lb)lb.htmlFor=n.hidden?sel:inp}
 function renderWeek(){const inv=I(),ty=invType(inv);
-  document.querySelectorAll('input[name="ptype"]').forEach(x=>x.checked=x.value===ty);
-  $("plabel").textContent=ty==="month"?clean(parse(inv.start).toLocaleDateString(loc(),{month:"long",year:"numeric"})):relLabel(inv,ty);
-  $("wtitle").textContent=rangeText(inv.start,inv.end);
-  $("thisweek").hidden=inv.start===periodRange(ty,todayIso())[0];
+  document.querySelectorAll('input[name="ptype"]').forEach(x=>x.checked=x.value===ty);document.documentElement.dataset.ptype=ty;
+  $("custbox").hidden=ty!=="custom";$("nd_note").hidden=ty!=="nodate";
+  if(ty==="custom"){if(document.activeElement!==$("cust_from"))$("cust_from").value=inv.start;if(document.activeElement!==$("cust_to"))$("cust_to").value=inv.end;$("cust_from").disabled=$("cust_to").disabled=locked()}
+  $("plabel").textContent=ty==="month"?clean(parse(inv.start).toLocaleDateString(loc(),{month:"long",year:"numeric"})):ty==="custom"?t("per.c_label",{n:spanDays(inv.start,inv.end)}):ty==="nodate"?"":relLabel(inv,ty);
+  $("wtitle").textContent=perText(inv);
+  $("thisweek").hidden=ty==="custom"||ty==="nodate"||inv.start===periodRange(ty,todayIso())[0];
   fixInvNo(inv);renderClient();pickUI("site","site_new",state.sites,inv.site,"ctx.add_site");
   $("invno").value=inv.invno||"";renderNoHint();$("issue").value=inv.issue||"";$("due").value=inv.due||"";
   if(wz===3&&$("recap"))renderRecap();if(document.activeElement!==$("billto_abn"))$("billto_abn").value=inv.billto_abn?fmtAbn(inv.billto_abn):"";if(document.activeElement!==$("billto_email"))$("billto_email").value=inv.billto_email||"";renderCabnMsg();
@@ -6692,7 +7097,28 @@ function setOt(k,v){if(locked())return;const inv=I();inv.ot=Object.assign(clone(
 function setMode(m){if(m!=="hours")m="times";if(P().mode===m)return;P().mode=m;
   if(!locked()&&m==="times")I().rows.forEach(r=>{if(r.start&&r.end)r.hours=calcHours(r);else if(r.hours>0){const pz=P().unpaid?(+r.pause||0):0,len=Math.round(r.hours*4)*15+pz,st=r.start||"07:00",e=(toMin(st)+len)%1440;r.start=st;r.end=pad2(Math.floor(e/60))+":"+pad2(e%60);r.hours=calcHours(r)}});
   renderDays();renderTotals();save()}
-function renderDays(){renderMode();const inv=I(),multi=invType(inv)!=="week";let h="";
+function renderFree(){const inv=I(),lk=locked(),box=$("fl_list");if(!isND(inv)){box.innerHTML="";return}
+  const keep=document.activeElement&&box.contains(document.activeElement)&&document.activeElement.dataset.f?[document.activeElement.closest(".flrow").dataset.i,document.activeElement.dataset.f]:null;
+  box.innerHTML=inv.rows.map((r,i)=>{const amt=r.fl==="amt",tot=amt?cents(+r.rate||0)/100:(+r.hours||0)*cents(+r.rate||0)/100;
+    return `<div class="flrow" data-i="${i}"><div class="flhead"><input data-f="desc" autocapitalize="sentences" maxlength="90" placeholder="${esc(t("fl.desc_ph"))}" aria-label="${esc(t("o.desc"))}" value="${esc(r.desc||"")}"${lk?" disabled":""}>${inv.rows.length>1&&!lk?`<button type="button" class="fldel" data-del="${i}" aria-label="${esc(t("fl.del"))}">×</button>`:""}</div>
+      <div class="flseg" role="group"><button type="button" data-k="h" aria-pressed="${!amt}"${lk?" disabled":""}>${esc(t("fl.hours"))}</button><button type="button" data-k="amt" aria-pressed="${amt}"${lk?" disabled":""}>${esc(t("fl.amount"))}</button></div>
+      <div class="flnums">${amt?`<label class="field"><span>${esc(t("fl.amt_l"))}</span><input data-f="rate" type="number" inputmode="decimal" min="0" step="1" class="mono" placeholder="0" value="${+r.rate||""}"${lk?" disabled":""}></label>`
+        :`<label class="field"><span>${esc(t("fl.hours"))}</span><input data-f="hours" type="number" inputmode="decimal" min="0" step="0.25" class="mono" placeholder="0" value="${+r.hours||""}"${lk?" disabled":""}></label><span class="flx">×</span><label class="field"><span>${esc(t("fl.rate"))}</span><input data-f="rate" type="number" inputmode="decimal" min="0" step="0.5" class="mono" placeholder="0" value="${+r.rate||""}"${lk?" disabled":""}></label>`}
+        <b class="fltot">${esc(money(tot))}</b></div></div>`}).join("");
+  $("fl_add").hidden=lk||inv.rows.length>=30;
+  const c=invCalc({...inv,exp:[]},meNow());$("fl_sum").innerHTML=`<span>${esc(workText(inv))}</span><b>${esc(money(c.sub/100))}</b>`;
+  if(keep){const el=box.querySelector(`.flrow[data-i="${keep[0]}"] [data-f="${keep[1]}"]`);if(el)el.focus()}}
+function freeEdit(){renderFree();renderTotals();renderStatus();renderOnboard();save()}
+$("fl_list").addEventListener("input",e=>{const el=e.target,row=el.closest(".flrow");if(!row||locked())return;const r=I().rows[+row.dataset.i];if(!r)return;
+  const f=el.dataset.f;if(f==="desc")r.desc=el.value;else if(f==="hours")r.hours=Math.min(2000,Math.max(0,+el.value||0));else if(f==="rate")r.rate=Math.min(r.fl==="amt"?1000000:10000,Math.max(0,+el.value||0));
+  row.querySelector(".fltot").textContent=money(r.fl==="amt"?cents(+r.rate||0)/100:(+r.hours||0)*cents(+r.rate||0)/100);
+  const c=invCalc({...I(),exp:[]},meNow());$("fl_sum").innerHTML=`<span>${esc(workText(I()))}</span><b>${esc(money(c.sub/100))}</b>`;renderTotals();renderStatus();save()});
+$("fl_list").addEventListener("click",e=>{if(locked())return;const inv=I(),d=e.target.closest("[data-del]"),k=e.target.closest("[data-k]");
+  if(d){inv.rows.splice(+d.dataset.del,1);if(!inv.rows.length)inv.rows=[freeRow()];freeEdit();return}
+  if(k){const r=inv.rows[+k.closest(".flrow").dataset.i];if(!r)return;const was=r.fl==="amt"?"amt":"h";if(was===k.dataset.k)return;
+    if(k.dataset.k==="amt"){r.rate=Math.round(((+r.hours||0)*(+r.rate||0))*100)/100||0;r.hours=1;r.fl="amt"}else{r.fl="h";r.hours=0;r.rate=+(P().rate)||0}freeEdit()}});
+$("fl_add").onclick=()=>{const inv=I();if(locked()||inv.rows.length>=30)return;inv.rows.push(freeRow());freeEdit();const l=$("fl_list").querySelectorAll('[data-f="desc"]');if(l.length)l[l.length-1].focus()};
+function renderDays(){renderMode();renderFree();const inv=I(),multi=invType(inv)!=="week";let h="";if(isND(inv)){$("daylist").innerHTML="";return}
   inv.rows.forEach((r,i)=>{if(multi&&(i===0||parse(r.date).getDay()===1))h+=`<div class="wsep">${esc(t("days.week_of",{date:nice(mondayOf(r.date))}))}</div>`;h+=dayHtml(r,i)});
   $("daylist").innerHTML=h;inv.rows.forEach((r,i)=>renderAmt(i));renderCopy()}
 function renderAmt(i){const r=I().rows[i],el=$("amt"+i);if(!el)return;
@@ -6706,7 +7132,7 @@ function renderAmt(i){const r=I().rows[i],el=$("amt"+i);if(!el)return;
   if(warn){const sm=document.createElement("small");sm.className="otx warnx";sm.textContent=warn;el.appendChild(sm)}if(!$("day"+i).classList.contains("rest"))$("day"+i).classList.toggle("on",r.hours>0)}
 function renderTotals(){const inv=I(),d=inv.rows.filter(r=>r.hours>0).length,c=invCalc(inv,meNow());$("total").textContent=money(c.total/100);
   const b=billOf(inv),wd=workDays(inv);
-  if(wz===3)renderRecap();$("tothours").textContent=(b==="hourly"?t("bar.sum",{h:dur(invHours(inv)),d:t(d===1?"bar.day":"bar.days",{n:d})}):b==="daily"?t("bm.sum_d",{d:t(wd===1?"bar.day":"bar.days",{n:wd})}):t("bm.sum_f",{m:workText(inv)}))+(c.taxable?" · "+t("bar.gst",{gst:money(c.gst/100)}):"");renderBill()}
+  if(wz===3)renderRecap();$("tothours").textContent=(isND(inv)?t("bm.sum_f",{m:workText(inv)}):b==="hourly"?t("bar.sum",{h:dur(invHours(inv)),d:t(d===1?"bar.day":"bar.days",{n:d})}):b==="daily"?t("bm.sum_d",{d:t(wd===1?"bar.day":"bar.days",{n:wd})}):t("bm.sum_f",{m:workText(inv)}))+(c.taxable?" · "+t("bar.gst",{gst:money(c.gst/100)}):"");renderBill()}
 const isWeekday=r=>{const g=parse(r.date).getDay();return g>=1&&g<=5};
 const mondaySrc=()=>I().rows.find(r=>parse(r.date).getDay()===1&&r.hours>0);
 function renderCopy(){const b=$("copymon");b.hidden=true;   /* replaced by "same as Monday" suggestions on each empty day */
@@ -6761,25 +7187,38 @@ $("billto").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault(
 $("billto").addEventListener("blur",()=>setTimeout(renderChips,0));
 ["invno","issue","due"].forEach(k=>$(k).addEventListener("change",e=>{if(locked()){renderWeek();return}I()[k]=e.target.value;I()[k+"Set"]=!(k==="invno"&&String(e.target.value)===String(nextInvNo()));renderWeek();save()}));
 
-const draftKey=inv=>invType(inv)+":"+inv.start;
+const dKey=(ty,a,b)=>ty==="custom"?`custom:${a}:${b}`:ty+":"+a,draftKey=inv=>isND(inv)?`nodate:${inv.start}:${inv.id}`:dKey(invType(inv),inv.start,inv.end);
 function stashDraft(){const p=P(),inv=p&&p.inv;if(!inv||plan.premium||inv.finished||!hasHours(inv))return;p.drafts=p.drafts||{};
   p.drafts[draftKey(inv)]={...clone(inv),_at:Date.now()};pruneDrafts(p)}
 /* keep the 12 newest drafts and the 104 newest finished invoices (about 2 years of weeks) */
 function pruneDrafts(p){const ks=Object.keys(p.drafts||{}).sort((x,y)=>(p.drafts[y]._at||0)-(p.drafts[x]._at||0));
   ks.filter(k=>!p.drafts[k].finished).slice(12).forEach(k=>delete p.drafts[k]);ks.filter(k=>p.drafts[k]&&p.drafts[k].finished).slice(104).forEach(k=>delete p.drafts[k])}
-function openPeriod(type,ref){stashDraft();keepCurrent();syncSaved();const p=P(),[a]=periodRange(type,ref);
-  const found=(p.saved||[]).filter(e=>e.inv&&invType(e.inv)===type&&e.inv.start===a).sort((x,y)=>(y.updatedAt||0)-(x.updatedAt||0))[0],dr=!found&&p.drafts&&p.drafts[type+":"+a];
-  if(found){p.inv=clone(found.inv);p.curSaved=found.id}else if(dr){p.inv=clone(dr);delete p.inv._at;p.curSaved=null}else{p.inv=newInv(type,ref);p.curSaved=null}
+function openPeriod(type,ref,end){stashDraft();keepCurrent();syncSaved();const p=P(),[a,b]=periodRange(type,ref,end);
+  /* "No dates" always starts a new invoice (several can share a day); "Other" must match both dates */
+  const found=type==="nodate"?null:(p.saved||[]).filter(e=>e.inv&&invType(e.inv)===type&&e.inv.start===a&&(type!=="custom"||e.inv.end===b)).sort((x,y)=>(y.updatedAt||0)-(x.updatedAt||0))[0],dr=!found&&type!=="nodate"&&p.drafts&&p.drafts[dKey(type,a,b)];
+  if(found){p.inv=clone(found.inv);p.curSaved=found.id}else if(dr){p.inv=clone(dr);delete p.inv._at;p.curSaved=null}else{p.inv=newInv(type,ref,end);p.curSaved=null}
   p.period=type;migrateInv(p.inv);syncMsg=null;clearTimeout(pdfMsg.t);delete $("pdfmsg").dataset.keep;renderAll();save()}
-function changeType(ty){const inv=I(),p=P();if(invType(inv)===ty)return;if(locked()){p.period=ty;openPeriod(ty,inv.start);return}p.period=ty;
+function openND(d){stashDraft();keepCurrent();syncSaved();const p=P();p.inv=clone(d);delete p.inv._at;p.curSaved=null;p.period="nodate";migrateInv(p.inv);syncMsg=null;renderAll();save()}
+function changeType(ty){const inv=I(),p=P();if(invType(inv)===ty){renderWeek();return}
+  if(ty==="nodate"||isND(inv)){p.period=ty;openPeriod(ty,ty==="nodate"?todayIso():(isND(inv)?todayIso():inv.start),ty==="custom"?p.custEnd:undefined);return}   /* free lines and day rows don't convert: keep the old one as a draft */
+  if(ty==="custom"&&!locked()){p.period=ty;if(inv.bill==="period"){inv.bill="hourly";p.bill="hourly"}inv.type="custom";syncMsg=null;renderAll();save();return}   /* keep the same dates, now editable */
+  if(locked()){p.period=ty;openPeriod(ty,inv.start,ty==="custom"?inv.end:undefined);return}p.period=ty;
   if(!hasHours(inv)&&!curEntry()){openPeriod(ty,inv.start);return}
   const ref=(inv.rows.find(r=>r.hours>0)||{}).date||inv.start,[a,b]=periodRange(ty,ref);
   const lost=inv.rows.filter(r=>r.hours>0&&(r.date<a||r.date>b)).length;
   if(lost){renderWeek();setSave("st.shrink",{n:lost});return}
   inv.type=ty;inv.start=a;inv.end=b;if(!inv.issueSet)inv.issue=b;if(!inv.dueSet)inv.due=addDays(b,7);inv.weekstart=a;inv.rows=buildRows(a,b,inv.site,inv.rows);syncMsg=null;renderAll();save()}
 document.querySelectorAll('input[name="ptype"]').forEach(x=>x.onchange=e=>changeType(e.target.value));
-$("prevw").onclick=()=>{const inv=I(),ty=invType(inv);openPeriod(ty,periodShift(ty,inv.start,-1))};
-$("nextw").onclick=()=>{const inv=I(),ty=invType(inv);openPeriod(ty,periodShift(ty,inv.start,1))};
+function setCustom(){const inv=I(),p=P();let a=$("cust_from").value,b=$("cust_to").value;$("cust_msg").textContent="";
+  if(!a||!b)return;if(b<a){$("cust_msg").textContent=t("per.c_order");return}
+  if(spanDays(a,b)>CUST_MAX){b=addDays(a,CUST_MAX-1);$("cust_to").value=b;$("cust_msg").textContent=t("per.c_max",{d:dmy(b)})}
+  p.custEnd=b;if(inv.start===a&&inv.end===b&&invType(inv)==="custom")return;
+  if(locked()||!hasHours(inv)&&!curEntry()){openPeriod("custom",a,b);return}
+  const lost=inv.rows.filter(r=>r.hours>0&&(r.date<a||r.date>b)).length;if(lost){$("cust_msg").textContent=t("st.shrink",{n:lost});renderWeek();return}
+  inv.type="custom";inv.start=a;inv.end=b;if(!inv.issueSet)inv.issue=b;if(!inv.dueSet)inv.due=addDays(b,7);inv.weekstart=a;inv.rows=buildRows(a,b,inv.site,inv.rows);syncMsg=null;renderAll();save()}
+$("cust_from").onchange=setCustom;$("cust_to").onchange=setCustom;
+$("prevw").onclick=()=>{const inv=I(),ty=invType(inv),n=ty==="custom"?spanDays(inv.start,inv.end):0;openPeriod(ty,periodShift(ty,inv.start,-1,inv.end),n?addDays(inv.start,-1):undefined)};
+$("nextw").onclick=()=>{const inv=I(),ty=invType(inv),n=ty==="custom"?spanDays(inv.start,inv.end):0;openPeriod(ty,periodShift(ty,inv.start,1,inv.end),n?addDays(inv.end,n):undefined)};
 $("thisweek").onclick=()=>openPeriod(invType(I()),todayIso());
 
 /* ---------- sheets ---------- */
@@ -6925,8 +7364,8 @@ function renderHist(){const p=P(),all0=(p.saved||[]).slice().sort((a,b)=>(b.inv.
   const shown=($("tinv")&&!$("tinv").hidden)?list.filter(e=>e.inv&&(histFilt==="all"?e.inv.finished:histPass(e))&&qMatch(e.inv,e)):list;
   if(!list.length||!shown.length){ul.innerHTML=`<li><span class="muted">${esc(histQ.trim()?t("s.none",{q:histQ.trim()}):t(list.length?"h.none_f":"h.empty"))}</span></li>`;return}
   shown.forEach(e=>{const inv=e.inv,li=document.createElement("li");if(e.id===p.curSaved)li.className="cur";
-    li.innerHTML=`<div class="hrow"><button class="hopen" type="button"><span class="hc hrange">${esc(inv.billto||rangeText(inv.start,inv.end))}</span>
-      <span class="hm">${esc(t("h.inv",{no:inv.invno||"?"}))} · ${rangeText(inv.start,inv.end)}${e.custom?` · <span class="hname"></span>`:""}</span></button>
+    li.innerHTML=`<div class="hrow"><button class="hopen" type="button"><span class="hc hrange">${esc(inv.billto||perText(inv))}</span>
+      <span class="hm">${esc(t("h.inv",{no:inv.invno||"?"}))} · ${perText(inv)}${e.custom?` · <span class="hname"></span>`:""}</span></button>
       <span class="hr"><b class="ha">${money(invTotal(inv))}</b>${histPill(e)}</span>
       <button class="hmore" type="button" aria-expanded="false" aria-label="${esc(t("h.more"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
       <div class="hact" hidden>${plan.premium&&inv.finished?`<button class="hpaid${e.paid?" on":""}" type="button" aria-pressed="${!!e.paid}">${esc(e.paid?t("pay.paid_short"):t("pay.mark"))}</button>`:""}<button class="ren" type="button">${esc(t("h.rename"))}</button><button class="hdel" type="button">${esc(t("h.delete"))}</button></div>`;
@@ -6980,7 +7419,8 @@ function migrateInv(inv){inv.rows=Array.isArray(inv.rows)?inv.rows:[];inv.type=i
   if(!inv.ph||typeof inv.ph!=="object")inv.ph=clone(PH_DEF);
   if(!inv.gst||typeof inv.gst!=="object")inv.gst={applies:true};if(inv.billto_abn==null)inv.billto_abn="";if(inv.billto_email==null)inv.billto_email="";
   inv.exp=Array.isArray(inv.exp)?inv.exp.filter(e=>e&&typeof e==="object").slice(0,EXP_MAX):[];
-  inv.rows.forEach(r=>{r.hours=+r.hours||0;r.rate=r.rate==null?0:+r.rate;if(r.desc==null)r.desc="Labour"});
+  inv.rows.forEach(r=>{r.hours=+r.hours||0;r.rate=r.rate==null?0:+r.rate;if(r.desc==null)r.desc=isND(inv)?"":"Labour"});
+  if(isND(inv)){inv.bill="hourly";inv.ot.on=false;inv.nt.on=false;inv.ph.on=false;if(!inv.rows.length)inv.rows=[freeRow()]}
   if(!inv.start){const ds=inv.rows.map(r=>r.date).filter(Boolean).sort();inv.start=ds[0]||mondayOf(inv.weekstart||inv.issue||todayIso());inv.end=ds[ds.length-1]||addDays(inv.start,6)}
   if(!inv.end)inv.end=periodRange(inv.type,inv.start)[1];
   if(!inv.site)inv.site=(inv.rows[0]&&inv.rows[0].loc)||"";
@@ -7163,13 +7603,13 @@ function renderBill(){const inv=I(),p=P();if(!inv||!p)return;const b=billOf(inv)
   document.documentElement.dataset.bill=b;
   document.querySelectorAll('input[name="billmode"]').forEach(x=>{x.checked=x.value===b;x.disabled=lk;x.closest(".bmt").classList.toggle("on",x.value===b)});
   $("billsel").classList.toggle("dimseg",lk);$("bmt_period").textContent=t("bm.period_"+ty);
-  $("bp_daily").hidden=b!=="daily";$("bp_fixed").hidden=b!=="period"&&b!=="fixed";
+  const nd=ty==="nodate";$("bp_free").hidden=!nd;$("bp_daily").hidden=nd||b!=="daily";$("bp_fixed").hidden=nd||b!=="period"&&b!=="fixed";if(nd)return;
   if(b==="daily"){const r=$("d_rate"),dd=$("d_desc");if(document.activeElement!==r)r.value=dRate(inv)||"";if(document.activeElement!==dd)dd.value=inv.ddesc||"";r.disabled=dd.disabled=lk;
     const multi=ty!=="week";$("d_days").classList.toggle("multi",multi);
     $("d_days").innerHTML=inv.rows.map((x,i)=>{const d=parse(x.date);return`<button type="button" class="bmchip${x.day?" on":""}" data-dd="${i}" aria-pressed="${!!x.day}"${lk?" disabled":""}><b>${esc(clean(d.toLocaleDateString(loc(),{weekday:"short"})).replace(/\.$/,""))}</b><small>${d.getDate()}</small></button>`}).join("");
     const n=workDays(inv);$("d_sum").innerHTML=`<span>${esc(t(n===1?"bar.day":"bar.days",{n}))} × ${esc(money(dRate(inv)))}</span><b>${esc(money(n*cents(dRate(inv))/100))}</b>`}
   if(b==="period"||b==="fixed"){const fx=inv.fx||(inv.fx={}),job=b==="fixed";
-    $("f_per").hidden=job;$("f_dates").hidden=!job;$("f_per_v").textContent=rangeText(inv.start,inv.end);
+    $("f_per").hidden=job;$("f_dates").hidden=!job;$("f_per_v").textContent=perText(inv);
     $("f_desc_l").textContent=t(job?"bm.f_desc_job":"o.desc");$("f_desc").placeholder=t(job?"bm.f_desc_job_ph":"bm.f_desc_per_ph");
     $("f_amt_l").textContent=t(job?"bm.f_amt":"bm.f_amt_"+ty);
     const a=$("f_amt"),de=$("f_desc"),fr=$("f_from"),to=$("f_to");
@@ -8307,7 +8747,8 @@ function drawInvoice(doc, me, inv, ro) {
   // invoice info (right): labels right-aligned, values right-aligned
   let ry = 37;
   const jf = billOf(inv) === "fixed" && inv.fx && inv.fx.from && inv.fx.to ? [inv.fx.from, inv.fx.to] : null;
-  const per = jf ? (jf[0] === jf[1] ? pdmy(jf[0]) : `${pdmy(jf[0])} – ${pdmy(jf[1])}`) : inv.start && inv.end ? `${pdmy(inv.start)} – ${pdmy(inv.end)}` : "";
+  const ND = inv.type === "nodate";
+  const per = ND ? "" : jf ? (jf[0] === jf[1] ? pdmy(jf[0]) : `${pdmy(jf[0])} – ${pdmy(jf[1])}`) : inv.start && inv.end ? `${pdmy(inv.start)} – ${pdmy(inv.end)}` : "";
   [["Bill to:", inv.billto], inv.billto_abn ? ["Client ABN:", String(inv.billto_abn).replace(/\D/g, "")] : null,
    ["Invoice No:", inv.invno], ["Issue date:", pdmy(inv.issue)], ["Due date:", pdmy(inv.due)], per ? [jf ? "Dates:" : "Period:", per] : null].filter(Boolean).forEach(([k, v]) => {
     font("bold", 9); const all = doc.splitTextToSize(ptxt(v), 46), lines = all.slice(0, 5); if (all.length > 5) lines[4] = lines[4].replace(/\s*\S{0,2}$/, "") + "…";
@@ -8319,11 +8760,12 @@ function drawInvoice(doc, me, inv, ro) {
   // table: Date · Location · Description · Hours · Rate (AUD/hr) · Amount (AUD)  (Days / Rate (AUD/day) for a day rate; no quantity for a fixed price)
   let y = Math.max(ly, ry) + 8;
   const bill = billOf(inv), FIX = bill === "period" || bill === "fixed";
-  const C = FIX ? { date: L + 1, loc: 48, desc: 88, qty: 0, rate: 0, amt: R - 1 } : { date: L + 1, loc: 36, desc: 86, qty: 136, rate: 163, amt: R - 1 };
+  const C = ND ? { date: L + 1, loc: L + 1, desc: L + 1, qty: 136, rate: 163, amt: R - 1 } : FIX ? { date: L + 1, loc: 48, desc: 88, qty: 0, rate: 0, amt: R - 1 } : { date: L + 1, loc: 36, desc: 86, qty: 136, rate: 163, amt: R - 1 };
   const head = () => {
     doc.setFillColor(SOFT[0], SOFT[1], SOFT[2]); doc.rect(L, y - 4.6, R - L, 7.2, "F");
     font("bold", 7.5); col(MUT);
-    doc.text(FIX ? (bill === "fixed" ? "Dates" : "Period") : "Date", C.date, y); doc.text("Location", C.loc, y); doc.text("Description", C.desc, y);
+    if (!ND) { doc.text(FIX ? (bill === "fixed" ? "Dates" : "Period") : "Date", C.date, y); doc.text("Location", C.loc, y); }
+    doc.text("Description", C.desc, y);
     if (!FIX) { doc.text(bill === "daily" ? "Days" : "Hours", C.qty, y, { align: "right" }); doc.text(bill === "daily" ? "Rate (AUD/day)" : "Rate (AUD/hr)", C.rate, y, { align: "right" }); }
     doc.text("Amount (AUD)", C.amt, y, { align: "right" });
     hline(y + 2.6, INK, 0.5); y += 8.6;
@@ -8335,10 +8777,13 @@ function drawInvoice(doc, me, inv, ro) {
     if (y > BOTTOM) newPage();
     font("normal", 9); col(INK);
     const ex = l.kind === "exp", fx = l.kind === "fixed";
+    if (ND) sx(fit(l.desc, 106), C.desc, y);
+    else {
     if (fx) sx(l.from && l.to ? (l.from === l.to ? pdm(l.from) : `${pdm(l.from)} – ${pdm(l.to)}`) : "", C.date, y);
     else if (!ex) sx(pdm(l.date), C.date, y);
     if (l.loc) sx(fit(l.loc, FIX ? 36 : 47), C.loc, y);
     sx(fit(l.desc, ex ? (FIX ? 98 : 82) : (FIX ? 76 : 33)), ex ? C.loc : C.desc, y);
+    }
     if (!ex && !fx) sx(l.kind === "day" ? String(l.qty || 1) : phrs(l.hours), C.qty, y, { align: "right" });
     if (!ex && !fx) sx(c2(l.rate), C.rate, y, { align: "right" });
     sx(c2(l.amt), C.amt, y, { align: "right" });
@@ -8526,7 +8971,7 @@ function hideReview(x){$("rvask").hidden=true;if(x)lss("sb_rv_x","1")}
 $("tp_go").addEventListener("click",()=>hideReview(true));$("tp_no").onclick=()=>hideReview(true);
 ["prevw","nextw","thisweek"].forEach(id=>$(id)&&$(id).addEventListener("click",()=>hideReview(false)));
 $("lock_next").addEventListener("click",()=>hideReview(false));
-$("lock_next").onclick=()=>{const inv=I(),ty=invType(inv);openPeriod(ty,periodShift(ty,inv.start,1))};
+$("lock_next").onclick=()=>{const inv=I(),ty=invType(inv),n=ty==="custom"?spanDays(inv.start,inv.end):0;openPeriod(ty,periodShift(ty,inv.start,1,inv.end),n?addDays(inv.end,n):undefined)};
 /* edit a finished invoice: it reopens with the same number; the finished copy is withdrawn on the server.
    Free: finishing it again uses one more free invoice, so we say so first. */
 async function unlockInv(){const inv=I(),old=inv.id;delete inv.sent;inv.revOf=old;   /* the server links the corrected version to this one */
@@ -8565,7 +9010,7 @@ function openReview(){const inv=I(),p=P(),c=invCalc(inv,meNow()),d=inv.rows.filt
   $("rv_body").innerHTML=`<dl class="rvlist">
     ${row(t("rv.type"),`<b>${c.taxable?"TAX INVOICE":"INVOICE"}</b> · ${esc(t("rv.no"))} ${esc(inv.invno)}`)}
     ${row(t("rv.billto"),esc(inv.billto)+(inv.billto_abn?` <span class="muted">· ABN ${esc(fmtAbn(inv.billto_abn))}</span>`:""),chg("billto"))}
-    ${row(t("rv.period"),esc(rangeText(inv.start,inv.end)))}
+    ${row(t("rv.period"),esc(perText(inv)))}
     ${billOf(inv)==="hourly"?row(t("rv.days"),esc(t("rv.days_v",{d:t(d===1?"bar.day":"bar.days",{n:d}),h:dur(c.hours)}))):row(t("rv.days"),esc(billOf(inv)==="daily"?t("bm.rv_d",{d:workText(inv),r:money(dRate(inv))}):(c.lines.find(l=>l.kind==="fixed")||{}).desc||workText(inv)))}
     ${(()=>{const ex=c.lines.filter(l=>l.kind==="exp");return ex.length?row(t("rv.exp"),esc(t("rv.exp_v",{n:ex.length,amt:money(ex.reduce((a,l)=>a+l.amt,0)/100)}))):""})()}
     ${row(t("rv.dates"),esc(t("rv.dates_v",{issue:dmy(inv.issue),due:dmy(inv.due)})),chg("dates"))}
@@ -8599,7 +9044,7 @@ async function doFinish(o){o=o||{};if(finishing)return;const p=P(),inv=I(),lk=lo
       const bytes=renderInvoice(JsPDF,me,out.inv||{});
       if(out.free_left!=null)plan.free_used=(plan.free_limit??3)-(+out.free_left);
       const who=(p.name||"").replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g," ").trim(),src=out.inv||inv;
-      const name=`${PT[invType(src)].file} Invoice${who?" "+who:""} ${dmy(src.start||inv.start).replace(/\//g,"-")} - ${dmy(src.end||inv.end).replace(/\//g,"-")}.pdf`;
+      const name=`${pdfPrefix(src)}${who?" "+who:""} ${isND(src)?dmy(src.issue||src.start).replace(/\//g,"-"):dmy(src.start||inv.start).replace(/\//g,"-")+" - "+dmy(src.end||inv.end).replace(/\//g,"-")}.pdf`;
       lastPdf={id:inv.id,bytes,name};
       if(o.share){if(!inv.finished)inv.finished={at:new Date().toISOString()};return true}
       const u=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
@@ -8850,7 +9295,7 @@ async function adminView(id,btn){btn.disabled=true;try{const {data:r,error}=awai
   if(error||!r||!r.ok){admErr();return}showPreview(r.me||{},r.inv||{},{mark:false,back:"admin"})}catch(e){admErr()}finally{btn.disabled=false}}
 async function adminDownload(id,btn){btn.disabled=true;try{const JsPDF=await loadJsPDF();const {data:r,error}=await sb.rpc("admin_get_invoice",{p_id:id});
   if(error||!r||!r.ok){admErr();return}const inv=r.inv||{},who=String((r.me&&r.me.name)||"").replace(/[\\/:*?"<>|]+/g,"").trim();
-  const name=`${PT[invType(inv)].file} Invoice${who?" "+who:""} ${dmy(inv.start).replace(/\//g,"-")} - ${dmy(inv.end).replace(/\//g,"-")}.pdf`;
+  const name=`${pdfPrefix(inv)}${who?" "+who:""} ${isND(inv)?dmy(inv.issue||inv.start).replace(/\//g,"-"):dmy(inv.start).replace(/\//g,"-")+" - "+dmy(inv.end).replace(/\//g,"-")}.pdf`;
   saveBlob(new Blob([renderInvoice(JsPDF,r.me||{},inv)],{type:"application/pdf"}),name)}catch(e){admErr()}finally{btn.disabled=false}}
 function saveBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
 
@@ -8971,7 +9416,7 @@ let wipOffset=0;
 function wipSum(inv){const x=clone(inv);migrateInv(x);const b=billOf(x),rows=(x.rows||[]);
   const filled=b==="hourly"?rows.filter(r=>+r.hours>0).length:b==="daily"?rows.filter(r=>r.day).length:0;
   return {x,b,filled,total:invTotal(x),work:workText(x),has:hasHours(x)}}
-function wipLi(v,withWho){const inv=v.inv||{},s=wipSum(inv),x=s.x,per=x.start?rangeText(x.start,x.end):"",mode=t("bm."+(s.b==="period"?"period":s.b));
+function wipLi(v,withWho){const inv=v.inv||{},s=wipSum(inv),x=s.x,per=x.start?perText(x):"",mode=t("bm."+(s.b==="period"?"period":s.b));
   const fill=s.b==="hourly"||s.b==="daily"?t("a.wip_days",{n:s.filled}):(s.has?t("a.wip_amount"):t("a.wip_empty"));
   return `<li class="ainvrow awip"><span class="aumain">${withWho?`<strong class="awho">${odot(v.last_seen)}${esc(v.name||v.email||"")}</strong>`:""}
     <span class="awiptop"><strong>${esc(money(s.total))}</strong><span class="awipbadge${s.has?"":" empty"}">${esc(s.has?fill:t("a.wip_empty"))}</span></span>
