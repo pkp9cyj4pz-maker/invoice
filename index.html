@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SubbieBill">
-<meta name="theme-color" content="#0C0F0E">
+<meta name="theme-color" content="#151C19">
 <title>Invoice App for ABN Workers & Subcontractors in Australia · SubbieBill</title>
 <meta name="description" content="Free invoice app for ABN workers and subcontractors in Australia. Bill by the hour, by the day or a fixed price and get a professional PDF invoice with your ABN, BSB and GST worked out in 30 seconds.">
 <meta property="og:type" content="website">
@@ -48,8 +48,8 @@
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media all{:root{
-  --bg:#0C0F0E; --paper:#151A18; --ink:#F4F7F5; --panel:#171D1A; --panel-2:#1F2723; --on-panel:#F2F5F1; --on-panel-mute:#A9B5AE;
-  --muted:#A0AAA5; --line:#26302B; --field:#181F1C;
+  --bg:#151C19; --paper:#1D2622; --ink:#F4F7F5; --panel:#1F2824; --panel-2:#27322D; --on-panel:#F2F5F1; --on-panel-mute:#A9B5AE;
+  --muted:#A0AAA5; --line:#303C36; --field:#212A26;
   --accent:#FF6F1F; --accent-strong:#FF8A45; --on-accent:#15201B; --accent-soft:#3A2618;
   --green:#5CC98A; --green-soft:#183326; --hero-bg:#0C0F0E; --hero-ink:#FFFFFF; color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box}
@@ -2199,7 +2199,7 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
 /* ===================== COMPUTER & TABLET (≥768px): sidebar layout. Phones (<768px) are not touched. ===================== */
 .side{display:none}
 @media (min-width:768px){
-  html.loggedtabs{--sidew:224px;--dk-bg:#0C0F0E;--dk-side:#101412;--dk-card:#141A17;--dk-line:#212A25;--dk-or:#FF681C;--dk-green:#52C98A;--dk-yel:#D9F52F;--dk-gold:#E8B93F;--dk-ink:#F5F7F5;--dk-mut:#9BA49F}
+  html.loggedtabs{--sidew:224px;--dk-bg:#151C19;--dk-side:#111714;--dk-card:#1D2622;--dk-line:#2C3832;--dk-or:#FF681C;--dk-green:#52C98A;--dk-yel:#D9F52F;--dk-gold:#E8B93F;--dk-ink:#F5F7F5;--dk-mut:#9BA49F}
   html.loggedtabs body{padding-left:var(--sidew);background:var(--dk-bg)}
   html.loggedtabs .side:not([hidden]){display:flex;flex-direction:column;gap:22px;position:fixed;z-index:40;left:0;top:0;bottom:0;width:var(--sidew);padding:22px 14px calc(18px + env(safe-area-inset-bottom));background:var(--dk-side);border-right:1px solid var(--dk-line);overflow-y:auto}
   .sbrand{display:flex;align-items:center;gap:12px;padding:0 8px;color:var(--dk-ink);text-decoration:none}
@@ -2329,7 +2329,7 @@ html.simmode body{box-shadow:inset 0 3px 0 #DC2626}
 /* Premium promo card on Home (phone and computer): same button, same destination */
 #dash #d_pro.dpro:not([hidden]){display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;align-self:stretch;width:100%;min-height:0;margin-top:16px;padding:14px 16px;
   border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:16px;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 13%,#0C0F0E) 0%,#0E100E 70%);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 13%,#151C19) 0%,#171E1B 70%);
   box-shadow:0 10px 30px -18px color-mix(in srgb,var(--gold) 70%,transparent);color:#F5F7F5;text-align:left;font:inherit;cursor:pointer}
 #dash #d_pro.dpro:hover{border-color:var(--gold)}
 #dash #d_pro .dpico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--gold)}
@@ -6504,7 +6504,7 @@ const PAY_YEARLY="https://buy.stripe.com/dRm4gya8LfOT2ZT6Gx53O03";    // Stripe 
 const PORTAL="https://billing.stripe.com/p/login/8x200igx97in9oh8OF53O00";        // Stripe customer portal link  (https://billing.stripe.com/p/login/...)
 const SUPPORT_EMAIL="support@subbiebill.com";
 /* auto-update: the page checks whether a newer version is online and reloads itself (no more stale copy on the phone) */
-const BUILD="2026-12-03T19:00";
+const BUILD="2026-12-03T23:55";
 async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
   const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
