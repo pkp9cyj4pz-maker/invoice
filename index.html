@@ -6495,7 +6495,7 @@ const PAY_YEARLY="https://buy.stripe.com/00w6oGbcP9qv1VPaWN53O01";    // Stripe 
 const PORTAL="https://billing.stripe.com/p/login/8x200igx97in9oh8OF53O00";        // Stripe customer portal link  (https://billing.stripe.com/p/login/...)
 const SUPPORT_EMAIL="support@subbiebill.com";
 /* auto-update: the page checks whether a newer version is online and reloads itself (no more stale copy on the phone) */
-const BUILD="2026-12-03T17:00";
+const BUILD="2026-12-03T17:30";
 async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
   const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
@@ -8846,21 +8846,27 @@ function drawInvoice(doc, me, inv, ro) {
   const newPage = () => { doc.addPage(); y = 20; font("bold", 9); col(MUT); doc.text(`${title} ${ptxt(inv.invno)} (continued)`, L, y); y += 10; head(); };
   head();
   if (!calc.lines.length) { font("normal", 9); col(MUT); doc.text(bill === "hourly" ? "No billable hours." : "Nothing to bill.", C.date, y); y += 8; }
+  /* long work addresses and descriptions wrap onto extra lines instead of being cut (3 lines max) */
+  const wrapN = (s, w, n) => { font("normal", 9); const a = doc.splitTextToSize(ptxt(s), w).filter((x) => x !== ""); if (a.length > n) { a.length = n; a[n - 1] = a[n - 1].replace(/\s*\S{0,3}$/, "") + "…"; } return a; };
+  const LH = 3.9;
   calc.lines.forEach((l) => {
-    if (y > BOTTOM) newPage();
-    font("normal", 9); col(INK);
     const ex = l.kind === "exp", fx = l.kind === "fixed";
-    if (ND) sx(fit(l.desc, 106), C.desc, y);
+    const locL = !ND && l.loc ? wrapN(l.loc, FIX ? 36 : 47, 3) : [];
+    const descL = wrapN(l.desc, ND ? 106 : ex ? (FIX ? 98 : 82) : (FIX ? 76 : 33), ND ? 2 : 3);
+    const extra = (Math.max(1, locL.length, descL.length) - 1) * LH;
+    if (y + extra > BOTTOM) newPage();
+    font("normal", 9); col(INK);
+    if (ND) descL.forEach((t, i) => sx(t, C.desc, y + i * LH));
     else {
     if (fx) sx(l.from && l.to ? (l.from === l.to ? pdm(l.from) : `${pdm(l.from)} – ${pdm(l.to)}`) : "", C.date, y);
     else if (!ex) sx(pdm(l.date), C.date, y);
-    if (l.loc) sx(fit(l.loc, FIX ? 36 : 47), C.loc, y);
-    sx(fit(l.desc, ex ? (FIX ? 98 : 82) : (FIX ? 76 : 33)), ex ? C.loc : C.desc, y);
+    locL.forEach((t, i) => sx(t, C.loc, y + i * LH));
+    descL.forEach((t, i) => sx(t, ex ? C.loc : C.desc, y + i * LH));
     }
     if (!ex && !fx) sx(l.kind === "day" ? String(l.qty || 1) : phrs(l.hours), C.qty, y, { align: "right" });
     if (!ex && !fx) sx(c2(l.rate), C.rate, y, { align: "right" });
     sx(c2(l.amt), C.amt, y, { align: "right" });
-    hline(y + 3.2, LINE, 0.25); y += 8;
+    hline(y + 3.2 + extra, LINE, 0.25); y += 8 + extra;
   });
 
   // totals (right) — always fully on one page
