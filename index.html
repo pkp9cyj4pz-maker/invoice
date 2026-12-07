@@ -6541,7 +6541,7 @@ const PAY_YEARLY="https://buy.stripe.com/dRm4gya8LfOT2ZT6Gx53O03";    // Stripe 
 const PORTAL="https://billing.stripe.com/p/login/8x200igx97in9oh8OF53O00";        // Stripe customer portal link  (https://billing.stripe.com/p/login/...)
 const SUPPORT_EMAIL="support@subbiebill.com";
 /* auto-update: the page checks whether a newer version is online and reloads itself (no more stale copy on the phone) */
-const BUILD="2026-12-07T12:10";
+const BUILD="2026-12-07T12:50";
 async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
   const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
@@ -8908,17 +8908,22 @@ function drawInvoice(doc, me, inv, ro) {
    me.bsb ? "BSB: " + me.bsb : "", me.acc ? "Account number: " + me.acc : ""]
     .filter(Boolean).forEach((s) => { sx(fit(s, 95), L, ly); ly += STEP; });
 
-  // invoice info (right): labels right-aligned, values right-aligned
+  // right column: who the invoice is for (BILL TO), then the invoice details; same line grid as the supplier on the left
   let ry = 37;
   const jf = billOf(inv) === "fixed" && inv.fx && inv.fx.from && inv.fx.to ? [inv.fx.from, inv.fx.to] : null;
   const ND = inv.type === "nodate";
   const per = ND ? "" : jf ? (jf[0] === jf[1] ? pdmy(jf[0]) : `${pdmy(jf[0])} – ${pdmy(jf[1])}`) : inv.start && inv.end ? `${pdmy(inv.start)} – ${pdmy(inv.end)}` : "";
-  [["Bill to:", inv.billto], inv.billto_addr ? ["", inv.billto_addr] : null, inv.billto_abn ? ["Client ABN:", String(inv.billto_abn).replace(/\D/g, "")] : null,
-   ["Invoice No:", inv.invno], ["Issue date:", pdmy(inv.issue)], ["Due date:", pdmy(inv.due)], per ? [jf ? "Dates:" : "Period:", per] : null].filter(Boolean).forEach(([k, v]) => {
-    font(k ? "bold" : "normal", 9); const all = doc.splitTextToSize(ptxt(v), 46), lines = all.slice(0, 5); if (all.length > 5) lines[4] = lines[4].replace(/\s*\S{0,2}$/, "") + "…";
-    font("normal", 9); col(MUT); doc.text(k, 144, ry, { align: "right" });
-    font(k ? "bold" : "normal", 9); col(INK); lines.forEach((t, i) => doc.text(t, R, ry + i * 4.4, { align: "right" }));
-    ry += STEP + (lines.length - 1) * 4.4;
+  const RW = 72;   // right column width (mm)
+  font("bold", 7); col(MUT); doc.text("BILL TO", R, ry - 5, { align: "right" });
+  font("bold", 10); col(INK); doc.text(fit(inv.billto, RW), R, ry, { align: "right" }); ry += STEP + .4;
+  font("normal", 9);
+  if (inv.billto_addr) { const ad = doc.splitTextToSize(ptxt(inv.billto_addr), RW), al = ad.slice(0, 3); if (ad.length > 3) al[2] = al[2].replace(/\s*\S{0,2}$/, "") + "…"; col(INK); al.forEach((t) => { doc.text(t, R, ry, { align: "right" }); ry += STEP; }); }
+  if (inv.billto_abn) { col(INK); doc.text("ABN number: " + String(inv.billto_abn).replace(/\D/g, ""), R, ry, { align: "right" }); ry += STEP; }
+  hline(ry - 3.4, LINE, 0.3, R - RW, R);
+  [["Invoice No:", inv.invno], ["Issue date:", pdmy(inv.issue)], ["Due date:", pdmy(inv.due)], per ? [jf ? "Dates:" : "Period:", per] : null].filter(Boolean).forEach(([k, v]) => {
+    font("normal", 9); col(MUT); doc.text(k, R - RW, ry);
+    font("bold", 9); col(INK); doc.text(fit(v, 46), R, ry, { align: "right" });
+    ry += STEP;
   });
 
   // table: Date · Location · Description · Hours · Rate (AUD/hr) · Amount (AUD)  (Days / Rate (AUD/day) for a day rate; no quantity for a fixed price)
