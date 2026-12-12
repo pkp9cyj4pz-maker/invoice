@@ -289,7 +289,7 @@ button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background
 
 /* sheets */
 .ov{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.sheetbox{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px))}
+.sheetbox{width:100%;max-width:560px;max-height:90vh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px))}
 .sheethead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;position:sticky;top:-16px;background:var(--paper);padding-top:4px;z-index:1}
 .sheethead h2{margin:0;font-family:var(--head);font-weight:900;font-size:1.7rem;line-height:1}
 .menu{display:flex;flex-direction:column;gap:8px}
@@ -1650,7 +1650,7 @@ html[data-bill]:not([data-bill="hourly"]) .hronly{display:none!important}
 .mhcounts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.mhcounts span{border:1px solid var(--line);background:var(--field);border-radius:999px;padding:4px 10px;font-size:.8rem;color:var(--muted)}.mhcounts b{color:var(--ink)}
 .amlog{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--field);overflow:hidden}
 .amlog li{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;padding:8px 12px;border-top:1px solid var(--line);font-size:.86rem}.amlog li:first-child{border-top:0}
-.amlog li b{color:var(--ink);font-weight:700}.amlog li small{color:var(--muted);overflow-wrap:anywhere}.amlog li.muted{color:var(--muted)}
+.amlog li{min-width:0;max-width:100%}.amlog li b{color:var(--ink);font-weight:700}.amlog li small{color:var(--muted);overflow-wrap:anywhere;word-break:break-word;max-width:100%}.amlog li.muted{color:var(--muted)}
 .mdmail{grid-template-columns:1fr auto}.mdmail select{min-height:46px}
 .prform{display:flex;flex-direction:column;gap:6px}.prform label{font-size:.85rem;font-weight:700;color:var(--muted);margin-top:4px}.prform textarea{min-height:110px;resize:vertical}
 .prrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prrow label{display:block;margin-bottom:4px}.prrow input{width:100%}
@@ -6577,7 +6577,7 @@ const PAY_YEARLY="https://buy.stripe.com/dRm4gya8LfOT2ZT6Gx53O03";    // Stripe 
 const PORTAL="https://billing.stripe.com/p/login/8x200igx97in9oh8OF53O00";        // Stripe customer portal link  (https://billing.stripe.com/p/login/...)
 const SUPPORT_EMAIL="support@subbiebill.com";
 /* auto-update: the page checks whether a newer version is online and reloads itself (no more stale copy on the phone) */
-const BUILD="2026-12-12T01:30";
+const BUILD="2026-12-12T11:40";
 async function checkUpdate(){try{if(document.hidden||saveTimer||(typeof finishing!=="undefined"&&finishing))return;
   const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select"))return;
   const r=await fetch(location.pathname+"?_v="+Date.now(),{cache:"no-store"});if(!r.ok)return;
